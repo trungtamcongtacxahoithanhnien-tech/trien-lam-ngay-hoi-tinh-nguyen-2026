@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triển lãm online Ngày hội Tình nguyện</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vui, trẻ, rõ ràng — như một ngày hội tình nguyện ngoài trời.
+   IDEA: một phòng triển lãm: mỗi CLB, đội nhóm là một "phòng ảnh", ảnh treo như khung trên tường; hành trình 2026 như tấm bản đồ đánh dấu.
+   PICTURE: key visual chính thức của Ngày hội làm bìa; sơ đồ hành trình có ghim theo từng mốc.
+   COLOUR and TYPE: xanh hoàng gia của key visual làm nền chính, đỏ cờ làm điểm nhấn, cam làm hỗ trợ; Be Vietnam Pro.
+   LAYOUT: bìa, lịch, hành trình (sơ đồ + mốc), tường ảnh, CLB, đố vui, khung check-in, lời nhắn; một cột dưới 600px. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#071433);--ink:light-dark(#0b1a3a,#eaf0ff);--mute:light-dark(#4b5a78,#a9b6d6);
+  --blue:#0b45b5;--deep:light-dark(#0a2f7c,#0b2560);--red:#e3202c;--orange:#f7941d;
+  --panel:light-dark(#f2f6ff,#0d1d47);--line:light-dark(#d6e0f5,#22356a);--h1:light-dark(#0b45b5,#8fb4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.alt{background:var(--panel)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:4px 16px;padding:6px max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav b{font-weight:800;margin-right:auto;font-size:15px}
+nav a{flex:none;text-decoration:none;font-size:14px;padding:12px 4px;font-weight:600}
+nav a:hover,nav a:focus-visible{color:var(--orange)}
+.hero{background:linear-gradient(180deg,light-dark(#dff1ff,#0b2560),var(--bg))}
+.hero .kv{display:block;width:100%;max-width:1240px;margin:0 auto;aspect-ratio:16/9;object-fit:cover;border-radius:0 0 18px 18px;box-shadow:0 20px 50px -20px rgba(11,69,181,.45)}
+.lead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-top:28px}
+h1,h2,h3{font-weight:800;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,50px);color:var(--h1)}
+h1 span{color:var(--red)}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:8px}
+.lead p{margin:10px 0 0;color:var(--mute);max-width:62ch}
+.facts{display:grid;gap:10px;margin:0;padding:18px 20px;background:var(--deep);color:#fff;border-radius:14px}
+.facts div{display:grid;grid-template-columns:7.5em 1fr;gap:8px}
+.facts dt{opacity:.75;font-size:14px}.facts dd{margin:0;font-weight:600}
+.sub{color:var(--mute);margin:0 0 24px;max-width:70ch}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+button{font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.ph:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--blue);color:#fff}
+.btn.o{background:var(--orange);color:#1b1200}.btn.g{background:transparent;color:var(--ink);border:2px solid var(--blue)}
+.btn:disabled{opacity:.5;cursor:default}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600}
+.live{display:block;width:100%;height:min(86vh,1000px);border:1px solid var(--line);border-radius:16px;background:#fff}
+.sched{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 40px}
+.sched li{display:grid;grid-template-columns:7.2em 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.sched time{font-weight:800;color:var(--red);white-space:nowrap;font-size:15px}
+.sched b{display:block;font-weight:600}.sched small{color:var(--mute);font-size:14px}
+.trip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.map{position:relative;background:light-dark(#e6f0ff,#0d1d47);border-radius:16px;aspect-ratio:1/1;max-height:520px;width:100%;max-width:520px;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps button{width:100%;text-align:left;display:grid;grid-template-columns:6.4em 1fr;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500}
+.steps button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.steps time{font-weight:800;color:var(--red);white-space:nowrap}
+.steps b{display:block;font-weight:600}.steps small{color:var(--mute)}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 4px}
+.strip button{flex:none;width:150px;padding:0;border:0;border-radius:8px;overflow:hidden;scroll-snap-align:start;background:none}
+.strip img{display:block;width:150px;height:100px;object-fit:cover}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--blue);background:transparent;color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.grid{columns:4 240px;column-gap:14px}
+.tile{break-inside:avoid;margin:0 0 14px;background:#fff;border-radius:6px;box-shadow:0 2px 0 var(--line),0 10px 24px -14px rgba(10,47,124,.5);padding:8px;position:relative}
+.ph{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left}
+.ph img{display:block;width:100%;height:auto;border-radius:3px;background:#e8eefb}
+.ph span{display:block;font-size:13px;line-height:1.4;color:#4b5a78;padding:6px 2px 0;font-weight:400}
+.ph span b{display:block;color:#0b1a3a;font-weight:600}
+.heart{position:absolute;top:14px;right:14px;min-width:44px;min-height:36px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#b0122b;font-size:14px;padding:0 10px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.heart[aria-pressed=true]{background:#e3202c;color:#fff}
+.empty{padding:40px 20px;text-align:center;border:2px dashed var(--line);border-radius:14px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .cov{aspect-ratio:16/9;background:linear-gradient(135deg,var(--blue),#1d7fe0);display:grid;place-items:center;color:#fff;font-weight:800;font-size:28px;overflow:hidden}
+.card .cov img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:19px;line-height:1.25}
+.card .unit{font-size:13px;color:var(--red);font-weight:600}
+.card p{margin:0;color:var(--mute)}
+.card .btn{margin-top:auto;align-self:flex-start}
+.quiz{max-width:720px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px}.bar i{display:block;height:100%;background:var(--orange);transition:width .3s}
+.quiz h3{font-size:clamp(20px,2.4vw,26px);margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:52px;text-align:left;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-weight:500}
+.opts button.ok{border-color:#15803d;background:light-dark(#dcfce7,#0f3a22)}.opts button.no{border-color:var(--red);background:light-dark(#fee2e2,#4a1218)}
+.fb{min-height:1.6em;margin:12px 0;font-weight:600}
+.win{text-align:center}
+.win .seal{width:150px;height:150px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:800;font-size:20px;line-height:1.15;box-shadow:0 0 0 8px light-dark(#ffe2e4,#4a1218)}
+.win code{font:800 22px "Be Vietnam Pro",sans-serif;letter-spacing:.06em;color:var(--blue);background:var(--panel);padding:6px 12px;border-radius:8px}
+.ci{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.ci canvas,.ci img.out{width:100%;max-width:440px;aspect-ratio:4/5;border-radius:12px;box-shadow:0 16px 40px -20px rgba(10,47,124,.6);display:block;background:var(--panel)}
+.ci .ctrl{display:grid;gap:12px;align-content:start}
+[hidden]{display:none!important}
+.ci label{font-weight:600}
+.ci input[type=text]{font:16px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.file{position:relative;display:inline-flex;align-items:center;justify-self:start}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.gb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
+.gb form{display:grid;gap:10px}
+.gb input,.gb textarea{font:16px "Be Vietnam Pro",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.gb textarea{min-height:110px;resize:vertical}
+.msgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.msg{background:light-dark(#fff7e6,#2a2312);border-radius:4px 14px 14px 14px;padding:14px 16px;box-shadow:0 6px 16px -12px rgba(0,0,0,.4)}
+.msg p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}.msg b{font-size:14px;color:var(--red)}
+footer{background:var(--deep);color:#dfe8ff;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(4,10,30,.94);display:none;grid-template-rows:1fr auto;padding:16px}
+.lb.on{display:grid}
+.lb figure{margin:0;display:grid;place-items:center;min-height:0}
+.lb img{max-width:100%;max-height:calc(100vh - 130px);object-fit:contain;border-radius:4px}
+.lb .nav{display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;padding-top:10px;flex-wrap:wrap}
+.lb button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:0 14px}
+.lb .cap{font-size:14px;min-width:12em;max-width:52ch;text-align:center}
+@media(max-width:820px){.trip,.ci,.gb{grid-template-columns:1fr}}
+@media(max-width:600px){.lead{grid-template-columns:1fr}.hero .kv{border-radius:0}.grid{columns:2 140px;column-gap:10px}.tile{padding:5px;margin-bottom:10px}.heart{top:9px;right:9px}nav b{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Mục lục"><div class="wrap"><b>Triển lãm online 2026</b><a href="#lich">Lịch</a><a href="#hanh-trinh">Hành trình</a><a href="#anh">Phòng ảnh</a><a href="#truc-tiep">Trực tiếp</a><a href="#clb">CLB, đội nhóm</a><a href="#do-vui">Đố vui</a><a href="#check-in">Khung check-in</a><a href="#loi-nhan">Lời nhắn</a></div></nav>
+
+<header class="hero">
+  <img class="kv" src="img/kv.jpg" alt="Key visual Ngày hội Quốc tế những người tình nguyện và Liên hoan Câu lạc bộ, đội, nhóm toàn thành năm 2026" width="1800" height="1013">
+  <div class="band" style="padding-top:0">
+    <div class="wrap lead">
+      <div>
+        <h1>Triển lãm ảnh “Sức trẻ thành phố <span>tình nguyện vì cộng đồng</span>”</h1>
+        <p>Phiên bản online của khu triển lãm tại Ngày hội Quốc tế những người tình nguyện lần thứ 15 và Liên hoan Câu lạc bộ, đội, nhóm toàn thành năm 2026, chào mừng 41 năm Ngày Quốc tế những người tình nguyện (05/12/1985 - 05/12/2026).</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Thời gian</dt><dd>Thứ Bảy, 05/12/2026</dd></div>
+        <div><dt>Địa điểm</dt><dd>Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu</dd></div>
+        <div><dt>Đơn vị tổ chức</dt><dd>Hội LHTN Việt Nam TP.HCM và Trung tâm Công tác xã hội Thanh niên TP.HCM</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="lich">
+  <div class="wrap">
+    <h2>Lịch Ngày hội 05/12</h2>
+    <p class="sub">Các hoạt động diễn ra trong ngày tại Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu.</p>
+    <ol class="sched" id="sched"></ol>
+    <p class="note">Lịch theo kế hoạch tổ chức, có thể được Ban Tổ chức điều chỉnh.</p>
+  </div>
+</section>
+
+<section class="band alt" id="hanh-trinh">
+  <div class="wrap">
+    <h2>Hành trình tình nguyện 2026</h2>
+    <p class="sub">Chọn một mốc để xem nơi đến và hình ảnh của chuyến đi đó.</p>
+    <div class="trip">
+      <div class="map" id="map" role="img" aria-label="Sơ đồ các điểm đến trong hành trình tình nguyện năm 2026"></div>
+      <div><ol class="steps" id="steps"></ol><div class="strip" id="strip"></div></div>
+    </div>
+    <p class="note">Sơ đồ minh họa vị trí tương đối các điểm đến, không theo tỉ lệ bản đồ.</p>
+  </div>
+</section>
+
+<section class="band" id="anh">
+  <div class="wrap">
+    <h2>Phòng ảnh</h2>
+    <p class="sub">Hình ảnh hoạt động tình nguyện của các câu lạc bộ, đội, nhóm. Chọn từng phòng để xem, bấm vào ảnh để phóng to, thả tim cho ảnh bạn thích.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Chọn phòng ảnh"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note" id="heartNote" hidden></p>
+  </div>
+</section>
+
+<section class="band alt" id="truc-tiep">
+  <div class="wrap">
+    <h2>Ảnh trực tiếp tại Ngày hội</h2>
+    <p class="sub">Tường ảnh do chính người tham gia gửi lên trong ngày 05/12 tại Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu. Bạn chụp một tấm, điền tên rồi gửi; ảnh hiện lên sau khi Ban Tổ chức duyệt.</p>
+    <div id="liveBox"></div>
+  </div>
+</section>
+
+<section class="band" id="clb">
+  <div class="wrap">
+    <h2>Câu lạc bộ, đội nhóm tham gia triển lãm</h2>
+    <p class="sub">Giới thiệu các câu lạc bộ, đội, nhóm tình nguyện có ảnh trưng bày tại triển lãm.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band alt" id="do-vui">
+  <div class="wrap">
+    <h2>Đố vui sau khi xem triển lãm</h2>
+    <p class="sub">Trả lời đúng tất cả câu hỏi để nhận màn hình chúc mừng, đưa cho nhân sự tại quầy quà của Ngày hội.</p>
+    <div class="quiz" id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="check-in">
+  <div class="wrap">
+    <h2>Khung ảnh check-in</h2>
+    <p class="sub">Chọn một tấm ảnh của bạn, ghép vào khung Ngày hội rồi lưu về máy để đăng lên mạng xã hội. Ảnh chỉ được xử lý trên máy bạn, không gửi đi đâu.</p>
+    <div class="ci">
+      <canvas id="cv" width="1080" height="1350" aria-label="Xem trước ảnh check-in"></canvas>
+      <div class="ctrl">
+        <span class="file btn o"><input type="file" id="ciFile" accept="image/*" aria-label="Chọn ảnh của bạn">Chọn ảnh của bạn</span>
+        <label for="ciName">Tên của bạn hoặc tên CLB, đội nhóm (không bắt buộc)</label>
+        <input type="text" id="ciName" maxlength="40" autocomplete="off">
+        <div class="row"><button type="button" class="btn" id="ciSave" disabled>Lưu ảnh</button></div>
+        <p class="note" id="ciMsg">Trên điện thoại, nếu nút Lưu ảnh không hoạt động, nhấn giữ vào ảnh bên dưới để lưu.</p>
+        <img class="out" id="ciOut" alt="Ảnh check-in của bạn" hidden>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="loi-nhan">
+  <div class="wrap">
+    <h2>Lời nhắn gửi các tình nguyện viên</h2>
+    <p class="sub">Để lại một lời cảm ơn, lời chúc hay kỷ niệm của bạn với hoạt động tình nguyện. Mỗi người một lời nhắn, gửi lại sẽ thay lời nhắn cũ.</p>
+    <div class="gb">
+      <form id="gbForm">
+        <label for="gbName"><b>Tên của bạn</b></label>
+        <input id="gbName" maxlength="40" required autocomplete="name">
+        <label for="gbText"><b>Lời nhắn</b></label>
+        <textarea id="gbText" maxlength="300" required></textarea>
+        <div class="row"><button class="btn" id="gbSend">Gửi lời nhắn</button></div>
+        <p class="note" id="gbNote">Đang kết nối…</p>
+      </form>
+      <div class="msgs" id="msgs"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">
+  <span>Hội Liên hiệp Thanh niên Việt Nam Thành phố Hồ Chí Minh · Trung tâm Công tác xã hội Thanh niên Thành phố Hồ Chí Minh</span>
+  <span>Ngày hội Quốc tế những người tình nguyện · 05/12/2026</span>
+</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh">
+  <figure><img id="lbImg" alt=""></figure>
+  <div class="nav"><button id="lbPrev" aria-label="Ảnh trước">‹ Trước</button><span class="cap" id="lbCap"></span><button id="lbNext" aria-label="Ảnh sau">Sau ›</button><button id="lbClose">Đóng</button></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SCHED=[
+ ["07g00","Lễ phát động Ngày hội Quốc tế những người tình nguyện lần thứ 15 và Liên hoan CLB, đội, nhóm toàn thành",""],
+ ["07g00 - 21g00","Triển lãm ảnh “Sức trẻ thành phố tình nguyện vì cộng đồng”","Giới thiệu các CLB, đội, nhóm tình nguyện tiêu biểu năm 2026"],
+ ["07g00 - 17g00","Không gian “Học sẻ chia - Trao giá trị - Kết nối yêu thương”","Gian hàng giới thiệu hoạt động của các CLB, đội, nhóm"],
+ ["07g30 - 17g00","Chương trình “Góp yêu thương - Sẻ chia hạnh phúc”","Quyên góp tập sách, balo, áo ấm, nhu yếu phẩm cho chương trình Xuân biên giới 2027"],
+ ["08g30 - 09g30","Toạ đàm “Ứng dụng chuyển đổi số trong hoạt động tình nguyện”",""],
+ ["08g30 - 12g00","Chương trình “Chắp cánh tương lai”","Thăm, tặng quà và trao học bổng cho thiếu nhi có hoàn cảnh khó khăn"],
+ ["15g00 - 16g30","Sân chơi “Chúng tôi là tình nguyện viên”",""],
+ ["15g00 - 17g00","Không gian trải nghiệm “Thành phố tôi yêu”","Hành trình 5 trạm, nhận quà khi hoàn thành"],
+ ["19g00 - 21g00","Lễ tuyên dương tập thể, cá nhân tiêu biểu trong hoạt động công tác xã hội và tình nguyện năm 2026, tổng kết Ngày hội",""]];
+$('sched').innerHTML=SCHED.map(([t,n,d])=>`<li><time>${esc(t)}</time><div><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:''}</div></li>`).join('');
+
+const GROUPS=[
+ {id:"doi-ctxh",name:"Đội Công tác xã hội Thanh niên Thành phố",unit:"Trung tâm Công tác xã hội Thanh niên Thành phố",desc:"Hành trình tình nguyện năm 2026: Mùa hè xanh tại Lâm Đồng, về với biên giới, chăm lo thiếu nhi và gia đình chính sách, giao lưu cùng các đơn vị lực lượng vũ trang."},
+ {id:"yssc",name:"YSSC",unit:"Trung tâm Công tác xã hội Thanh niên Thành phố",desc:"Vận động nguồn lực xã hội chăm lo cộng đồng trong năm 2026: trao học bổng và đồng hành cùng tân sinh viên, khánh thành công trình vệ sinh trong trường học, chương trình Trung thu cho em, thăm và tặng quà thiếu nhi, chung tay hỗ trợ đồng bào vùng bão lũ."},
+ {id:"tnv-nghe-si",name:"Đội Tình nguyện viên Nghệ sĩ TP.HCM",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Mang lời ca tiếng hát đến biên giới, biển đảo và các chương trình an sinh: Trường Sa, Tháng ba biên giới, “Mệnh lệnh từ trái tim”, “Gắn kết yêu thương”, Trung thu và “Vì nụ cười trẻ thơ”."},
+ {id:"huan-luyen",name:"CLB Huấn luyện Nghiệp vụ và Kỹ năng công tác Hội",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Tập huấn nghiệp vụ và kỹ năng công tác Hội cho cán bộ Hội các cấp, tổ chức đường cờ Tổ quốc, họp mặt kỷ niệm và tuyên dương đội ngũ huấn luyện viên."},
+ {id:"sao-bac-dau",name:"Tổng đoàn Sao Bắc Đẩu",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Sinh hoạt kỹ năng, trại huấn luyện và sân chơi cộng đồng cho thanh thiếu nhi; góp mặt trong các ngày hội và hội thi tình nguyện của Thành phố."},
+ {id:"g9",name:"Nhóm G9 - Vì nụ cười trẻ thơ",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Xây cầu nông thôn, lắp đèn năng lượng mặt trời, dựng đường cờ Tổ quốc, trao học bổng và xe đạp cho học sinh, cứu trợ đồng bào miền Trung - miền Bắc."},
+ {id:"tinh-nguyen-xanh",name:"Nhóm Tình nguyện xanh",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Vẽ tranh tường, làm mới trường học và không gian công cộng qua chương trình “Sắc màu mới”, cùng các hoạt động chăm lo thiếu nhi."},
+ {id:"bep-hoa-tu-tam",name:"Nhóm Thiện nguyện Bếp Hoa Từ Tâm",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Bếp ăn nghĩa tình và những chuyến trao quà: suất ăn miễn phí, quà cho chiến sĩ biên phòng và bà con khó khăn, chương trình “Tôi yêu Tổ quốc tôi”."},
+ {id:"sai-gon-xanh",name:"CLB Sài Gòn Xanh",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Vớt rác, khơi thông kênh rạch và lắp phao chắn rác; vận động nguồn lực cho các công trình làm sạch dòng kênh của Thành phố."},
+ {id:"xung-kich-bd",name:"CLB Xung kích Bình Dương",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Hội trại huấn luyện, hành trình về nguồn tại các khu di tích và những đợt ra quân tình nguyện trên địa bàn Bình Dương."}];
+let PH=[],cur='all',view=[],idx=0;
+const gName=id=>(GROUPS.find(g=>g.id===id)||{}).name||id;
+const pid=p=>p.f.split('/').pop().replace(/\.\w+$/,'');
+
+const BOX={x0:106.25,x1:108.55,y0:10.05,y1:12.8};
+const PLACES={hcm:["TP. Hồ Chí Minh",10.78,106.70,5,1.3,"start"],vt:["Vũng Tàu",10.35,107.08,5,1.3,"start"],dr:["Đam Rông 2, Lâm Đồng",12.05,108.13,2,7.5,"end"],ta:["Thuận An, Lâm Đồng",12.48,107.66,0,-6,"middle"],tt:["Tân Tiến, Đồng Nai",11.99,106.85,4,-4.5,"start"],hl:["Cửa khẩu Hoa Lư",11.93,106.62,-1,7.5,"start"]};
+const STEPS=[
+ {t:"03 - 04/01",n:"Về với biên giới",d:"Thăm chốt, đồn biên phòng, cột mốc 49(2) và gia đình chính sách",at:["ta"],m:/Thuận An/},
+ {t:"21/3",n:"Giai điệu tuổi trẻ - Khát vọng thanh niên",d:"Giao lưu tại Đoàn Cảnh sát đặc nhiệm số 2",at:[],m:/đặc nhiệm/},
+ {t:"25 - 26/4",n:"Tân Tiến và Cửa khẩu Hoa Lư",d:"Tặng quà thiếu nhi, tập huấn phòng chống đuối nước, tham quan cột mốc 69",at:["tt","hl"],m:/Tân Tiến|Hoa Lư/},
+ {t:"03 - 18/7",n:"Chiến dịch Mùa hè xanh 2026",d:"Sơn trường học, sửa sân chơi, xây dựng tuyến đường cờ Tổ quốc",at:["dr"],m:/Đam Rông/},
+ {t:"14/8",n:"Tự hào truyền thống - Vững bước tương lai",d:"Giao lưu tại Đoàn Phòng Cảnh sát cơ động - Công an TP.HCM",at:["hcm"],m:/cơ động/},
+ {t:"05/12",n:"Ngày hội tại Vũng Tàu",d:"Hẹn gặp bạn tại Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu",at:["vt"],m:null}];
+let step=3;
+const proj=(la,lo)=>[(lo-BOX.x0)/(BOX.x1-BOX.x0)*100,(BOX.y1-la)/(BOX.y1-BOX.y0)*100];
+const stepPhotos=s=>s.m?PH.filter(p=>s.m.test((p.c||'')+' '+(p.d||''))):[];
+function drawMap(){
+  const act=new Set(STEPS[step].at);
+  const route='M'+["ta","tt","hl","dr","hcm","vt"].map(k=>proj(PLACES[k][1],PLACES[k][2]).map(v=>v.toFixed(1)).join(' ')).join(' L');
+  const pins=Object.entries(PLACES).map(([k,[n,la,lo,dx,dy,an]])=>{const [x,y]=proj(la,lo);const on=act.has(k);
+    return `<g><circle cx="${x}" cy="${y}" r="${on?2.8:1.9}" fill="${on?'#e3202c':'#0b45b5'}" stroke="#fff" stroke-width=".7"/>${on?`<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#e3202c" stroke-width=".5" opacity=".6"/>`:''}<text x="${x+dx}" y="${y+dy}" text-anchor="${an}" font-size="${on?3.4:2.9}" font-weight="${on?800:600}" fill="${on?'#e3202c':'currentColor'}">${esc(n)}</text></g>`}).join('');
+  $('map').innerHTML=`<svg viewBox="0 0 100 100" style="color:var(--ink)"><defs><pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".35" fill="currentColor" opacity=".18"/></pattern></defs><rect width="100" height="100" fill="url(#dots)"/><path d="M0 94 Q30 88 52 97 T100 90 L100 100 L0 100Z" fill="#7cc4ff" opacity=".35"/><text x="74" y="98" font-size="2.8" fill="currentColor" opacity=".6">Biển Đông</text><path d="${route}" fill="none" stroke="#f7941d" stroke-width=".8" stroke-dasharray="2 1.5" opacity=".9"/>${pins}</svg>`;
+}
+function drawSteps(){
+  $('steps').innerHTML=STEPS.map((s,i)=>`<li><button type="button" data-s="${i}" aria-pressed="${i===step}"><time>${esc(s.t)}</time><span><b>${esc(s.n)}</b><small>${esc(s.d)}</small></span></button></li>`).join('');
+  $('strip').innerHTML=stepPhotos(STEPS[step]).map(p=>`<button type="button" data-f="${esc(p.f)}" aria-label="Xem ảnh: ${esc(p.c||'')}"><img loading="lazy" src="${esc(p.t)}" alt=""></button>`).join('');
+}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;step=+b.dataset.s;drawSteps();drawMap()});
+$('strip').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;view=stepPhotos(STEPS[step]);open(view.findIndex(p=>p.f===b.dataset.f))});
+
+/* Tường ảnh trực tiếp: dán URL web app Apps Script (…/exec) vào LIVE là mục Trực tiếp tự chạy. */
+const LIVE='https://script.google.com/macros/s/AKfycbwCHfCjOiaS3DdBzN3bG23Cal9cFqfmF2NM49rOyqEpyK9aaP3KYvDzaIMn7nGYAgaMHg/exec';
+{
+  const b=$('liveBox');
+  if(!LIVE)b.innerHTML=`<p class="empty">Tường ảnh trực tiếp sẽ mở trong ngày diễn ra Ngày hội, 05/12/2026.</p>`;
+  else{const u=LIVE+(LIVE.includes('?')?'&':'?')+'src=trienlam';
+    b.innerHTML=`<iframe class="live" src="${esc(u)}" title="Tường ảnh trực tiếp Ngày hội Tình nguyện 2026" loading="lazy"></iframe><p class="note">Khung trên là trang chụp ảnh trực tiếp. Nếu khung không hiện, <a href="${esc(u)}" target="_blank" rel="noopener">mở ở tab mới</a>. Tại Ngày hội bạn cũng có thể quét mã QR dán ở quầy.</p>`}
+}
+
+let LIKES={},MINE=new Set(),likeRef=null,canLike=false,likeBusy=false;
+function renderTabs(){
+  const list=[{id:'all',name:'Tất cả'}].concat(GROUPS.filter(g=>PH.some(p=>p.g===g.id)));
+  $('tabs').innerHTML=list.map(g=>`<button type="button" data-g="${esc(g.id)}" aria-pressed="${g.id===cur}">${esc(g.name)}${g.id!=='all'?` (${PH.filter(p=>p.g===g.id).length})`:''}</button>`).join('');
+}
+function renderGrid(){
+  view=cur==='all'?PH:PH.filter(p=>p.g===cur);
+  $('grid').innerHTML=view.length?view.map((p,i)=>{const k=pid(p),n=LIKES[k]||0,m=MINE.has(k);
+    return `<div class="tile"><button type="button" class="ph" data-i="${i}"><img loading="lazy" src="${esc(p.t)}" width="${+p.w||400}" height="${+p.h||300}" alt="${esc(p.c||('Ảnh hoạt động '+gName(p.g)))}"><span>${p.c?`<b>${esc(p.c)}</b>${esc(p.d||'')}`:esc(gName(p.g))}</span></button>${canLike||n?`<button type="button" class="heart" data-k="${esc(k)}" aria-pressed="${m}" aria-label="Thả tim, ${n} lượt" ${canLike?'':'disabled'}>♥ ${n}</button>`:''}</div>`}).join(''):`<p class="empty">Ảnh đang được cập nhật.</p>`;
+}
+function renderCards(){
+  $('cards').innerHTML=GROUPS.map(g=>{const ps=PH.filter(p=>p.g===g.id);const c=ps[0];
+    return `<article class="card"><div class="cov">${c?`<img loading="lazy" src="${esc(c.t)}" alt="">`:esc(g.name.split(' ').map(w=>w[0]).join('').slice(0,4))}</div><div class="bd"><span class="unit">${esc(g.unit)}</span><h3>${esc(g.name)}</h3><p>${esc(g.desc)}</p><p>${ps.length} ảnh trưng bày</p>${ps.length?`<button type="button" class="btn o" data-open="${esc(g.id)}">Xem phòng ảnh</button>`:''}</div></article>`}).join('');
+}
+function render(){renderTabs();renderGrid();renderCards();drawSteps();drawMap()}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;renderTabs();renderGrid()});
+$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;cur=b.dataset.open;renderTabs();renderGrid();$('anh').scrollIntoView()});
+$('grid').addEventListener('click',e=>{const h=e.target.closest('.heart');if(h){toggleLike(h.dataset.k);return}const b=e.target.closest('.ph');if(b){view=cur==='all'?PH:PH.filter(p=>p.g===cur);open(+b.dataset.i)}});
+async function toggleLike(k){if(!likeRef||likeBusy)return;likeBusy=true;MINE.has(k)?MINE.delete(k):MINE.add(k);renderGrid();
+  try{await likeRef.set({ids:[...MINE]})}catch(e){$('heartNote').hidden=false;$('heartNote').textContent='Chưa lưu được lượt thả tim của bạn.';if(e&&e.code==='invalid_argument'){canLike=false;renderGrid()}}finally{likeBusy=false}}
+
+let last=null;
+function show(i){idx=(i+view.length)%view.length;const p=view[idx];$('lbImg').src=p.f;$('lbImg').alt=p.c||('Ảnh hoạt động '+gName(p.g));$('lbCap').textContent=`${p.c?p.c+(p.d?' · '+p.d:''):gName(p.g)} · ${idx+1}/${view.length}`}
+function open(i){if(i<0||!view.length)return;last=document.activeElement;show(i);$('lb').classList.add('on');$('lbClose').focus()}
+function close(){$('lb').classList.remove('on');$('lbImg').removeAttribute('src');if(last)last.focus()}
+$('lbPrev').onclick=()=>show(idx-1);$('lbNext').onclick=()=>show(idx+1);$('lbClose').onclick=close;
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.tagName==='FIGURE')close()});
+document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+
+const QZ=[
+ ["Ngày Quốc tế những người tình nguyện là ngày nào?",["05/12","26/3","09/01","15/10"],0],
+ ["Năm 2026 kỷ niệm bao nhiêu năm Ngày Quốc tế những người tình nguyện?",["35 năm","40 năm","41 năm","45 năm"],2],
+ ["Chiến dịch Mùa hè xanh 2026 của Đội Công tác xã hội Thanh niên Thành phố diễn ra ở đâu?",["Xã Tân Tiến, tỉnh Đồng Nai","Xã Đam Rông 2, tỉnh Lâm Đồng","Xã Thuận An, tỉnh Lâm Đồng","Phường Vũng Tàu"],1],
+ ["Tại Cửa khẩu quốc tế Hoa Lư, đội tình nguyện đã tham quan cột mốc biên giới số mấy?",["Cột mốc số 49(2)","Cột mốc số 81","Cột mốc số 69","Cột mốc số 72"],2],
+ ["Các em thiếu nhi xã Tân Tiến được tập huấn kỹ năng gì?",["Phòng, chống đuối nước","Sơ cấp cứu","An toàn giao thông","Phòng cháy chữa cháy"],0],
+ ["Chương trình “Giai điệu tuổi trẻ - Khát vọng thanh niên” được tổ chức tại đâu?",["Nhà văn hóa Thanh niên","Đoàn Phòng Cảnh sát cơ động","Đồn biên phòng Thuận An","Đoàn Cảnh sát đặc nhiệm số 2"],3]];
+let qi=0,qMiss=0,qLock=false;
+function quiz(){
+  const Q=$('quiz');
+  if(qi>=QZ.length){const code='TN'+String(Math.floor(1000+Math.random()*9000));
+    Q.innerHTML=`<div class="win"><div class="seal">Hoàn thành<br>đố vui</div><h3>Chúc mừng bạn!</h3><p>Bạn đã trả lời đúng ${QZ.length}/${QZ.length} câu${qMiss?` sau ${qMiss} lần chọn lại`:''}.</p><p>Đưa màn hình này cho nhân sự tại quầy quà. Mã của bạn: <code>${code}</code></p><p class="note">${esc(new Date().toLocaleString('vi-VN'))}</p><button type="button" class="btn g" id="qAgain">Chơi lại</button></div>`;
+    $('qAgain').onclick=()=>{qi=0;qMiss=0;quiz()};return}
+  const [q,o]=QZ[qi];
+  Q.innerHTML=`<div class="qhead"><span>Câu ${qi+1}/${QZ.length}</span><span>Gợi ý: xem phần Hành trình và Phòng ảnh</span></div><div class="bar"><i style="width:${qi/QZ.length*100}%"></i></div><h3>${esc(q)}</h3><div class="opts">${o.map((t,i)=>`<button type="button" data-a="${i}">${esc(t)}</button>`).join('')}</div><p class="fb" id="qfb"></p>`;
+}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||qLock)return;const ok=+b.dataset.a===QZ[qi][2];
+  if(ok){qLock=true;b.classList.add('ok');$('qfb').textContent='Chính xác!';setTimeout(()=>{qi++;qLock=false;quiz()},700)}
+  else{qMiss++;b.classList.add('no');b.disabled=true;$('qfb').textContent='Chưa đúng, bạn chọn lại nhé.'}});
+
+const cv=$('cv'),cx=cv.getContext('2d');let userImg=null;const kv=new Image();kv.src='img/kv.jpg';
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+function drawCI(){
+  const W=1080,H=1350;cx.clearRect(0,0,W,H);
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a2f7c');g.addColorStop(1,'#0b45b5');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  if(kv.complete&&kv.naturalWidth){const sy=kv.naturalHeight*0.03,sh=kv.naturalHeight*0.6,dh=W*sh/kv.naturalWidth;cx.drawImage(kv,0,sy,kv.naturalWidth,sh,0,0,W,dh)}
+  const px=60,py=300,pw=W-120,ph=800;cx.save();rr(px,py,pw,ph,28);cx.fillStyle='#e8eefb';cx.fill();cx.clip();
+  if(userImg){const s=Math.max(pw/userImg.width,ph/userImg.height),w=userImg.width*s,h=userImg.height*s;cx.drawImage(userImg,px+(pw-w)/2,py+(ph-h)/2,w,h)}
+  else{cx.fillStyle='#4b5a78';cx.font='600 40px "Be Vietnam Pro",sans-serif';cx.textAlign='center';cx.fillText('Ảnh của bạn ở đây',W/2,py+ph/2)}
+  cx.restore();cx.lineWidth=10;cx.strokeStyle='#fff';rr(px,py,pw,ph,28);cx.stroke();
+  cx.fillStyle='#e3202c';rr(px+30,py+ph-46,440,72,36);cx.fill();cx.fillStyle='#fff';cx.font='800 34px "Be Vietnam Pro",sans-serif';cx.textAlign='left';cx.fillText('#TôiLàTìnhNguyệnViên',px+60,py+ph+2);
+  cx.textAlign='center';cx.fillStyle='#fff';const nm=$('ciName').value.trim();
+  cx.font='800 44px "Be Vietnam Pro",sans-serif';cx.fillText(nm?nm.slice(0,40):'Tôi đã có mặt tại Ngày hội!',W/2,1190);
+  cx.font='500 30px "Be Vietnam Pro",sans-serif';cx.fillStyle='#cfe0ff';cx.fillText('Ngày hội Quốc tế những người tình nguyện · 05.12.2026',W/2,1245);
+  cx.fillText('Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu',W/2,1290);
+}
+const outUpd=()=>{if(!userImg)return;try{$('ciOut').src=cv.toDataURL('image/jpeg',.9);$('ciOut').hidden=false}catch(_){}};
+kv.onload=drawCI;(document.fonts?document.fonts.ready:Promise.resolve()).then(drawCI);drawCI();
+$('ciFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{userImg=im;drawCI();$('ciSave').disabled=false;outUpd()};im.src=URL.createObjectURL(f)});
+$('ciName').addEventListener('input',()=>{drawCI();outUpd()});
+let dl=null;
+$('ciSave').addEventListener('click',()=>{
+  cv.toBlob(async b=>{if(!b)return;
+    try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='check-in-ngay-hoi-tinh-nguyen-2026.jpg';
+      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+      $('ciMsg').textContent='Đã tải ảnh về máy. Trên điện thoại, nếu không thấy, nhấn giữ vào ảnh bên dưới để lưu.';outUpd()}
+    catch(e){$('ciMsg').textContent='Nhấn giữ vào ảnh bên dưới để lưu về máy.';outUpd()}},'image/jpeg',.92)});
+
+function renderMsgs(list){$('msgs').innerHTML=list.length?list.map(m=>`<article class="msg"><p>${esc(m.text||'')}</p><b>${esc(m.name||'')}</b></article>`).join(''):`<p class="empty">Chưa có lời nhắn nào.</p>`}
+renderMsgs([]);
+const gbOff=t=>{$('gbNote').textContent=t;$('gbSend').disabled=true;$('gbName').disabled=true;$('gbText').disabled=true};
+
+(async()=>{
+  const c=window.claude;
+  if(!(c&&c.use)){gbOff('Lời nhắn chỉ xem và gửi được khi mở trang trên Claude.');return}
+  try{dl=await c.use('downloads')}catch(_){}
+  let db=null,user=null,uid=null,write=null;
+  try{db=await c.use('db');user=await c.use('user')}catch(_){}
+  if(user){try{uid=await user.id()}catch(_){}try{write=await user.can('data.write')}catch(_){}}
+  if(!db){gbOff('Lời nhắn chỉ xem và gửi được khi đăng nhập Claude bằng tài khoản được mời.');return}
+  const t=setTimeout(()=>{$('gbNote').textContent='Chưa tải được lời nhắn, vui lòng thử lại sau.'},10000);
+  db.collection('msgs').orderBy('ts','desc').limit(120).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(t);renderMsgs(s.docs.map(d=>d.data()||{}))},()=>clearTimeout(t));
+  db.collection('likes').onSnapshot(s=>{const L={};s.docs.forEach(d=>{const v=d.data();const ids=v&&Array.isArray(v.ids)?v.ids:[];ids.forEach(k=>{L[k]=(L[k]||0)+1});if(d.id===uid)MINE=new Set(ids)});LIKES=L;renderGrid()},()=>{});
+  if(!uid||write===false){gbOff('Bạn đang xem ở chế độ chỉ đọc: xem được lời nhắn và lượt tim, chưa gửi được.');$('heartNote').hidden=false;$('heartNote').textContent='Lượt tim chỉ ghi được với tài khoản được mời tham gia trang.';renderGrid();return}
+  canLike=true;likeRef=db.collection('likes').doc(uid);renderGrid();
+  const mine=db.collection('msgs').doc(uid);
+  try{const s=await mine.get();if(s.exists){const v=s.data()||{};$('gbName').value=v.name||'';$('gbText').value=v.text||''}}catch(_){}
+  $('gbNote').textContent='Lời nhắn sẽ hiện ngay cho mọi người xem trang.';
+  $('gbForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('gbName').value.trim().slice(0,40),text=$('gbText').value.trim().slice(0,300);if(!name||!text)return;
+    $('gbSend').disabled=true;try{await mine.set({name,text,ts:Date.now()});$('gbNote').textContent='Đã gửi, cảm ơn bạn!'}
+    catch(err){if(err&&err.code==='invalid_argument')gbOff('Tài khoản của bạn chưa được phép gửi lời nhắn.');else $('gbNote').textContent='Chưa gửi được, bạn thử lại nhé.'}
+    finally{if(!$('gbName').disabled)$('gbSend').disabled=false}});
+})();
+
+quiz();render();
+fetch('photos.json').then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d)){PH=d;render()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>
