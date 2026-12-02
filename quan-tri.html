@@ -20,6 +20,10 @@ header p{margin:0 0 14px;font-size:14px;color:#c8d8ff;max-width:60ch}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{border:1px solid rgba(255,255,255,.5);background:none;color:#fff;font:inherit;font-weight:600;
   font-size:14px;padding:7px 16px;border-radius:999px;cursor:pointer}
+.tabs button.bao.co{background:#e3202c;border-color:#e3202c;color:#fff;animation:nhay 1.6s ease-in-out infinite}
+@keyframes nhay{50%{box-shadow:0 0 0 6px rgba(227,32,44,.35)}}
+.tabs button.bao[aria-pressed=true]{background:#fff;color:#a0121b;border-color:#fff;animation:none}
+.it.bibao{border:2px solid #e3202c}
 .tabs button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#13203f}
 main{padding:16px max(4vw,16px) 60px}
 .note{margin:0 0 14px;font-size:14px;color:var(--mute)}
@@ -51,6 +55,7 @@ main{padding:16px max(4vw,16px) 60px}
   <h1>Gỡ nhanh · Ngày hội Tình nguyện 2026</h1>
   <p>Ảnh qua được bộ lọc tự động sẽ lên tường ngay. Bạn chỉ cần ngó mục <b>Đang chờ</b> và quyết định cho lên hay gỡ.</p>
   <div class="tabs" id="tabs">
+    <button data-s="bi_bao" class="bao" aria-pressed="false">Bị báo</button>
     <button data-s="cho_duyet" aria-pressed="true">Đang chờ</button>
     <button data-s="da_duyet" aria-pressed="false">Trên tường</button>
     <button data-s="tu_choi" aria-pressed="false">Đã gỡ</button>
@@ -109,27 +114,34 @@ function nhan(r){
 const gio=t=>{const d=new Date(t);return d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+' '+d.toLocaleDateString('vi-VN')};
 
 function ve(){
-  const L=ALL.filter(r=>r.st===cur);
+  const biBao=r=>r.bao>=1&&r.st!=='tu_choi';
+  const thuoc=(r,t)=>t==='bi_bao'?biBao(r):r.st===t;
+  const L=ALL.filter(r=>thuoc(r,cur)).sort((x,y)=>cur==='bi_bao'?(y.bao-x.bao)||(y.t-x.t):(y.t-x.t));
+  const soBao=ALL.filter(biBao).length;
+  document.title=(soBao?'('+soBao+' bị báo) ':'')+'Gỡ nhanh · Ngày hội Tình nguyện 2026';
   [...$('tabs').children].forEach(b=>{
-    const n=ALL.filter(r=>r.st===b.dataset.s).length;
+    const n=ALL.filter(r=>thuoc(r,b.dataset.s)).length;
+    if(b.dataset.s==='bi_bao')b.classList.toggle('co',n>0);
     b.textContent=b.textContent.replace(/ \(\d+\)$/,'')+' ('+n+')';
     b.setAttribute('aria-pressed',String(b.dataset.s===cur));
   });
-  $('hint').textContent=cur==='cho_duyet'
+  $('hint').textContent=cur==='bi_bao'
+    ? 'Ảnh bị người xem bấm “Báo ảnh”. Đủ 2 lượt báo là ảnh tự ẩn khỏi tường. Xem rồi gỡ hẳn, hoặc giữ lại nếu ảnh không có vấn đề (số lượt báo sẽ về 0).'
+    : cur==='cho_duyet'
     ? 'Những ảnh máy chưa chắc chắn, hoặc bị người xem báo. Xem rồi cho lên tường hoặc gỡ hẳn.'
     : (cur==='da_duyet' ? 'Ảnh đang hiển thị công khai. Bấm Gỡ là ảnh biến mất khỏi tường ngay.'
                         : 'Ảnh đã gỡ, không còn hiển thị. Có thể cho lên lại nếu gỡ nhầm.');
   $('grid').innerHTML=L.length?L.map(r=>{
     const a=r.th?`<img alt="" referrerpolicy="no-referrer" src="${esc(r.th)}">`
            :(ANH[r.id]?`<img alt="" src="${ANH[r.id]}">`:'Đang tải ảnh…');
-    return `<div class="it" data-id="${esc(r.id)}"><div class="ph">${a}</div>${nhan(r)}`
+    return `<div class="it${cur==='bi_bao'?' bibao':''}" data-id="${esc(r.id)}"><div class="ph">${a}</div>${nhan(r)}`
       +`<div class="bd"><b>${esc(r.name||'Khách tham gia')}</b>${r.cap?esc(r.cap)+'<br>':''}`
       +`<small>${gio(r.t)} · ${esc(r.src)}</small></div><div class="row">`
-      +(cur!=='da_duyet'?'<button class="y" data-a="da_duyet">Cho lên tường</button>':'')
+      +(cur==='bi_bao'?'<button class="y" data-a="da_duyet">Giữ lại</button>':(cur!=='da_duyet'?'<button class="y" data-a="da_duyet">Cho lên tường</button>':''))
       +(cur!=='tu_choi'?'<button class="n" data-a="tu_choi">Gỡ</button>':'')
       +(cur==='tu_choi'?'<button class="u" data-a="cho_duyet">Để chờ</button>':'')
       +'</div></div>';
-  }).join(''):`<p class="empty">${cur==='cho_duyet'?'Không có ảnh nào đang chờ. Mọi thứ đang êm.':'Không có ảnh nào.'}</p>`;
+  }).join(''):`<p class="empty">${cur==='bi_bao'?'Chưa ai báo ảnh nào.':cur==='cho_duyet'?'Không có ảnh nào đang chờ. Mọi thứ đang êm.':'Không có ảnh nào.'}</p>`;
   L.forEach(async r=>{
     if(r.th||ANH[r.id]!==undefined)return;
     ANH[r.id]='';
@@ -161,6 +173,7 @@ async function moTrang(ma){
   try{ALL=await goi('dsQuanTri',{k:MA});}
   catch(e){$('loiKhoa').textContent=e.message;return false}
   try{localStorage.setItem('tl_ma',MA)}catch(_){}
+  if(ALL.some(r=>r.bao>=1&&r.st!=='tu_choi'))cur='bi_bao';
   $('khoa').hidden=true;$('app').hidden=false;ve();
   setInterval(()=>{if(!document.hidden)nap()},20000);
   return true;
