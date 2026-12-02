@@ -162,14 +162,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 .lb button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:0 14px}
 .lb .cap{font-size:14px;min-width:12em;max-width:52ch;text-align:center}
 @media(max-width:820px){.trip,.ci,.gb{grid-template-columns:1fr}}
-#inKhung{display:none}
-@media print{
-  html,body{margin:0!important;padding:0!important;background:#fff!important}
-  body>*{display:none!important}
-  body>#inKhung,#inKhung{display:block!important;position:fixed;inset:0;margin:0;padding:0}
-  #inAnh{display:block;width:100vw;height:100vh;object-fit:contain}
-  @page{margin:0}
-}
 .dongy{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.45;font-weight:500;cursor:pointer}
 .dongy input{margin:3px 0 0;flex:0 0 auto;width:17px;height:17px;accent-color:var(--blue)}
 #khungGui{position:absolute;width:1px;height:1px;opacity:0;border:0;pointer-events:none;left:-9999px}
@@ -337,7 +329,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
   <div class="wrap">
     <p class="ve">Mỗi tình nguyện viên – Một sắc màu tươi đẹp của Thành phố</p>
     <h2>Sắc màu Thành phố</h2>
-    <p class="sub">Chụp ảnh, để lại lời nhắn và góp sắc màu của bạn lên tường. Ảnh tự ghép vào khung chính thức của Ngày hội; bạn gửi lên tường ảnh bên dưới cho mọi người cùng xem, in ra mang về, hoặc lưu vào máy. Ảnh qua bộ lọc tự động là hiện lên ngay.</p>
+    <p class="sub">Chụp ảnh, để lại lời nhắn và góp sắc màu của bạn lên tường. Ảnh tự ghép vào khung chính thức của Ngày hội; bạn gửi lên tường ảnh bên dưới cho mọi người cùng xem, hoặc lưu vào máy. Ảnh qua bộ lọc tự động là hiện lên ngay.</p>
     <div class="ci" id="check-in">
       <canvas id="cv" width="1080" height="1350" aria-label="Xem trước ảnh check-in"></canvas>
       <div class="ctrl">
@@ -350,7 +342,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
         <div class="row">
           <button type="button" class="btn" id="ciSend" disabled>Gửi lên tường ảnh</button>
           <button type="button" class="btn o" id="ciSave" disabled>Lưu về máy</button>
-          <button type="button" class="btn o" id="ciPrint" disabled>In ảnh</button>
         </div>
         <p class="note" id="ciMsg">Ảnh được ghép khung ngay trên máy bạn. Chỉ khi bạn bấm “Gửi lên tường ảnh” thì ảnh mới rời khỏi máy.</p>
         <img class="out" id="ciOut" alt="Ảnh check-in của bạn" hidden>
@@ -360,7 +351,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
     <div class="wall" id="wall"></div>
     <p class="note" id="wallNote">Đang tải tường ảnh…</p>
   </div>
-  <div id="inKhung" aria-hidden="true"><img id="inAnh" alt=""></div>
   <iframe name="khungGui" id="khungGui" title="Khung gửi ảnh" aria-hidden="true"></iframe>
   <form id="ciForm" method="POST" target="khungGui" enctype="application/x-www-form-urlencoded" hidden>
     <input type="hidden" name="anh"><input type="hidden" name="ten">
@@ -655,7 +645,7 @@ $('ciCap').addEventListener('input',capNhatNut);
 $('ciOk').addEventListener('change',capNhatNut);
 function capNhatNut(){
   const coAnh=!!userImg, ten=$('ciName').value.trim();
-  $('ciSave').disabled=!coAnh;$('ciPrint').disabled=!coAnh;
+  $('ciSave').disabled=!coAnh;
   $('ciSend').disabled=!(coAnh&&ten&&$('ciOk').checked);
 }
 $('ciSave').addEventListener('click',()=>{
@@ -665,15 +655,6 @@ $('ciSave').addEventListener('click',()=>{
       $('ciMsg').textContent='Đã tải ảnh về máy. Trên điện thoại, nếu không thấy, nhấn giữ vào ảnh bên dưới để lưu.';outUpd()}
     catch(e){$('ciMsg').textContent='Nhấn giữ vào ảnh bên dưới để lưu về máy.';outUpd()}},'image/jpeg',.92)});
 
-$('ciPrint').addEventListener('click',()=>{
-  if(!userImg)return;
-  try{$('inAnh').src=cv.toDataURL('image/jpeg',.95)}catch(_){
-    $('ciMsg').textContent='Không chuẩn bị được bản in, bạn thử lại nhé.';return}
-  $('ciMsg').textContent='Đang mở hộp thoại in. Chọn máy in ảnh và khổ 10×15 cm, bỏ lề để ảnh tràn viền.';
-  const inRoi=()=>{$('inAnh').removeAttribute('src')};
-  addEventListener('afterprint',inRoi,{once:true});
-  setTimeout(()=>{try{print()}catch(_){$('ciMsg').textContent='Trình duyệt không mở được hộp thoại in.'}},120);
-});
 
 /* --- Gui anh len tuong: dang bieu mau vao khung an, may chu bao ket qua nguoc lai --- */
 let dangGui=false,henGui=null;
