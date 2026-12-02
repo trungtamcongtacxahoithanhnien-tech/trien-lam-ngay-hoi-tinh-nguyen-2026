@@ -158,9 +158,14 @@ async function capNhat(){
 }
 capNhat();setInterval(capNhat,8000);
 // bao trang tu tai lai moi 30 phut de nhan ban moi, khong de man hinh dung
-setTimeout(()=>location.reload(),30*60*1000);
+if(!/[?&]nhung=1\b/.test(location.search))setTimeout(()=>location.reload(),30*60*1000);
 
-document.addEventListener('click',()=>{const e=document.documentElement;
+const NHUNG=/[?&]nhung=1\b/.test(location.search)&&parent!==window;
+if(NHUNG){
+  $('goi').textContent='Chạm vào màn hình để quay lại triển lãm';
+  const ve=()=>parent.postMessage({tvDong:1},'*');
+  ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,ve,{passive:true}));
+}else document.addEventListener('click',()=>{const e=document.documentElement;
   if(!document.fullscreenElement&&e.requestFullscreen)e.requestFullscreen().catch(()=>{})});
 let henAn;const thuc=()=>{document.body.classList.remove('an');clearTimeout(henAn);henAn=setTimeout(()=>document.body.classList.add('an'),3000)};
 addEventListener('mousemove',thuc);thuc();
