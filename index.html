@@ -924,7 +924,7 @@ quiz();render();
   document.addEventListener('visibilitychange',()=>{document.hidden?clearTimeout(hen):nhip()});
   fetch('hero.json').then(r=>r.ok?r.json():null).then(d=>{if(Array.isArray(d))dựng(d)}).catch(()=>{});
 })();
-fetch('photos.json').then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d)){PH=d;render()}}).catch(()=>{});
+fetch('photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d)){PH=d;render()}}).catch(()=>{});
 }
 </script>
 </body>
