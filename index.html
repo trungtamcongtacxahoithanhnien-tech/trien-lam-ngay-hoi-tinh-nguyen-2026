@@ -91,10 +91,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.ph:focus-visibl
 .btn:disabled{opacity:.5;cursor:default}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600}
 .live{display:block;width:100%;height:min(86vh,1000px);border:1px solid var(--line);border-radius:16px;background:#fff}
-.sched{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 40px}
-.sched li{display:grid;grid-template-columns:7.2em 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
-.sched time{font-weight:800;color:var(--red);white-space:nowrap;font-size:15px}
-.sched b{display:block;font-weight:600}.sched small{color:var(--mute);font-size:14px}
 .trip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
 .map{position:relative;background:light-dark(#e6f0ff,#0d1d47);border-radius:16px;aspect-ratio:1/1;max-height:520px;width:100%;max-width:520px;overflow:hidden}
 .map iframe{display:block;width:100%;height:100%;border:0}
@@ -166,7 +162,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 .lb button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:0 14px}
 .lb .cap{font-size:14px;min-width:12em;max-width:52ch;text-align:center}
 @media(max-width:820px){.trip,.ci,.gb{grid-template-columns:1fr}}
-.noi{display:block;margin-top:6px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--orange)}
 #inKhung{display:none}
 @media print{
   html,body{margin:0!important;padding:0!important;background:#fff!important}
@@ -267,7 +262,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 </style>
 </head>
 <body>
-<nav aria-label="Mục lục"><div class="wrap"><a class="brand" href="#" aria-label="Về đầu trang"><img src="img/nav-logo.png?v=2" alt="Hội Sinh viên Việt Nam, Hội Liên hiệp Thanh niên Việt Nam, Trung tâm Công tác xã hội Thanh niên TP.HCM" width="99" height="44"><b>Triển lãm online 2026</b></a><a href="#lich">Lịch</a><a href="#hanh-trinh">Hành trình</a><a href="#anh">Phòng ảnh</a><a href="#truc-tiep">Sắc màu Thành phố</a><a href="#clb">CLB, đội nhóm</a><a href="#do-vui">Đố vui</a></div></nav>
+<nav aria-label="Mục lục"><div class="wrap"><a class="brand" href="#" aria-label="Về đầu trang"><img src="img/nav-logo.png?v=2" alt="Hội Sinh viên Việt Nam, Hội Liên hiệp Thanh niên Việt Nam, Trung tâm Công tác xã hội Thanh niên TP.HCM" width="99" height="44"><b>Triển lãm online 2026</b></a><a href="#hanh-trinh">Hành trình</a><a href="#anh">Phòng ảnh</a><a href="#truc-tiep">Sắc màu Thành phố</a><a href="#clb">CLB, đội nhóm</a><a href="#do-vui">Đố vui</a></div></nav>
 
 <header class="hero">
   <div class="heroArt" id="heroArt">
@@ -292,20 +287,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
       <dl class="facts">
         <div><dt>Thời gian</dt><dd>Thứ Bảy, 05/12/2026</dd></div>
         <div><dt>Địa điểm</dt><dd>Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu</dd></div>
-        <div><dt>Đơn vị tổ chức</dt><dd>Hội LHTN Việt Nam TP.HCM và Trung tâm Công tác xã hội Thanh niên TP.HCM</dd></div>
       </dl>
     </div>
   </div>
 </header>
-
-<section class="band" id="lich">
-  <div class="wrap">
-    <h2>Lịch Ngày hội 05/12</h2>
-    <p class="sub">Các hoạt động trong ngày 05/12/2026. Phần lớn diễn ra tại Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu; những hoạt động ở nơi khác được ghi rõ địa điểm bên dưới.</p>
-    <ol class="sched" id="sched"></ol>
-    <p class="note">Lịch theo kế hoạch tổ chức, có thể được Ban Tổ chức điều chỉnh.</p>
-  </div>
-</section>
 
 <section class="band alt" id="hanh-trinh">
   <div class="wrap">
@@ -414,20 +399,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const SCHED=[
- ["07g00 - 08g00","Lễ phát động và khai mạc Ngày hội Quốc tế những người tình nguyện lần thứ 15 và Liên hoan CLB, đội, nhóm toàn thành",""],
- ["07g00 - 21g00","Triển lãm ảnh “Sức trẻ thành phố tình nguyện vì cộng đồng”","Giới thiệu các CLB, đội, nhóm tình nguyện tiêu biểu năm 2026"],
- ["07g00 - 11g30","Khám và tư vấn các bệnh lý về mắt","Miễn phí cho hội viên, thanh niên và người dân"],
- ["07g00 - 11g30","Hiến máu tình nguyện","Hưởng ứng Ngày hội, góp nguồn máu phục vụ cấp cứu và điều trị dịp Tết Nguyên đán"],
- ["07g00 - 17g00","Không gian “Học sẻ chia - Trao giá trị - Kết nối yêu thương”","Gian hàng giới thiệu hoạt động của các CLB, đội, nhóm"],
- ["07g00 - 17g00","Không gian trải nghiệm “Thành phố tôi yêu”","Hành trình 5 trạm trải nghiệm trong khuôn viên Ngày hội"],
- ["07g00 - 17g00","Chương trình “Góp yêu thương - Sẻ chia hạnh phúc”","Quyên góp tập sách, balo, áo ấm, nhu yếu phẩm cho chương trình Xuân biên giới 2027"],
- ["08g00 - 09g30","Toạ đàm “Ứng dụng chuyển đổi số trong hoạt động tình nguyện”",""],
- ["08g30 - 12g00","Chương trình “Chắp cánh tương lai”","Thăm, tặng quà và trao học bổng cho thiếu nhi có hoàn cảnh khó khăn","Trung tâm Bảo trợ và Công tác xã hội, 26 Ngô Quyền, phường Rạch Dừa"],
- ["09g00 - 10g30","Sân chơi “Chúng tôi là tình nguyện viên”",""],
- ["15g00 - 16g00","Không gian Acoustic",""],
- ["18g00 - 21g00","Lễ tuyên dương tập thể, cá nhân tiêu biểu trong hoạt động công tác xã hội và tình nguyện năm 2026, tổng kết Ngày hội",""]];
-$('sched').innerHTML=SCHED.map(([t,n,d,noi])=>`<li><time>${esc(t)}</time><div><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:''}${noi?`<em class="noi">Diễn ra tại ${esc(noi)}</em>`:''}</div></li>`).join('');
 
 const GROUPS=[
  {id:"doi-ctxh",name:"Đội Công tác xã hội Thanh niên Thành phố",unit:"Trung tâm Công tác xã hội Thanh niên Thành phố",desc:"Hành trình tình nguyện năm 2026: Mùa hè xanh tại Lâm Đồng, về với biên giới, chăm lo thiếu nhi và gia đình chính sách, giao lưu cùng các đơn vị lực lượng vũ trang."},
