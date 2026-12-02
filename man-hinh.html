@@ -17,19 +17,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:#fff
 body.an{cursor:none}
 .man{display:grid;grid-template-columns:34vw 1fr;height:100vh}
 /* cot trai: nhan dien + QR */
-.trai{position:relative;background:var(--sky) url(img/nd-nen.jpg) center/cover;color:var(--deep);
+.trai{position:relative;gap:1.2vh;background:var(--sky) url(img/nd-nen.jpg) center/cover;color:var(--deep);
   display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2.6vh 2.4vw 3vh;text-align:center}
-.trai .logo{width:13vw;height:auto}
-.trai .typo{width:100%;height:auto;margin-top:.6vh}
-.the{background:#fff;border-radius:2vw;padding:2.4vh 2vw 2.2vh;box-shadow:0 1.4vh 4vh rgba(10,47,124,.22);width:100%}
-.the h2{margin:0 0 1.6vh;font-size:clamp(18px,2.05vw,44px);line-height:1.15;font-weight:800;color:var(--red)}
-.qr{width:min(19vw,34vh);aspect-ratio:1;margin:0 auto;padding:1.1vw;border:.35vw solid var(--deep);border-radius:1.4vw;background:#fff}
+.trai .logo{height:11vh;width:auto;max-width:60%}
+.trai .typo{width:auto;max-width:100%;height:16vh;object-fit:contain;margin-top:.4vh}
+.the{background:#fff;border-radius:2vw;padding:2.2vh 1.6vw 2vh;box-shadow:0 1.4vh 4vh rgba(10,47,124,.22);width:100%}
+.the h2{margin:0 0 1.6vh;font-size:min(2.05vw,3.7vh);line-height:1.15;font-weight:800;color:var(--red)}
+.qr{width:min(19vw,33vh);aspect-ratio:1;margin:0 auto;padding:1.1vw;border:.35vw solid var(--deep);border-radius:1.4vw;background:#fff}
 .qr svg{display:block;width:100%;height:100%}
 .buoc{list-style:none;margin:2vh 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.8vw;text-align:left}
-.buoc li{font-size:clamp(11px,.95vw,20px);line-height:1.3;font-weight:600}
+.buoc li{font-size:min(.95vw,1.85vh);line-height:1.3;font-weight:600}
 .buoc b{display:flex;align-items:center;justify-content:center;width:2.2vw;height:2.2vw;min-width:22px;min-height:22px;border-radius:50%;
   background:var(--blue);color:#fff;font-size:clamp(11px,1.1vw,22px);margin-bottom:.6vh}
-.tag{font-weight:800;color:var(--blue);font-size:clamp(13px,1.25vw,26px)}
+.tag{font-weight:800;color:var(--blue);font-size:min(1.25vw,2.4vh)}
 /* cot phai: anh */
 .phai{position:relative;display:grid;grid-template-rows:auto 1fr auto;padding:3vh 2.6vw 2.6vh;gap:2.2vh;
   background:radial-gradient(120% 90% at 85% 0%,#1557d1 0%,#0b3a99 45%,#0a2f7c 100%)}
