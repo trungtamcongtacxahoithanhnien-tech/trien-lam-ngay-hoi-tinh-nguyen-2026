@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0b45b5;--deep:#0a2f7c;--red:#e3202c;--orange:#f7941d;--ink:#0b1a3a;--mute:#4b5a78;--line:#d6e0f5;--panel:#f2f6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:#fff}
+header{background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff;padding:22px max(5vw,16px) 26px}
+header .live{display:inline-flex;align-items:center;gap:8px;background:var(--red);border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px}
+header .live i{width:9px;height:9px;border-radius:50%;background:#fff;animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){header .live i{animation:none}}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.1;margin:12px 0 6px;font-weight:800}
+header p{margin:0;opacity:.85}
+.wrap{max-width:1100px;margin:0 auto}
+main{padding:20px max(5vw,16px) 48px}
+.cap{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;margin:-36px auto 28px;max-width:640px;box-shadow:0 16px 40px -24px rgba(10,47,124,.6);position:relative}
+.cam{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border-radius:14px;background:var(--orange);color:#1b1200;font-weight:800;font-size:19px;position:relative;cursor:pointer}
+.cam input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.prev{display:none;width:100%;max-height:340px;object-fit:contain;border-radius:12px;background:#e8eefb}
+label{font-weight:600;font-size:15px}
+input[type=text]{font:16px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);width:100%}
+.ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.ok input{width:22px;height:22px;flex:none;margin-top:1px}
+button{font:700 16px "Be Vietnam Pro",sans-serif;min-height:48px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,.cam:focus-within{outline:3px solid var(--orange);outline-offset:2px}
+.msg{min-height:1.4em;font-weight:600;margin:0}
+.msg.err{color:var(--red)}.msg.good{color:#15803d}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:14px}
+h2{font-size:clamp(22px,3.4vw,30px);margin:0;font-weight:800}
+.count{color:var(--mute);font-size:14px}
+.wall{columns:4 220px;column-gap:12px}
+.wall button{display:block;width:100%;padding:6px;margin:0 0 12px;background:#fff;border-radius:6px;box-shadow:0 2px 0 var(--line),0 10px 22px -14px rgba(10,47,124,.5);break-inside:avoid;text-align:left;color:var(--ink);font-weight:400;min-height:0}
+.wall img{display:block;width:100%;height:auto;border-radius:3px;background:#e8eefb}
+.wall span{display:block;font-size:13px;line-height:1.4;padding:6px 2px 2px}
+.wall b{display:block;font-weight:600}
+.wall small{color:var(--mute)}
+.empty{padding:36px 18px;text-align:center;border:2px dashed var(--line);border-radius:14px;color:var(--mute)}
+.lb{position:fixed;inset:0;background:rgba(4,10,30,.94);display:none;grid-template-rows:1fr auto;padding:14px;z-index:9}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;margin:auto;display:block}
+.lb div{display:flex;gap:10px;justify-content:center;align-items:center;color:#fff;flex-wrap:wrap;padding-top:8px}
+.lb button{background:transparent;border:1px solid rgba(255,255,255,.4);min-width:44px;padding:0 14px}
+.back{display:inline-block;margin-top:14px;color:#fff;font-weight:600}
+@media(max-width:600px){.wall{columns:2 140px;column-gap:8px}.wall button{margin-bottom:8px;padding:4px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="live"><i></i> TRỰC TIẾP</span>
+  <h1>Khoảnh khắc Ngày hội Tình nguyện 2026</h1>
+  <p>Ngày hội Quốc tế những người tình nguyện · 05/12/2026 · Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu</p>
+</div></header>
+<main><div class="wrap">
+  <form class="cap" id="f">
+    <label class="cam" id="camLbl"><input type="file" id="file" accept="image/*" capture="environment" aria-label="Chụp ảnh">Chụp ảnh ngay</label>
+    <img class="prev" id="prev" alt="Ảnh vừa chụp">
+    <label for="nm">Tên của bạn hoặc CLB, đội nhóm</label>
+    <input type="text" id="nm" maxlength="40" autocomplete="name">
+    <label for="cp">Lời nhắn kèm ảnh (không bắt buộc)</label>
+    <input type="text" id="cp" maxlength="120">
+    <label class="ok"><input type="checkbox" id="agree"> Tôi đồng ý cho Ban Tổ chức đăng ảnh này lên triển lãm online. Ảnh có trẻ em hoặc người khác cần được họ (hoặc phụ huynh) đồng ý.</label>
+    <button id="send" disabled>Gửi ảnh</button>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </form>
+  <div class="head"><h2>Tường ảnh trực tiếp</h2><span class="count" id="count">Đang tải…</span></div>
+  <div class="wall" id="wall"></div>
+</div></main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh"><img id="lbImg" alt=""><div><button id="lbP" aria-label="Ảnh trước">‹</button><span id="lbC"></span><button id="lbN" aria-label="Ảnh sau">›</button><button id="lbX">Đóng</button></div></div>
+<script>
+(function(){
+var SRC=<?!= JSON.stringify(src) ?>;
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var data=null,busy=false,LIST=[],idx=0;
+try{$('nm').value=localStorage.getItem('tn_name')||''}catch(e){}
+function ready(){$('send').disabled=!(data&&$('agree').checked&&!busy)}
+$('agree').addEventListener('change',ready);
+$('file').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  $('msg').textContent='Đang xử lý ảnh…';$('msg').className='msg';
+  var img=new Image();img.onload=function(){
+    var M=1600,s=Math.min(1,M/Math.max(img.width,img.height)),w=Math.round(img.width*s),h=Math.round(img.height*s);
+    var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+    data=c.toDataURL('image/jpeg',0.82);$('prev').src=data;$('prev').style.display='block';
+    $('msg').textContent='';ready();URL.revokeObjectURL(img.src)};
+  img.onerror=function(){$('msg').textContent='Không đọc được ảnh này, bạn thử chụp lại nhé.';$('msg').className='msg err'};
+  img.src=URL.createObjectURL(f)});
+$('f').addEventListener('submit',function(e){e.preventDefault();if(!data||busy||!$('agree').checked)return;
+  busy=true;ready();$('msg').textContent='Đang gửi ảnh…';$('msg').className='msg';
+  var nm=$('nm').value.trim();try{localStorage.setItem('tn_name',nm)}catch(_){}
+  google.script.run.withSuccessHandler(function(r){busy=false;data=null;$('prev').style.display='none';$('file').value='';$('cp').value='';
+      $('msg').textContent=(r&&r.len)?'Đã gửi! Ảnh của bạn đang ở trên tường ảnh.':'Đã gửi! Ảnh đang chờ Ban Tổ chức xem lại rồi sẽ hiện lên.';
+      $('msg').className='msg good';ready();load()})
+    .withFailureHandler(function(err){busy=false;$('msg').textContent='Chưa gửi được: '+(err&&err.message||'lỗi mạng')+'. Bạn thử lại nhé.';$('msg').className='msg err';ready()})
+    .upload({data:data,name:nm,caption:$('cp').value,src:SRC,consent:true})});
+function time(t){var d=new Date(t);return ('0'+d.getHours()).slice(-2)+'g'+('0'+d.getMinutes()).slice(-2)}
+function draw(list){LIST=list;
+  $('count').textContent=list.length?list.length+' khoảnh khắc · tự cập nhật':'Tự cập nhật';
+  $('wall').innerHTML=list.length?list.map(function(p,i){return '<button type="button" data-i="'+i+'"><img loading="lazy" referrerpolicy="no-referrer" src="'+esc(p.th)+'" alt="'+esc(p.cap||('Ảnh của '+(p.name||'khách tham gia')))+'"><span>'+(p.cap?'<b>'+esc(p.cap)+'</b>':'')+'<small>'+esc(p.name||'Khách tham gia')+' · '+time(p.t)+'</small></span></button>'}).join(''):'<p class="empty">Chưa có ảnh nào được duyệt. Hãy là người đầu tiên chụp ảnh!</p>'}
+function load(){google.script.run.withSuccessHandler(draw).withFailureHandler(function(){$('count').textContent='Đang kết nối lại…'}).listApproved()}
+load();setInterval(function(){if(!document.hidden)load()},20000);
+function show(i){idx=(i+LIST.length)%LIST.length;var p=LIST[idx];$('lbImg').src=p.img;$('lbImg').alt=p.cap||'';$('lbC').textContent=(p.cap?p.cap+' · ':'')+(p.name||'Khách tham gia')+' · '+time(p.t)}
+$('wall').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;show(+b.getAttribute('data-i'));$('lb').classList.add('on');$('lbX').focus()});
+$('lbP').onclick=function(){show(idx-1)};$('lbN').onclick=function(){show(idx+1)};
+$('lbX').onclick=function(){$('lb').classList.remove('on')};
+$('lb').addEventListener('click',function(e){if(e.target.id==='lb')$('lb').classList.remove('on')});
+document.addEventListener('keydown',function(e){if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')$('lb').classList.remove('on');if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+$('lbImg').referrerPolicy='no-referrer';
+})();
+</script>
+</body>
+</html>

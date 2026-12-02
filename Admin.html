@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;color:#0b1a3a;background:#f2f6ff}
+header{background:#0a2f7c;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:2}
+h1{font-size:19px;margin:0 0 4px}
+header p{margin:0 0 10px;font-size:13px;opacity:.8}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:#0a2f7c}
+.tabs button.warn{border-color:#ffd166;color:#ffd166}
+.tabs button.warn[aria-pressed=true]{background:#ffd166;color:#4a3000}
+main{padding:14px 16px 40px}
+.note{color:#4b5a78;font-size:13px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.it{background:#fff;border-radius:12px;padding:10px;box-shadow:0 6px 18px -12px rgba(10,47,124,.5);display:grid;gap:8px;align-content:start}
+.it .ph{aspect-ratio:4/3;background:#e8eefb;border-radius:8px;display:grid;place-items:center;overflow:hidden;color:#4b5a78;font-size:13px}
+.it img{width:100%;height:100%;object-fit:contain}
+.it b{display:block}.it small{color:#4b5a78;display:block}
+.why{font-size:12px;font-weight:700;color:#8a5a00;background:#fff4d6;border-radius:6px;padding:4px 8px;justify-self:start}
+.why.bao{color:#9b1c1c;background:#fde8e8}
+.row{display:flex;gap:8px}
+.row button{flex:1;min-height:44px;border:0;border-radius:10px;font-weight:700;cursor:pointer;color:#fff}
+.y{background:#15803d}.n{background:#e3202c}.u{background:#4b5a78}
+button:disabled{opacity:.45}
+.empty{padding:30px;text-align:center;color:#4b5a78}
+</style>
+</head>
+<body>
+<header>
+  <h1>Gỡ nhanh · Ngày hội Tình nguyện 2026</h1>
+  <p>Ảnh đã qua lọc tự động và lên tường ngay. Bạn chỉ cần ngó mục <b>Đang chờ</b> và gỡ ảnh nào lọt lưới.</p>
+  <div class="tabs" id="tabs">
+    <button data-s="cho_duyet" class="warn" aria-pressed="true">Đang chờ</button>
+    <button data-s="da_duyet" aria-pressed="false">Trên tường</button>
+    <button data-s="tu_choi" aria-pressed="false">Đã gỡ</button>
+  </div>
+</header>
+<main>
+<p class="note" id="hint">Ảnh có trẻ em cần có sự đồng ý của phụ huynh. Trang tự cập nhật mỗi 20 giây.</p>
+<div class="grid" id="grid"></div>
+</main>
+<script>
+(function(){
+var K=<?!= JSON.stringify(k) ?>,cur='cho_duyet',ALL=[],IMG={};
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+function tm(t){var d=new Date(t);return d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+' '+d.toLocaleDateString('vi-VN')}
+function nhan(r){
+  if(r.bao>=1&&r.st!=='da_duyet')return '<span class="why bao">Bị báo '+r.bao+' lượt</span>';
+  if(r.bao>=1)return '<span class="why bao">Có '+r.bao+' lượt báo</span>';
+  return r.why?'<span class="why">'+esc(r.why)+'</span>':'';
+}
+function draw(){
+  var L=ALL.filter(function(r){return r.st===cur});
+  [].forEach.call($('tabs').children,function(b){
+    var n=ALL.filter(function(r){return r.st===b.getAttribute('data-s')}).length;
+    b.textContent=b.textContent.replace(/ \(\d+\)$/,'')+' ('+n+')';
+    b.setAttribute('aria-pressed',b.getAttribute('data-s')===cur)});
+  $('hint').textContent=cur==='cho_duyet'
+    ? 'Những ảnh máy chưa chắc chắn, hoặc bị người xem báo. Bạn xem rồi cho lên tường hoặc gỡ hẳn.'
+    : (cur==='da_duyet' ? 'Ảnh đang hiển thị công khai. Bấm Gỡ là ảnh biến mất khỏi tường ngay.'
+                        : 'Ảnh đã gỡ, không còn hiển thị. Có thể cho lên lại nếu gỡ nhầm.');
+  $('grid').innerHTML=L.length?L.map(function(r){
+    var anh=r.th?'<img alt="" referrerpolicy="no-referrer" src="'+esc(r.th)+'">':(IMG[r.id]?'<img alt="" src="'+IMG[r.id]+'">':'Đang tải ảnh…');
+    return '<div class="it" data-id="'+esc(r.id)+'"><div class="ph">'+anh+'</div>'
+      +nhan(r)
+      +'<div><b>'+esc(r.name||'Khách tham gia')+'</b>'+(r.cap?esc(r.cap)+'<br>':'')+'<small>'+tm(r.t)+' · '+esc(r.src)+'</small></div>'
+      +'<div class="row">'
+      +(cur!=='da_duyet'?'<button class="y" data-a="da_duyet">Cho lên tường</button>':'')
+      +(cur!=='tu_choi'?'<button class="n" data-a="tu_choi">Gỡ</button>':'')
+      +(cur==='tu_choi'?'<button class="u" data-a="cho_duyet">Để chờ</button>':'')
+      +'</div></div>'}).join(''):'<p class="empty">'+(cur==='cho_duyet'?'Không có ảnh nào đang chờ. Mọi thứ đang êm.':'Không có ảnh nào.')+'</p>';
+  L.forEach(function(r){if(!r.th&&!IMG[r.id]){IMG[r.id]='';
+    google.script.run.withSuccessHandler(function(d){IMG[r.id]=d;
+      var el=document.querySelector('[data-id="'+r.id+'"] .ph');if(el)el.innerHTML='<img alt="" src="'+d+'">'})
+      .withFailureHandler(function(){delete IMG[r.id]}).adminImage(K,r.id)}})}
+function load(){google.script.run.withSuccessHandler(function(d){ALL=d;draw()})
+    .withFailureHandler(function(err){$('hint').textContent='Không tải được danh sách: '+((err&&err.message)||'mất kết nối')})
+    .adminList(K)}
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-s');draw()});
+$('grid').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;
+  var it=b.closest('.it'),id=it.getAttribute('data-id'),st=b.getAttribute('data-a');
+  [].forEach.call(it.querySelectorAll('button'),function(x){x.disabled=true});
+  google.script.run.withSuccessHandler(function(){ALL.forEach(function(r){if(r.id===id){r.st=st;if(st==='da_duyet')r.bao=0}});draw();load()})
+    .withFailureHandler(function(err){$('hint').textContent='Lỗi: '+(err&&err.message||'mất kết nối')+'. Đã tải lại danh sách.';load()})
+    .setStatus(K,id,st)});
+load();setInterval(function(){if(!document.hidden)load()},20000);
+})();
+</script>
+</body>
+</html>
