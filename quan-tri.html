@@ -72,7 +72,18 @@ const API=LIVE+'?p=api';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cbSo=0;
-function goi(fn,tham){
+async function goi(fn,tham){
+  const q=Object.keys(tham||{}).map(k=>k+'='+encodeURIComponent(tham[k])).join('&');
+  let r;
+  try{
+    const ac=new AbortController(),h=setTimeout(()=>ac.abort(),25000);
+    const res=await fetch(API+'&fn='+fn+(q?'&'+q:''),{credentials:'omit',signal:ac.signal});
+    clearTimeout(h);r=await res.json();
+  }catch(_){return goiJsonp(fn,tham)}
+  if(r&&r.ok)return r.d;
+  throw new Error((r&&r.loi)||'Không gọi được.');
+}
+function goiJsonp(fn,tham){
   return new Promise((xong,hong)=>{
     const cb='__qt'+(++cbSo)+Date.now().toString(36),sc=document.createElement('script');
     const hen=setTimeout(()=>{don();hong(new Error('Mạng chậm, thử lại nhé.'))},25000);

@@ -696,11 +696,17 @@ $('ciSend').addEventListener('click',()=>{
   const f=$('ciForm');
   f.action=LIVE;f.anh.value=anh;f.ten.value=ten;f.loi.value=loi;f.dongY.value='1';
   dangGui=true;$('ciSend').disabled=true;$('ciMsg').textContent='Đang gửi ảnh lên tường…';
-  f.submit();
+  guiFetch(anh,ten,loi).catch(()=>f.submit());
   clearTimeout(henGui);
   henGui=setTimeout(()=>{if(dangGui){dangGui=false;capNhatNut();
     $('ciMsg').textContent='Mạng chậm nên chưa rõ ảnh đã lên chưa. Bạn kéo xuống tường ảnh xem thử, nếu chưa có thì gửi lại.'}},40000);
 });
+async function guiFetch(anh,ten,loi){
+  const res=await fetch(LIVE,{method:'POST',credentials:'omit',
+    body:new URLSearchParams({anh,ten,loi,dongY:'1',src:'trienlam',kieu:'json'})});
+  const kq=await res.json();
+  window.postMessage({tuNgayHoi:1,kq},'*');
+}
 addEventListener('message',e=>{
   const d=e.data;if(!d||d.tuNgayHoi!==1||!d.kq)return;
   clearTimeout(henGui);dangGui=false;capNhatNut();
@@ -754,7 +760,21 @@ try{UID=localStorage.getItem('tl_uid')||'';if(!UID){UID='u'+Math.random().toStri
 catch(_){UID='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
 
 let cbSo=0;
-function goi(fn,tham){
+/* Goi may chu KHONG kem cookie: Chrome dang nhap nhieu tai khoan Google se chen /u/N/ vao duong dan
+   va lam hong loi goi neu co cookie. Khong duoc thi moi quay ve JSONP. */
+async function goi(fn,tham){
+  if(!API)throw new Error('Trang chưa nối được máy chủ.');
+  const q=Object.keys(tham||{}).map(k=>k+'='+encodeURIComponent(tham[k])).join('&');
+  let r;
+  try{
+    const ac=new AbortController(),h=setTimeout(()=>ac.abort(),20000);
+    const res=await fetch(API+'&fn='+fn+(q?'&'+q:''),{credentials:'omit',signal:ac.signal});
+    clearTimeout(h);r=await res.json();
+  }catch(_){return goiJsonp(fn,tham)}
+  if(r&&r.ok)return r.d;
+  throw new Error((r&&r.loi)||'Chưa gửi được.');
+}
+function goiJsonp(fn,tham){
   return new Promise((xong,hong)=>{
     if(!API){hong(new Error('Trang chưa nối được máy chủ.'));return}
     const cb='__tl'+(++cbSo)+Date.now().toString(36),sc=document.createElement('script');
