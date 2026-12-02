@@ -156,6 +156,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 .lb .cap{font-size:14px;min-width:12em;max-width:52ch;text-align:center}
 @media(max-width:820px){.trip,.ci,.gb{grid-template-columns:1fr}}
 .noi{display:block;margin-top:6px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--orange)}
+#inKhung{display:none}
+@media print{
+  html,body{margin:0!important;padding:0!important;background:#fff!important}
+  body>*{display:none!important}
+  body>#inKhung,#inKhung{display:block!important;position:fixed;inset:0;margin:0;padding:0}
+  #inAnh{display:block;width:100vw;height:100vh;object-fit:contain}
+  @page{margin:0}
+}
 .dongy{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.45;font-weight:500;cursor:pointer}
 .dongy input{margin:3px 0 0;flex:0 0 auto;width:17px;height:17px;accent-color:var(--blue)}
 #khungGui{position:absolute;width:1px;height:1px;opacity:0;border:0;pointer-events:none;left:-9999px}
@@ -325,7 +333,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 <section class="band alt" id="truc-tiep">
   <div class="wrap">
     <h2>Ảnh trực tiếp tại Ngày hội</h2>
-    <p class="sub">Chụp một tấm tại Ngày hội, ghép vào khung chính thức rồi gửi thẳng lên tường ảnh bên dưới. Ảnh qua bộ lọc tự động là hiện lên ngay cho mọi người cùng xem. Bạn cũng có thể chỉ lưu ảnh về máy.</p>
+    <p class="sub">Chụp một tấm tại Ngày hội, ảnh tự ghép vào khung chính thức. Bạn gửi lên tường ảnh bên dưới cho mọi người cùng xem, in ra mang về, hoặc lưu vào máy. Ảnh qua bộ lọc tự động là hiện lên ngay.</p>
     <div class="ci" id="check-in">
       <canvas id="cv" width="1080" height="1350" aria-label="Xem trước ảnh check-in"></canvas>
       <div class="ctrl">
@@ -338,6 +346,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
         <div class="row">
           <button type="button" class="btn" id="ciSend" disabled>Gửi lên tường ảnh</button>
           <button type="button" class="btn o" id="ciSave" disabled>Lưu về máy</button>
+          <button type="button" class="btn o" id="ciPrint" disabled>In ảnh</button>
         </div>
         <p class="note" id="ciMsg">Ảnh được ghép khung ngay trên máy bạn. Chỉ khi bạn bấm “Gửi lên tường ảnh” thì ảnh mới rời khỏi máy.</p>
         <img class="out" id="ciOut" alt="Ảnh check-in của bạn" hidden>
@@ -347,6 +356,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
     <div class="wall" id="wall"></div>
     <p class="note" id="wallNote">Đang tải tường ảnh…</p>
   </div>
+  <div id="inKhung" aria-hidden="true"><img id="inAnh" alt=""></div>
   <iframe name="khungGui" id="khungGui" title="Khung gửi ảnh" aria-hidden="true"></iframe>
   <form id="ciForm" method="POST" target="khungGui" enctype="application/x-www-form-urlencoded" hidden>
     <input type="hidden" name="anh"><input type="hidden" name="ten">
@@ -607,24 +617,54 @@ $('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!
   if(ok){qLock=true;b.classList.add('ok');$('qfb').textContent='Chính xác!';setTimeout(()=>{qi++;qLock=false;quiz()},700)}
   else{qMiss++;b.classList.add('no');b.disabled=true;$('qfb').textContent='Chưa đúng, bạn chọn lại nhé.'}});
 
-const cv=$('cv'),cx=cv.getContext('2d');let userImg=null;const kv=new Image();kv.src='img/kv.jpg';
+const cv=$('cv'),cx=cv.getContext('2d');let userImg=null;
+const kNen=new Image();kNen.src='img/nd-nen.jpg';
+const kChu=new Image();kChu.src='img/nd-typo.png';
+const kLogo=new Image();kLogo.src='img/nd-logo.png';
 function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
 function drawCI(){
   const W=1080,H=1350;cx.clearRect(0,0,W,H);
-  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a2f7c');g.addColorStop(1,'#0b45b5');cx.fillStyle=g;cx.fillRect(0,0,W,H);
-  if(kv.complete&&kv.naturalWidth){const sy=kv.naturalHeight*0.03,sh=kv.naturalHeight*0.6,dh=W*sh/kv.naturalWidth;cx.drawImage(kv,0,sy,kv.naturalWidth,sh,0,0,W,dh)}
-  const px=60,py=300,pw=W-120,ph=800;cx.save();rr(px,py,pw,ph,28);cx.fillStyle='#e8eefb';cx.fill();cx.clip();
-  if(userImg){const s=Math.max(pw/userImg.width,ph/userImg.height),w=userImg.width*s,h=userImg.height*s;cx.drawImage(userImg,px+(pw-w)/2,py+(ph-h)/2,w,h)}
-  else{cx.fillStyle='#4b5a78';cx.font='600 40px "Be Vietnam Pro",sans-serif';cx.textAlign='center';cx.fillText('Ảnh của bạn ở đây',W/2,py+ph/2)}
-  cx.restore();cx.lineWidth=10;cx.strokeStyle='#fff';rr(px,py,pw,ph,28);cx.stroke();
-  cx.fillStyle='#e3202c';rr(px+30,py+ph-46,440,72,36);cx.fill();cx.fillStyle='#fff';cx.font='800 34px "Be Vietnam Pro",sans-serif';cx.textAlign='left';cx.fillText('#TôiLàTìnhNguyệnViên',px+60,py+ph+2);
-  cx.textAlign='center';cx.fillStyle='#fff';const nm=$('ciName').value.trim();
-  cx.font='800 44px "Be Vietnam Pro",sans-serif';cx.fillText(nm?nm.slice(0,40):'Tôi đã có mặt tại Ngày hội!',W/2,1190);
-  cx.font='500 30px "Be Vietnam Pro",sans-serif';cx.fillStyle='#cfe0ff';cx.fillText('Ngày hội Quốc tế những người tình nguyện · 05.12.2026',W/2,1245);
-  cx.fillText('Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu',W/2,1290);
+  cx.fillStyle='#eaf3ff';cx.fillRect(0,0,W,H);
+  if(kNen.complete&&kNen.naturalWidth){
+    const s=Math.max(W/kNen.naturalWidth,H/kNen.naturalHeight),w=kNen.naturalWidth*s,h=kNen.naturalHeight*s;
+    cx.drawImage(kNen,(W-w)/2,(H-h)/2,w,h);
+  }
+  // logo chu chuong trinh
+  let yd=40;
+  if(kChu.complete&&kChu.naturalWidth){
+    const w=860,h=w*kChu.naturalHeight/kChu.naturalWidth;
+    cx.drawImage(kChu,(W-w)/2,yd,w,h);yd+=h;
+  }else{yd+=320}
+  // o dat anh
+  const px=62,py=Math.round(yd+34),pw=W-124,ph=682;
+  cx.save();rr(px,py,pw,ph,30);cx.fillStyle='#dfe9fb';cx.fill();cx.clip();
+  if(userImg){const s=Math.max(pw/userImg.width,ph/userImg.height),w=userImg.width*s,h=userImg.height*s;
+    cx.drawImage(userImg,px+(pw-w)/2,py+(ph-h)/2,w,h)}
+  else{cx.fillStyle='#5b6c8e';cx.font='600 38px "Be Vietnam Pro",sans-serif';cx.textAlign='center';
+    cx.fillText('Ảnh của bạn ở đây',W/2,py+ph/2)}
+  cx.restore();
+  cx.lineWidth=10;cx.strokeStyle='#fff';rr(px,py,pw,ph,30);cx.stroke();
+  // the hashtag nam de len canh duoi o anh
+  cx.fillStyle='#e3202c';rr(px+28,py+ph-44,436,70,35);cx.fill();
+  cx.fillStyle='#fff';cx.font='800 33px "Be Vietnam Pro",sans-serif';cx.textAlign='left';
+  cx.fillText('#TôiLàTìnhNguyệnViên',px+56,py+ph+3);
+  // chu duoi khung
+  const yc=py+ph+92;
+  cx.textAlign='center';cx.fillStyle='#0a2f7c';
+  const nm=$('ciName').value.trim();
+  cx.font='800 44px "Be Vietnam Pro",sans-serif';
+  cx.fillText(nm?nm.slice(0,40):'Tôi đã có mặt tại Ngày hội!',W/2,yc);
+  cx.font='500 29px "Be Vietnam Pro",sans-serif';cx.fillStyle='#1d4a9c';
+  cx.fillText('Ngày hội Quốc tế những người tình nguyện · 05.12.2026',W/2,yc+50);
+  cx.fillText('Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu',W/2,yc+94);
+  // cum logo goc duoi
+  if(kLogo.complete&&kLogo.naturalWidth){
+    const w=210,h=w*kLogo.naturalHeight/kLogo.naturalWidth;
+    cx.drawImage(kLogo,W-w-40,H-h-26,w,h);
+  }
 }
 const outUpd=()=>{if(!userImg)return;try{$('ciOut').src=cv.toDataURL('image/jpeg',.9);$('ciOut').hidden=false}catch(_){}};
-kv.onload=drawCI;(document.fonts?document.fonts.ready:Promise.resolve()).then(drawCI);drawCI();
+kNen.onload=drawCI;kChu.onload=drawCI;kLogo.onload=drawCI;(document.fonts?document.fonts.ready:Promise.resolve()).then(drawCI);drawCI();
 $('ciFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
   const im=new Image();im.onload=()=>{userImg=im;drawCI();capNhatNut();outUpd();URL.revokeObjectURL(im.src)};
   im.onerror=()=>{$('ciMsg').textContent='Không đọc được ảnh này, bạn thử tấm khác nhé.'};
@@ -634,7 +674,7 @@ $('ciCap').addEventListener('input',capNhatNut);
 $('ciOk').addEventListener('change',capNhatNut);
 function capNhatNut(){
   const coAnh=!!userImg, ten=$('ciName').value.trim();
-  $('ciSave').disabled=!coAnh;
+  $('ciSave').disabled=!coAnh;$('ciPrint').disabled=!coAnh;
   $('ciSend').disabled=!(coAnh&&ten&&$('ciOk').checked);
 }
 $('ciSave').addEventListener('click',()=>{
@@ -643,6 +683,16 @@ $('ciSave').addEventListener('click',()=>{
       document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
       $('ciMsg').textContent='Đã tải ảnh về máy. Trên điện thoại, nếu không thấy, nhấn giữ vào ảnh bên dưới để lưu.';outUpd()}
     catch(e){$('ciMsg').textContent='Nhấn giữ vào ảnh bên dưới để lưu về máy.';outUpd()}},'image/jpeg',.92)});
+
+$('ciPrint').addEventListener('click',()=>{
+  if(!userImg)return;
+  try{$('inAnh').src=cv.toDataURL('image/jpeg',.95)}catch(_){
+    $('ciMsg').textContent='Không chuẩn bị được bản in, bạn thử lại nhé.';return}
+  $('ciMsg').textContent='Đang mở hộp thoại in. Chọn máy in ảnh và khổ 10×15 cm, bỏ lề để ảnh tràn viền.';
+  const inRoi=()=>{$('inAnh').removeAttribute('src')};
+  addEventListener('afterprint',inRoi,{once:true});
+  setTimeout(()=>{try{print()}catch(_){$('ciMsg').textContent='Trình duyệt không mở được hộp thoại in.'}},120);
+});
 
 /* --- Gui anh len tuong: dang bieu mau vao khung an, may chu bao ket qua nguoc lai --- */
 let dangGui=false,henGui=null;
