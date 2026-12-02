@@ -256,7 +256,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 </style>
 </head>
 <body>
-<nav aria-label="Mục lục"><div class="wrap"><b>Triển lãm online 2026</b><a href="#lich">Lịch</a><a href="#hanh-trinh">Hành trình</a><a href="#anh">Phòng ảnh</a><a href="#truc-tiep">Ảnh trực tiếp</a><a href="#clb">CLB, đội nhóm</a><a href="#do-vui">Đố vui</a><a href="#loi-nhan">Lời nhắn</a></div></nav>
+<nav aria-label="Mục lục"><div class="wrap"><b>Triển lãm online 2026</b><a href="#lich">Lịch</a><a href="#hanh-trinh">Hành trình</a><a href="#anh">Phòng ảnh</a><a href="#truc-tiep">Ảnh trực tiếp</a><a href="#clb">CLB, đội nhóm</a><a href="#do-vui">Đố vui</a></div></nav>
 
 <header class="hero">
   <div class="heroArt" id="heroArt">
@@ -378,24 +378,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
     <h2>Đố vui sau khi xem triển lãm</h2>
     <p class="sub">Vài câu hỏi nhỏ về hành trình tình nguyện năm 2026. Câu trả lời đều nằm trong phần Hành trình và Phòng ảnh của trang này.</p>
     <div class="quiz" id="quiz" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="band alt" id="loi-nhan">
-  <div class="wrap">
-    <h2>Lời nhắn gửi các tình nguyện viên</h2>
-    <p class="sub">Để lại một lời cảm ơn, lời chúc hay kỷ niệm của bạn với hoạt động tình nguyện. Mỗi người một lời nhắn, gửi lại sẽ thay lời nhắn cũ.</p>
-    <div class="gb">
-      <form id="gbForm">
-        <label for="gbName"><b>Tên của bạn</b></label>
-        <input id="gbName" maxlength="40" required autocomplete="name">
-        <label for="gbText"><b>Lời nhắn</b></label>
-        <textarea id="gbText" maxlength="300" required></textarea>
-        <div class="row"><button class="btn" id="gbSend">Gửi lời nhắn</button></div>
-        <p class="note" id="gbNote">Đang kết nối…</p>
-      </form>
-      <div class="msgs" id="msgs"></div>
-    </div>
   </div>
 </section>
 
@@ -608,7 +590,7 @@ let qi=0,qMiss=0,qLock=false;
 function quiz(){
   const Q=$('quiz');
   if(qi>=QZ.length){
-    Q.innerHTML=`<div class="win"><div class="seal">Hoàn thành<br>đố vui</div><h3>Chúc mừng bạn!</h3><p>Bạn đã trả lời đúng ${QZ.length}/${QZ.length} câu${qMiss?` sau ${qMiss} lần chọn lại`:''}.</p><p>Bạn đã đi qua cả hành trình tình nguyện năm 2026 của các câu lạc bộ, đội, nhóm. Cảm ơn bạn đã dành thời gian cho triển lãm.</p><div class="winGo"><a class="btn o" href="#check-in">Làm khung check-in</a><a class="btn o" href="#loi-nhan">Gửi lời nhắn</a></div><button type="button" class="btn g" id="qAgain">Chơi lại</button></div>`;
+    Q.innerHTML=`<div class="win"><div class="seal">Hoàn thành<br>đố vui</div><h3>Chúc mừng bạn!</h3><p>Bạn đã trả lời đúng ${QZ.length}/${QZ.length} câu${qMiss?` sau ${qMiss} lần chọn lại`:''}.</p><p>Bạn đã đi qua cả hành trình tình nguyện năm 2026 của các câu lạc bộ, đội, nhóm. Cảm ơn bạn đã dành thời gian cho triển lãm.</p><div class="winGo"><a class="btn o" href="#truc-tiep">Chụp ảnh check-in</a><a class="btn o" href="#anh">Xem phòng ảnh</a></div><button type="button" class="btn g" id="qAgain">Chơi lại</button></div>`;
     $('qAgain').onclick=()=>{qi=0;qMiss=0;quiz()};return}
   const [q,o]=QZ[qi];
   Q.innerHTML=`<div class="qhead"><span>Câu ${qi+1}/${QZ.length}</span><span>Gợi ý: xem phần Hành trình và Phòng ảnh</span></div><div class="bar"><i style="width:${qi/QZ.length*100}%"></i></div><h3>${esc(q)}</h3><div class="opts">${o.map((t,i)=>`<button type="button" data-a="${i}">${esc(t)}</button>`).join('')}</div><p class="fb" id="qfb"></p>`;
@@ -623,45 +605,52 @@ const kChu=new Image();kChu.src='img/nd-typo.png';
 const kLogo=new Image();kLogo.src='img/nd-logo.png';
 function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
 function drawCI(){
-  const W=1080,H=1350;cx.clearRect(0,0,W,H);
+  const W=1080,H=1350,LE=62;cx.clearRect(0,0,W,H);
+  // nen nhan dien
   cx.fillStyle='#eaf3ff';cx.fillRect(0,0,W,H);
   if(kNen.complete&&kNen.naturalWidth){
     const s=Math.max(W/kNen.naturalWidth,H/kNen.naturalHeight),w=kNen.naturalWidth*s,h=kNen.naturalHeight*s;
     cx.drawImage(kNen,(W-w)/2,(H-h)/2,w,h);
   }
-  // logo chu chuong trinh
-  let yd=40;
-  if(kChu.complete&&kChu.naturalWidth){
-    const w=860,h=w*kChu.naturalHeight/kChu.naturalWidth;
-    cx.drawImage(kChu,(W-w)/2,yd,w,h);yd+=h;
-  }else{yd+=320}
-  // o dat anh
-  const px=62,py=Math.round(yd+34),pw=W-124,ph=682;
+  // 1. cum logo tren cung
+  let y=34;
+  const wL=300,hL=kLogo.naturalWidth?wL*kLogo.naturalHeight/kLogo.naturalWidth:133;
+  if(kLogo.complete&&kLogo.naturalWidth)cx.drawImage(kLogo,(W-wL)/2,y,wL,hL);
+  y+=hL+8;
+  // 2. logo chu chuong trinh
+  const wC=800,hC=kChu.naturalWidth?wC*kChu.naturalHeight/kChu.naturalWidth:305;
+  if(kChu.complete&&kChu.naturalWidth)cx.drawImage(kChu,(W-wC)/2,y,wC,hC);
+  y+=hC+22;
+  // 4. bang chu duoi cung (tinh truoc de biet cho con lai cho anh)
+  const bH=158,bY=H-30-bH;
+  // 3. o dat anh
+  const px=LE,py=Math.round(y),pw=W-LE*2,ph=bY-40-py;
   cx.save();rr(px,py,pw,ph,30);cx.fillStyle='#dfe9fb';cx.fill();cx.clip();
   if(userImg){const s=Math.max(pw/userImg.width,ph/userImg.height),w=userImg.width*s,h=userImg.height*s;
     cx.drawImage(userImg,px+(pw-w)/2,py+(ph-h)/2,w,h)}
   else{cx.fillStyle='#5b6c8e';cx.font='600 38px "Be Vietnam Pro",sans-serif';cx.textAlign='center';
-    cx.fillText('Ảnh của bạn ở đây',W/2,py+ph/2)}
+    cx.textBaseline='middle';cx.fillText('Ảnh của bạn ở đây',W/2,py+ph/2);cx.textBaseline='alphabetic'}
   cx.restore();
-  cx.lineWidth=10;cx.strokeStyle='#fff';rr(px,py,pw,ph,30);cx.stroke();
-  // the hashtag nam de len canh duoi o anh
-  cx.fillStyle='#e3202c';rr(px+28,py+ph-44,436,70,35);cx.fill();
-  cx.fillStyle='#fff';cx.font='800 33px "Be Vietnam Pro",sans-serif';cx.textAlign='left';
-  cx.fillText('#TôiLàTìnhNguyệnViên',px+56,py+ph+3);
-  // chu duoi khung
-  const yc=py+ph+92;
-  cx.textAlign='center';cx.fillStyle='#0a2f7c';
+  cx.save();cx.shadowColor='rgba(10,47,124,.28)';cx.shadowBlur=24;cx.shadowOffsetY=8;
+  cx.lineWidth=10;cx.strokeStyle='#fff';rr(px,py,pw,ph,30);cx.stroke();cx.restore();
+  // the hashtag de len mep duoi anh
+  cx.font='800 33px "Be Vietnam Pro",sans-serif';
+  const tg='#TôiLàTìnhNguyệnViên',tw=cx.measureText(tg).width+64;
+  cx.fillStyle='#e3202c';rr(px+28,py+ph-35,tw,70,35);cx.fill();
+  cx.fillStyle='#fff';cx.textAlign='left';cx.textBaseline='middle';cx.fillText(tg,px+60,py+ph);
+  // bang chu: nen xanh dam de chu luon noi
+  const g=cx.createLinearGradient(0,bY,0,bY+bH);g.addColorStop(0,'#0b45b5');g.addColorStop(1,'#0a2f7c');
+  cx.save();cx.shadowColor='rgba(10,47,124,.3)';cx.shadowBlur=20;cx.shadowOffsetY=6;
+  cx.fillStyle=g;rr(LE,bY,W-LE*2,bH,28);cx.fill();cx.restore();
+  cx.textAlign='center';cx.textBaseline='alphabetic';
   const nm=$('ciName').value.trim();
-  cx.font='800 44px "Be Vietnam Pro",sans-serif';
-  cx.fillText(nm?nm.slice(0,40):'Tôi đã có mặt tại Ngày hội!',W/2,yc);
-  cx.font='500 29px "Be Vietnam Pro",sans-serif';cx.fillStyle='#1d4a9c';
-  cx.fillText('Ngày hội Quốc tế những người tình nguyện · 05.12.2026',W/2,yc+50);
-  cx.fillText('Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu',W/2,yc+94);
-  // cum logo goc duoi
-  if(kLogo.complete&&kLogo.naturalWidth){
-    const w=210,h=w*kLogo.naturalHeight/kLogo.naturalWidth;
-    cx.drawImage(kLogo,W-w-40,H-h-26,w,h);
-  }
+  cx.fillStyle='#fff';cx.font='800 42px "Be Vietnam Pro",sans-serif';
+  let tx=nm?nm.slice(0,40):'Tôi đã có mặt tại Ngày hội!';
+  while(cx.measureText(tx).width>W-LE*2-60&&tx.length>4)tx=tx.slice(0,-2)+'…';
+  cx.fillText(tx,W/2,bY+60);
+  cx.fillStyle='#cfe0ff';cx.font='500 27px "Be Vietnam Pro",sans-serif';
+  cx.fillText('Ngày hội Quốc tế những người tình nguyện · 05.12.2026',W/2,bY+103);
+  cx.fillText('Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu',W/2,bY+139);
 }
 const outUpd=()=>{if(!userImg)return;try{$('ciOut').src=cv.toDataURL('image/jpeg',.9);$('ciOut').hidden=false}catch(_){}};
 kNen.onload=drawCI;kChu.onload=drawCI;kLogo.onload=drawCI;(document.fonts?document.fonts.ready:Promise.resolve()).then(drawCI);drawCI();
@@ -755,9 +744,6 @@ $('wall').addEventListener('click',async e=>{
   if(t){view=TUONG.map(a=>({f:a.img,c:a.cap||a.name||'Khách tham gia',d:a.cap?(a.name||''):'',g:''}));open(+t.dataset.w)}
 });
 
-function renderMsgs(list){$('msgs').innerHTML=list.length?list.map(m=>`<article class="msg"><p>${esc(m.text||'')}</p><b>${esc(m.name||'')}</b></article>`).join(''):`<p class="empty">Chưa có lời nhắn nào.</p>`}
-renderMsgs([]);
-const gbOff=t=>{$('gbNote').textContent=t;$('gbSend').disabled=true;$('gbName').disabled=true;$('gbText').disabled=true};
 
 /* --- Loi nhan va tha tim: goi thang web app Apps Script bang JSONP, chay duoc tren moi may chu --- */
 (async()=>{const c=window.claude;if(c&&c.use){try{dl=await c.use('downloads')}catch(_){}}})();
@@ -789,25 +775,9 @@ async function napTim(){
   catch(e){canLike=false;$('heartNote').hidden=false;$('heartNote').textContent='Chưa tải được lượt thả tim.'}
   renderGrid();
 }
-async function napLoiNhan(){
-  if(!API){gbOff('Trang chưa nối được máy chủ lời nhắn.');return}
-  try{renderMsgs(await goi('dsLoiNhan'))}
-  catch(e){$('gbNote').textContent='Chưa tải được lời nhắn, bạn thử lại sau.'}
-}
 
-$('gbNote').textContent='Lời nhắn của bạn sẽ hiện ngay cho mọi người cùng xem.';
-$('gbForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const ten=$('gbName').value.trim().slice(0,40),loi=$('gbText').value.trim().slice(0,300);
-  if(!ten||!loi){$('gbNote').textContent='Bạn điền tên và lời nhắn giúp nhé.';return}
-  $('gbSend').disabled=true;$('gbNote').textContent='Đang gửi…';
-  try{await goi('guiLoiNhan',{uid:UID,name:ten,text:loi});
-    $('gbNote').textContent='Đã gửi, cảm ơn bạn! Gửi lại sẽ thay lời nhắn cũ.';await napLoiNhan()}
-  catch(err){$('gbNote').textContent=err.message||'Chưa gửi được, bạn thử lại nhé.'}
-  finally{$('gbSend').disabled=false}
-});
-napLoiNhan();napTim();napTuong();
-setInterval(()=>{if(!document.hidden){napLoiNhan();napTim()}},60000);
+napTim();napTuong();
+setInterval(()=>{if(!document.hidden)napTim()},60000);
 setInterval(()=>{if(!document.hidden)napTuong()},45000);
 
 quiz();render();
