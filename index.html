@@ -128,7 +128,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .fb{min-height:1.6em;margin:12px 0;font-weight:600}
 .win{text-align:center}
 .win .seal{width:150px;height:150px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:800;font-size:20px;line-height:1.15;box-shadow:0 0 0 8px light-dark(#ffe2e4,#4a1218)}
-.win code{font:800 22px "Be Vietnam Pro",sans-serif;letter-spacing:.06em;color:var(--blue);background:var(--panel);padding:6px 12px;border-radius:8px}
+.winGo{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:4px 0 2px}
 .ci{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
 .ci canvas,.ci img.out{width:100%;max-width:440px;aspect-ratio:4/5;border-radius:12px;box-shadow:0 16px 40px -20px rgba(10,47,124,.6);display:block;background:var(--panel)}
 .ci .ctrl{display:grid;gap:12px;align-content:start}
@@ -155,6 +155,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 .lb button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:0 14px}
 .lb .cap{font-size:14px;min-width:12em;max-width:52ch;text-align:center}
 @media(max-width:820px){.trip,.ci,.gb{grid-template-columns:1fr}}
+.noi{display:block;margin-top:6px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--orange)}
 /* --- Ban do anh: ban do that, moi chuyen di la mot ghim --- */
 .mapv{display:grid;grid-template-columns:minmax(260px,1.05fr) 1.15fr;gap:18px;align-items:start}
 .mapCanvas{background:#0a1e4d;border-radius:14px;padding:10px;box-shadow:0 18px 40px -24px rgba(10,47,124,.8)}
@@ -260,7 +261,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 <section class="band" id="lich">
   <div class="wrap">
     <h2>Lịch Ngày hội 05/12</h2>
-    <p class="sub">Các hoạt động diễn ra trong ngày tại Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu.</p>
+    <p class="sub">Các hoạt động trong ngày 05/12/2026. Phần lớn diễn ra tại Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu; những hoạt động ở nơi khác được ghi rõ địa điểm bên dưới.</p>
     <ol class="sched" id="sched"></ol>
     <p class="note">Lịch theo kế hoạch tổ chức, có thể được Ban Tổ chức điều chỉnh.</p>
   </div>
@@ -324,7 +325,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 <section class="band alt" id="do-vui">
   <div class="wrap">
     <h2>Đố vui sau khi xem triển lãm</h2>
-    <p class="sub">Trả lời đúng tất cả câu hỏi để nhận màn hình chúc mừng, đưa cho nhân sự tại quầy quà của Ngày hội.</p>
+    <p class="sub">Vài câu hỏi nhỏ về hành trình tình nguyện năm 2026. Câu trả lời đều nằm trong phần Hành trình và Phòng ảnh của trang này.</p>
     <div class="quiz" id="quiz" aria-live="polite"></div>
   </div>
 </section>
@@ -383,15 +384,16 @@ const SCHED=[
  ["07g00 - 08g00","Lễ phát động và khai mạc Ngày hội Quốc tế những người tình nguyện lần thứ 15 và Liên hoan CLB, đội, nhóm toàn thành",""],
  ["07g00 - 21g00","Triển lãm ảnh “Sức trẻ thành phố tình nguyện vì cộng đồng”","Giới thiệu các CLB, đội, nhóm tình nguyện tiêu biểu năm 2026"],
  ["07g00 - 11g30","Khám và tư vấn các bệnh lý về mắt","Miễn phí cho hội viên, thanh niên và người dân"],
+ ["07g00 - 11g30","Hiến máu tình nguyện","Hưởng ứng Ngày hội, góp nguồn máu phục vụ cấp cứu và điều trị dịp Tết Nguyên đán","Trung tâm Cung ứng dịch vụ công Phường Thủ Đức, 281 Võ Văn Ngân, phường Thủ Đức, TP.HCM"],
  ["07g00 - 17g00","Không gian “Học sẻ chia - Trao giá trị - Kết nối yêu thương”","Gian hàng giới thiệu hoạt động của các CLB, đội, nhóm"],
- ["07g00 - 17g00","Không gian trải nghiệm “Thành phố tôi yêu”","Hành trình 5 trạm, nhận quà khi hoàn thành"],
+ ["07g00 - 17g00","Không gian trải nghiệm “Thành phố tôi yêu”","Hành trình 5 trạm trải nghiệm trong khuôn viên Ngày hội"],
  ["07g00 - 17g00","Chương trình “Góp yêu thương - Sẻ chia hạnh phúc”","Quyên góp tập sách, balo, áo ấm, nhu yếu phẩm cho chương trình Xuân biên giới 2027"],
  ["08g00 - 09g30","Toạ đàm “Ứng dụng chuyển đổi số trong hoạt động tình nguyện”",""],
- ["08g30 - 12g00","Chương trình “Chắp cánh tương lai”","Tại Trung tâm Bảo trợ và Công tác xã hội, 26 Ngô Quyền, phường Rạch Dừa"],
+ ["08g30 - 12g00","Chương trình “Chắp cánh tương lai”","Thăm, tặng quà và trao học bổng cho thiếu nhi có hoàn cảnh khó khăn","Trung tâm Bảo trợ và Công tác xã hội, 26 Ngô Quyền, phường Rạch Dừa"],
  ["09g00 - 10g30","Sân chơi “Chúng tôi là tình nguyện viên”",""],
  ["15g00 - 16g00","Không gian Acoustic",""],
  ["18g00 - 21g00","Lễ tuyên dương tập thể, cá nhân tiêu biểu trong hoạt động công tác xã hội và tình nguyện năm 2026, tổng kết Ngày hội",""]];
-$('sched').innerHTML=SCHED.map(([t,n,d])=>`<li><time>${esc(t)}</time><div><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:''}</div></li>`).join('');
+$('sched').innerHTML=SCHED.map(([t,n,d,noi])=>`<li><time>${esc(t)}</time><div><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:''}${noi?`<em class="noi">Diễn ra tại ${esc(noi)}</em>`:''}</div></li>`).join('');
 
 const GROUPS=[
  {id:"doi-ctxh",name:"Đội Công tác xã hội Thanh niên Thành phố",unit:"Trung tâm Công tác xã hội Thanh niên Thành phố",desc:"Hành trình tình nguyện năm 2026: Mùa hè xanh tại Lâm Đồng, về với biên giới, chăm lo thiếu nhi và gia đình chính sách, giao lưu cùng các đơn vị lực lượng vũ trang."},
@@ -451,7 +453,7 @@ const LIVE='https://script.google.com/macros/s/AKfycbwCHfCjOiaS3DdBzN3bG23Cal9cF
     b.innerHTML=`<iframe class="live" src="${esc(u)}" title="Tường ảnh trực tiếp Ngày hội Tình nguyện 2026" loading="lazy"></iframe><p class="note">Khung trên là trang chụp ảnh trực tiếp. Nếu khung không hiện, <a href="${esc(u)}" target="_blank" rel="noopener">mở ở tab mới</a>. Tại Ngày hội bạn cũng có thể quét mã QR dán ở quầy.</p>`}
 }
 
-let LIKES={},MINE=new Set(),likeRef=null,canLike=false,likeBusy=false;
+let LIKES={},MINE=new Set(),canLike=false,likeBusy=false;
 function renderTabs(){
   const list=[{id:'all',name:'Tất cả'}].concat(GROUPS.filter(g=>PH.some(p=>p.g===g.id)));
   $('tabs').innerHTML=list.map(g=>`<button type="button" data-g="${esc(g.id)}" aria-pressed="${g.id===cur}">${esc(g.name)}${g.id!=='all'?` (${PH.filter(p=>p.g===g.id).length})`:''}</button>`).join('');
@@ -551,8 +553,14 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('cards').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;cur=b.dataset.open;renderTabs();renderGrid();$('anh').scrollIntoView()});
 function onPhoto(e){const h=e.target.closest('.heart');if(h){toggleLike(h.dataset.k);return}const b=e.target.closest('.ph');if(b){view=b.dataset.src==='map'?MVIEW:(cur==='all'?PH:PH.filter(p=>p.g===cur));open(+b.dataset.i)}}
 $('grid').addEventListener('click',onPhoto);$('hallIn').addEventListener('click',onPhoto);$('mapSide').addEventListener('click',onPhoto);
-async function toggleLike(k){if(!likeRef||likeBusy)return;likeBusy=true;MINE.has(k)?MINE.delete(k):MINE.add(k);renderGrid();
-  try{await likeRef.set({ids:[...MINE]})}catch(e){$('heartNote').hidden=false;$('heartNote').textContent='Chưa lưu được lượt thả tim của bạn.';if(e&&e.code==='invalid_argument'){canLike=false;renderGrid()}}finally{likeBusy=false}}
+async function toggleLike(k){
+  if(!canLike||likeBusy)return;likeBusy=true;
+  const bat=!MINE.has(k);
+  bat?MINE.add(k):MINE.delete(k);LIKES[k]=Math.max(0,(LIKES[k]||0)+(bat?1:-1));renderGrid();
+  try{await goi('thaTim',{uid:UID,anh:k,bat:bat?1:0});$('heartNote').hidden=true}
+  catch(e){bat?MINE.delete(k):MINE.add(k);LIKES[k]=Math.max(0,(LIKES[k]||0)+(bat?-1:1));renderGrid();
+    $('heartNote').hidden=false;$('heartNote').textContent='Chưa lưu được lượt thả tim, bạn thử lại nhé.'}
+  finally{likeBusy=false}}
 
 let last=null;
 function show(i){idx=(i+view.length)%view.length;const p=view[idx];$('lbImg').src=p.f;$('lbImg').alt=p.c||('Ảnh hoạt động '+gName(p.g));$('lbCap').textContent=`${p.c?p.c+(p.d?' · '+p.d:''):gName(p.g)} · ${idx+1}/${view.length}`}
@@ -572,8 +580,8 @@ const QZ=[
 let qi=0,qMiss=0,qLock=false;
 function quiz(){
   const Q=$('quiz');
-  if(qi>=QZ.length){const code='TN'+String(Math.floor(1000+Math.random()*9000));
-    Q.innerHTML=`<div class="win"><div class="seal">Hoàn thành<br>đố vui</div><h3>Chúc mừng bạn!</h3><p>Bạn đã trả lời đúng ${QZ.length}/${QZ.length} câu${qMiss?` sau ${qMiss} lần chọn lại`:''}.</p><p>Đưa màn hình này cho nhân sự tại quầy quà. Mã của bạn: <code>${code}</code></p><p class="note">${esc(new Date().toLocaleString('vi-VN'))}</p><button type="button" class="btn g" id="qAgain">Chơi lại</button></div>`;
+  if(qi>=QZ.length){
+    Q.innerHTML=`<div class="win"><div class="seal">Hoàn thành<br>đố vui</div><h3>Chúc mừng bạn!</h3><p>Bạn đã trả lời đúng ${QZ.length}/${QZ.length} câu${qMiss?` sau ${qMiss} lần chọn lại`:''}.</p><p>Bạn đã đi qua cả hành trình tình nguyện năm 2026 của các câu lạc bộ, đội, nhóm. Cảm ơn bạn đã dành thời gian cho triển lãm.</p><div class="winGo"><a class="btn o" href="#check-in">Làm khung check-in</a><a class="btn o" href="#loi-nhan">Gửi lời nhắn</a></div><button type="button" class="btn g" id="qAgain">Chơi lại</button></div>`;
     $('qAgain').onclick=()=>{qi=0;qMiss=0;quiz()};return}
   const [q,o]=QZ[qi];
   Q.innerHTML=`<div class="qhead"><span>Câu ${qi+1}/${QZ.length}</span><span>Gợi ý: xem phần Hành trình và Phòng ảnh</span></div><div class="bar"><i style="width:${qi/QZ.length*100}%"></i></div><h3>${esc(q)}</h3><div class="opts">${o.map((t,i)=>`<button type="button" data-a="${i}">${esc(t)}</button>`).join('')}</div><p class="fb" id="qfb"></p>`;
@@ -614,27 +622,55 @@ function renderMsgs(list){$('msgs').innerHTML=list.length?list.map(m=>`<article 
 renderMsgs([]);
 const gbOff=t=>{$('gbNote').textContent=t;$('gbSend').disabled=true;$('gbName').disabled=true;$('gbText').disabled=true};
 
-(async()=>{
-  const c=window.claude;
-  if(!(c&&c.use)){gbOff('Lời nhắn chỉ xem và gửi được khi mở trang trên Claude.');return}
-  try{dl=await c.use('downloads')}catch(_){}
-  let db=null,user=null,uid=null,write=null;
-  try{db=await c.use('db');user=await c.use('user')}catch(_){}
-  if(user){try{uid=await user.id()}catch(_){}try{write=await user.can('data.write')}catch(_){}}
-  if(!db){gbOff('Lời nhắn chỉ xem và gửi được khi đăng nhập Claude bằng tài khoản được mời.');return}
-  const t=setTimeout(()=>{$('gbNote').textContent='Chưa tải được lời nhắn, vui lòng thử lại sau.'},10000);
-  db.collection('msgs').orderBy('ts','desc').limit(120).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(t);renderMsgs(s.docs.map(d=>d.data()||{}))},()=>clearTimeout(t));
-  db.collection('likes').onSnapshot(s=>{const L={};s.docs.forEach(d=>{const v=d.data();const ids=v&&Array.isArray(v.ids)?v.ids:[];ids.forEach(k=>{L[k]=(L[k]||0)+1});if(d.id===uid)MINE=new Set(ids)});LIKES=L;renderGrid()},()=>{});
-  if(!uid||write===false){gbOff('Bạn đang xem ở chế độ chỉ đọc: xem được lời nhắn và lượt tim, chưa gửi được.');$('heartNote').hidden=false;$('heartNote').textContent='Lượt tim chỉ ghi được với tài khoản được mời tham gia trang.';renderGrid();return}
-  canLike=true;likeRef=db.collection('likes').doc(uid);renderGrid();
-  const mine=db.collection('msgs').doc(uid);
-  try{const s=await mine.get();if(s.exists){const v=s.data()||{};$('gbName').value=v.name||'';$('gbText').value=v.text||''}}catch(_){}
-  $('gbNote').textContent='Lời nhắn sẽ hiện ngay cho mọi người xem trang.';
-  $('gbForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('gbName').value.trim().slice(0,40),text=$('gbText').value.trim().slice(0,300);if(!name||!text)return;
-    $('gbSend').disabled=true;try{await mine.set({name,text,ts:Date.now()});$('gbNote').textContent='Đã gửi, cảm ơn bạn!'}
-    catch(err){if(err&&err.code==='invalid_argument')gbOff('Tài khoản của bạn chưa được phép gửi lời nhắn.');else $('gbNote').textContent='Chưa gửi được, bạn thử lại nhé.'}
-    finally{if(!$('gbName').disabled)$('gbSend').disabled=false}});
-})();
+/* --- Loi nhan va tha tim: goi thang web app Apps Script bang JSONP, chay duoc tren moi may chu --- */
+(async()=>{const c=window.claude;if(c&&c.use){try{dl=await c.use('downloads')}catch(_){}}})();
+
+const API=LIVE?LIVE+(LIVE.includes('?')?'&':'?')+'p=api':'';
+let UID=null;
+try{UID=localStorage.getItem('tl_uid')||'';if(!UID){UID='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem('tl_uid',UID)}}
+catch(_){UID='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
+
+let cbSo=0;
+function goi(fn,tham){
+  return new Promise((xong,hong)=>{
+    if(!API){hong(new Error('Trang chưa nối được máy chủ.'));return}
+    const cb='__tl'+(++cbSo)+Date.now().toString(36),sc=document.createElement('script');
+    const hen=setTimeout(()=>{don();hong(new Error('Mạng chậm, bạn thử lại nhé.'))},16000);
+    function don(){clearTimeout(hen);try{delete window[cb]}catch(_){window[cb]=null}if(sc.parentNode)sc.remove()}
+    window[cb]=r=>{don();r&&r.ok?xong(r.d):hong(new Error((r&&r.loi)||'Chưa gửi được.'))};
+    sc.onerror=()=>{don();hong(new Error('Chưa nối được máy chủ.'))};
+    const q=Object.keys(tham||{}).map(k=>k+'='+encodeURIComponent(tham[k])).join('&');
+    sc.src=API+'&fn='+fn+'&cb='+cb+(q?'&'+q:'');
+    document.head.appendChild(sc);
+  });
+}
+
+async function napTim(){
+  if(!API){canLike=false;renderGrid();return}
+  try{const r=await goi('dsTim',{uid:UID});
+    LIKES=(r&&r.dem)||{};MINE=new Set((r&&r.cua)||[]);canLike=true;$('heartNote').hidden=true}
+  catch(e){canLike=false;$('heartNote').hidden=false;$('heartNote').textContent='Chưa tải được lượt thả tim.'}
+  renderGrid();
+}
+async function napLoiNhan(){
+  if(!API){gbOff('Trang chưa nối được máy chủ lời nhắn.');return}
+  try{renderMsgs(await goi('dsLoiNhan'))}
+  catch(e){$('gbNote').textContent='Chưa tải được lời nhắn, bạn thử lại sau.'}
+}
+
+$('gbNote').textContent='Lời nhắn của bạn sẽ hiện ngay cho mọi người cùng xem.';
+$('gbForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const ten=$('gbName').value.trim().slice(0,40),loi=$('gbText').value.trim().slice(0,300);
+  if(!ten||!loi){$('gbNote').textContent='Bạn điền tên và lời nhắn giúp nhé.';return}
+  $('gbSend').disabled=true;$('gbNote').textContent='Đang gửi…';
+  try{await goi('guiLoiNhan',{uid:UID,name:ten,text:loi});
+    $('gbNote').textContent='Đã gửi, cảm ơn bạn! Gửi lại sẽ thay lời nhắn cũ.';await napLoiNhan()}
+  catch(err){$('gbNote').textContent=err.message||'Chưa gửi được, bạn thử lại nhé.'}
+  finally{$('gbSend').disabled=false}
+});
+napLoiNhan();napTim();
+setInterval(()=>{if(!document.hidden){napLoiNhan();napTim()}},60000);
 
 quiz();render();
 /* --- Bia: anh chay lien tuc, chuyen mem, co zoom cham --- */
