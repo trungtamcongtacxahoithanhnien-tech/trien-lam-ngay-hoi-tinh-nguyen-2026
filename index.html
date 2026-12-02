@@ -222,6 +222,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 .bao{position:absolute;top:8px;right:8px;border:0;border-radius:999px;cursor:pointer;
   background:rgba(8,20,48,.62);color:#fff;font:600 11.5px "Be Vietnam Pro",sans-serif;padding:5px 10px}
 .bao[disabled]{opacity:.55;cursor:default}
+.xinIn{margin-top:8px;border:0;border-radius:999px;cursor:pointer;background:#f7941d;color:#1b1200;font:700 12.5px "Be Vietnam Pro",sans-serif;padding:6px 12px}
+.xinIn[disabled]{opacity:.6;cursor:default}
+.mayInTT{position:fixed;left:18px;top:76px;z-index:31;background:rgba(10,47,124,.92);color:#fff;border-radius:12px;padding:8px 12px;font:600 13px/1.35 "Be Vietnam Pro",sans-serif;box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
 @media(max-width:600px){.wall{columns:2 140px;column-gap:9px}}
 /* --- Ban do anh: ban do that, moi chuyen di la mot ghim --- */
 .mapv{display:grid;grid-template-columns:minmax(260px,1.05fr) 1.15fr;gap:18px;align-items:start}
@@ -389,6 +392,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
         <div class="row">
           <button type="button" class="btn" id="ciSend" disabled>Gửi lên tường ảnh</button>
           <button type="button" class="btn o" id="ciSave" disabled>Lưu về máy</button>
+          <button type="button" class="btn g" id="ciIn" hidden>In ảnh tại quầy</button>
         </div>
         <p class="note" id="ciMsg">Ảnh được ghép khung ngay trên máy bạn. Chỉ khi bạn bấm “Gửi lên tường ảnh” thì ảnh mới rời khỏi máy.</p>
         <img class="out" id="ciOut" alt="Ảnh check-in của bạn" hidden>
@@ -432,6 +436,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
   <div class="nav"><button id="lbPrev" aria-label="Ảnh trước">‹ Trước</button><span class="cap" id="lbCap"></span><button id="lbNext" aria-label="Ảnh sau">Sau ›</button><button id="lbClose">Đóng</button></div>
 </div>
 
+<script src="in-anh.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -734,6 +739,8 @@ addEventListener('message',e=>{
   const d=e.data;if(!d||d.tuNgayHoi!==1||!d.kq)return;
   clearTimeout(henGui);dangGui=false;capNhatNut();
   if(d.kq.ok){
+    if(d.kq.id){CUA_TOI.add(String(d.kq.id));try{localStorage.setItem('tl_cua_toi',JSON.stringify([...CUA_TOI]))}catch(_){}
+      anhVuaGui=String(d.kq.id);$('ciIn').hidden=false;$('ciIn').disabled=XIN_IN.has(anhVuaGui);$('ciIn').textContent=XIN_IN.has(anhVuaGui)?'Đã gửi lệnh in':'In ảnh tại quầy'}
     $('ciMsg').textContent=d.kq.duyetNgay
       ? 'Ảnh đã lên tường, cảm ơn bạn!'
       : 'Đã nhận ảnh. Ảnh đang chờ Ban Tổ chức xem qua rồi sẽ hiện trên tường.';
@@ -743,6 +750,20 @@ addEventListener('message',e=>{
     $('ciMsg').textContent=d.kq.loi||'Chưa gửi được, bạn thử lại nhé.';
   }
 });
+
+/* --- In anh tai quay: nguoi tham gia chi in duoc anh cua chinh minh --- */
+let CUA_TOI=new Set(),XIN_IN=new Set(),anhVuaGui='';
+try{CUA_TOI=new Set(JSON.parse(localStorage.getItem('tl_cua_toi')||'[]'))}catch(_){}
+try{XIN_IN=new Set(JSON.parse(localStorage.getItem('tl_xin_in')||'[]'))}catch(_){}
+async function guiLenhIn(id,nut){
+  if(!id||XIN_IN.has(id))return;
+  nut.disabled=true;const cu=nut.textContent;nut.textContent='Đang gửi lệnh in…';
+  try{await HangIn.xinIn(id);XIN_IN.add(id);try{localStorage.setItem('tl_xin_in',JSON.stringify([...XIN_IN]))}catch(_){}
+    nut.textContent='Đã gửi lệnh in';
+    $('ciMsg').textContent='Đã gửi lệnh in. Ảnh sẽ được in tại quầy ngay khi lên tường — bạn ra quầy nhận ảnh nhé.';
+  }catch(e){nut.disabled=false;nut.textContent=cu;$('ciMsg').textContent='Chưa gửi được lệnh in, bạn thử lại nhé.'}
+}
+$('ciIn').addEventListener('click',e=>guiLenhIn(anhVuaGui,e.currentTarget));
 
 /* --- Tuong anh truc tiep --- */
 let TUONG=[],daBao=new Set();
@@ -755,7 +776,7 @@ function veTuong(){
   w.innerHTML=TUONG.map((a,i)=>{const b=daBao.has(a.id);
     return `<figure class="wallIt"><button type="button" data-w="${i}">`
       +`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(a.th)}" alt="${esc(a.cap||('Ảnh của '+(a.name||'khách tham gia')))}">`
-      +`</button><figcaption class="d">${a.cap?`<b>${esc(a.cap)}</b>`:''}<small>${esc(a.name||'Khách tham gia')}</small></figcaption>`
+      +`</button><figcaption class="d">${a.cap?`<b>${esc(a.cap)}</b>`:''}<small>${esc(a.name||'Khách tham gia')}</small>`+(CUA_TOI.has(a.id)?`<br><button type="button" class="xinIn" data-in="${esc(a.id)}" ${XIN_IN.has(a.id)?'disabled':''}>${XIN_IN.has(a.id)?'Đã gửi lệnh in':'In ảnh tại quầy'}</button>`:'')+`</figcaption>`
       +`<button type="button" class="bao" data-bao="${esc(a.id)}" ${b?'disabled':''}>${b?'Đã báo':'Báo ảnh'}</button></figure>`}).join('');
 }
 
@@ -813,6 +834,13 @@ if(CHE_TV){
   q.querySelector('.qrMo').addEventListener('click',e=>{e.stopPropagation();datThu(false)});
   ['pointerdown','keydown','wheel','touchstart','mousemove'].forEach(ev=>addEventListener(ev,()=>{if(!khungTC)thucDay()},{passive:true}));
   thucDay();
+  if(/[?&]in=1\b/.test(location.search)&&window.HangIn){
+    const tt=document.createElement('div');tt.className='mayInTT';tt.setAttribute('role','status');document.body.appendChild(tt);
+    HangIn.batMayIn({bao:s=>{
+      const cho=s.hang.filter(h=>!h.daIn).length;
+      tt.textContent=s.loi?('Máy in: '+s.loi):s.dangIn?('Đang in ảnh của '+(s.dangIn.name||'khách')+'…'):('Máy in sẵn sàng'+(cho?' · '+cho+' ảnh trong hàng chờ':''));
+    }});
+  }
 }
 
 /* --- Loi nhan bay ngang tren anh nen dau trang (chi chu, khong anh) --- */
@@ -851,6 +879,8 @@ async function napTuong(){
   catch(e){$('wallNote').textContent='Chưa tải được tường ảnh, bạn thử lại sau.'}
 }
 $('wall').addEventListener('click',async e=>{
+  const ni=e.target.closest('[data-in]');
+  if(ni){guiLenhIn(ni.dataset.in,ni);return}
   const b=e.target.closest('[data-bao]');
   if(b){b.disabled=true;b.textContent='Đã báo';daBao.add(b.dataset.bao);
     try{localStorage.setItem('tl_bao',JSON.stringify([...daBao]))}catch(_){}

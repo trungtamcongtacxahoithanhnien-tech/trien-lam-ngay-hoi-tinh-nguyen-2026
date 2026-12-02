@@ -15,6 +15,7 @@ Tài liệu này đủ để một phiên Claude mới (hoặc người khác) l
 | **Trang triển lãm** | https://trungtamcongtacxahoithanhnien-tech.github.io/trien-lam-ngay-hoi-tinh-nguyen-2026/ | Công khai. Gửi cho mọi người |
 | **TV / máy chiếu tại quầy** | `…/?tv=1` | Bật chế độ quầy (xem mục 3.6) |
 | Màn hình trình chiếu riêng | `…/man-hinh.html` | Chỉ chiếu tường ảnh + mã QR, không có các mục khác |
+| **Máy in tại quầy** | `…/may-in.html` | Mở trên máy tính nối máy in (mục 3.8) |
 | Chụp ảnh bằng điện thoại | `…/#truc-tiep` | Mã QR trên TV mở đúng chỗ này |
 | **Trang gỡ nhanh (quản trị)** | `…/quan-tri.html` | Lần đầu nhập **mã quản trị** (ghi trong tài liệu bàn giao ở Project, **không ghi ở đây vì repo công khai**), trình duyệt sẽ nhớ. Chỉ đưa cho người trực |
 | Repo mã nguồn | https://github.com/trungtamcongtacxahoithanhnien-tech/trien-lam-ngay-hoi-tinh-nguyen-2026 | GitHub Pages lấy từ nhánh `main`, thư mục gốc |
@@ -89,14 +90,14 @@ Bản đồ vẽ từ `map.json` (khung kinh độ 104.8–109.2, vĩ độ 9.4�
 ### 3.4 Sắc màu Thành phố (vế "Mỗi tình nguyện viên – Một sắc màu…") — mục `#truc-tiep`
 Đổi tên từ "Ảnh trực tiếp". Gộp khung check-in với tường ảnh.
 1. Bấm **Chụp hoặc chọn ảnh** → ảnh tự ghép vào khung 1080×1350 (`drawCI()`): cụm logo trên cùng, chữ chương trình, ảnh, nhãn #TôiLàTìnhNguyệnViên, bảng xanh dưới cùng có tên, dòng "Mỗi tình nguyện viên – Một sắc màu tươi đẹp của Thành phố", ngày và nơi.
-2. Điền tên, lời nhắn, tick đồng ý → **Gửi lên tường ảnh** hoặc **Lưu về máy**. Nút In ảnh đã bỏ theo yêu cầu.
+2. Điền tên, lời nhắn, tick đồng ý → **Gửi lên tường ảnh** hoặc **Lưu về máy**; gửi xong có thêm **In ảnh tại quầy**.
 3. Thẻ **"Đang xem trên TV hoặc máy chiếu?"** có mã QR (chỉ hiện trên màn hình lớn).
 4. Tường ảnh tự làm mới 15 giây (8 giây ở chế độ TV), mỗi ảnh có nút **Báo ảnh**. Nút **Trình chiếu toàn màn hình** mở `man-hinh.html` phủ lên trang, chạm để quay lại.
 
 ### 3.5 CLB, đội nhóm · Đố vui
 Thẻ giới thiệu từ mảng `GROUPS` (bấm mở đúng phòng ảnh). Đố vui 6 câu, không có quà.
 
-Đã bỏ theo yêu cầu: mục **Lịch Ngày hội**, mục **Lời nhắn** riêng, nút **In ảnh**.
+Đã bỏ theo yêu cầu: mục **Lịch Ngày hội**, mục **Lời nhắn** riêng. Nút In ảnh cũ (in ngay trên máy đang xem) đã bỏ; thay bằng **In ảnh tại quầy** (mục 3.8).
 
 ### 3.6 Chế độ quầy `?tv=1`
 - Mã QR nổi ở góc phải trên mọi mục.
@@ -106,6 +107,13 @@ Thẻ giới thiệu từ mảng `GROUPS` (bấm mở đúng phòng ảnh). Đ�
 
 ### 3.7 Trang gỡ nhanh `quan-tri.html`
 Các mục: **Bị báo** (nhấp nháy đỏ khi có ảnh bị báo, mở trang là vào thẳng) · Đang chờ · Trên tường · Đã gỡ. Nút: Cho lên tường / Gỡ / Giữ lại (đưa số lượt báo về 0). Tự làm mới 20 giây.
+
+### 3.8 In ảnh tại quầy (thêm 02/12 tối)
+- Người tham gia gửi ảnh xong thấy nút **In ảnh tại quầy**; ảnh của chính họ trên tường cũng có nút này (máy nhớ ảnh mình đã gửi trong `localStorage` `tl_cua_toi`).
+- Lệnh in đi vào hàng chờ trên máy chủ, dùng lại kho "Tim" với người dùng riêng `__hang_in__` (không phải sửa hay triển khai lại Apps Script).
+- Máy tính nối máy in mở **`…/may-in.html`** (hoặc trang triển lãm `?tv=1&in=1` nếu vừa chiếu vừa in): cứ 6 giây hỏi hàng chờ, **chỉ in ảnh đã lên tường**, in xong xoá khỏi hàng chờ, mỗi ảnh tự in một lần trên một máy, có nút In lại, Tạm dừng, In thử.
+- In thẳng không hộp thoại: mở Chrome với cờ `--kiosk-printing`. Máy in đặt mặc định, khổ giấy ảnh, không lề.
+- Mã nguồn: `in-anh.js` (dùng chung), `may-in.html`.
 
 ---
 
