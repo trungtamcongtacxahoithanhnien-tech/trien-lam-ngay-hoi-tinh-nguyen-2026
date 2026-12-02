@@ -614,7 +614,7 @@ function drawCI(){
   }
   // 1. cum logo tren cung
   let y=34;
-  const wL=300,hL=kLogo.naturalWidth?wL*kLogo.naturalHeight/kLogo.naturalWidth:133;
+  const wL=320,hL=kLogo.naturalWidth?wL*kLogo.naturalHeight/kLogo.naturalWidth:133;
   if(kLogo.complete&&kLogo.naturalWidth)cx.drawImage(kLogo,(W-wL)/2,y,wL,hL);
   y+=hL+8;
   // 2. logo chu chuong trinh
@@ -624,7 +624,7 @@ function drawCI(){
   // 4. bang chu duoi cung (tinh truoc de biet cho con lai cho anh)
   const bH=158,bY=H-30-bH;
   // 3. o dat anh
-  const px=LE,py=Math.round(y),pw=W-LE*2,ph=bY-40-py;
+  const px=LE,py=Math.round(y),pw=W-LE*2,ph=bY-56-py;
   cx.save();rr(px,py,pw,ph,30);cx.fillStyle='#dfe9fb';cx.fill();cx.clip();
   if(userImg){const s=Math.max(pw/userImg.width,ph/userImg.height),w=userImg.width*s,h=userImg.height*s;
     cx.drawImage(userImg,px+(pw-w)/2,py+(ph-h)/2,w,h)}
