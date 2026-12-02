@@ -32,7 +32,9 @@ a{color:inherit}
 .alt{background:var(--panel)}
 nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
 nav .wrap{display:flex;align-items:center;gap:4px 16px;padding:6px max(5vw,16px);overflow-x:auto;white-space:nowrap}
-nav b{font-weight:800;margin-right:auto;font-size:15px}
+nav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;padding:4px 0}
+nav .brand img{height:36px;width:auto;display:block}
+nav b{font-weight:800;font-size:15px}
 nav a{flex:none;text-decoration:none;font-size:14px;padding:12px 4px;font-weight:600}
 nav a:hover,nav a:focus-visible{color:var(--orange)}
 .hero{background:var(--bg)}
@@ -259,7 +261,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 </style>
 </head>
 <body>
-<nav aria-label="Mục lục"><div class="wrap"><b>Triển lãm online 2026</b><a href="#lich">Lịch</a><a href="#hanh-trinh">Hành trình</a><a href="#anh">Phòng ảnh</a><a href="#truc-tiep">Ảnh trực tiếp</a><a href="#clb">CLB, đội nhóm</a><a href="#do-vui">Đố vui</a></div></nav>
+<nav aria-label="Mục lục"><div class="wrap"><a class="brand" href="#" aria-label="Về đầu trang"><img src="img/nav-logo.png" alt="Hội Sinh viên Việt Nam, Đoàn TNCS Hồ Chí Minh, Trung tâm Công tác xã hội Thanh niên TP.HCM" width="115" height="36"><b>Triển lãm online 2026</b></a><a href="#lich">Lịch</a><a href="#hanh-trinh">Hành trình</a><a href="#anh">Phòng ảnh</a><a href="#truc-tiep">Ảnh trực tiếp</a><a href="#clb">CLB, đội nhóm</a><a href="#do-vui">Đố vui</a></div></nav>
 
 <header class="hero">
   <div class="heroArt" id="heroArt">
