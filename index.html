@@ -534,7 +534,7 @@ function drawMapSide(){
   if(!mplace){
     const tot=Object.values(PLP).reduce((t,v)=>t+v.length,0);
     sd.innerHTML=`<h3>Chọn một ghim trên bản đồ</h3><p class="u">Mỗi ghim là một nơi đoàn đã đến trong năm 2026. Con số trong ghim là số ảnh chụp tại đó.</p>`
-      +`<p class="mapLegend">Hiện có ${tot} ảnh đã gắn được địa điểm. Ảnh của các câu lạc bộ chưa ghi nơi chụp thì chưa lên bản đồ — gửi thêm thông tin là tôi gắn tiếp.</p>`;return}
+      +`<p class="mapLegend">Hiện có ${tot} ảnh đã gắn được địa điểm.</p>`;return}
   const P=PLACES[mplace];MVIEW=PLP[mplace]||[];
   sd.innerHTML=`<h3>${esc(P[0])}</h3><p class="u">${MVIEW.length?MVIEW.length+' ảnh chụp tại đây':'Nơi diễn ra Ngày hội 05/12/2026, chưa có ảnh.'}</p>`
     +(MVIEW.length?`<div class="mphotos">`+MVIEW.map((ph,i)=>`<button type="button" class="mph ph" data-src="map" data-i="${i}"><img loading="lazy" src="${esc(ph.t)}" alt="${esc(ph.c||('Ảnh tại '+P[0]))}"></button>`).join('')+`</div>`:'')
