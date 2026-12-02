@@ -77,6 +77,12 @@ h2{font-size:clamp(26px,3vw,36px);margin-bottom:8px}
 .facts div{display:grid;grid-template-columns:7.5em 1fr;gap:8px}
 .facts dt{opacity:.75;font-size:14px}.facts dd{margin:0;font-weight:600}
 .sub{color:var(--mute);margin:0 0 24px;max-width:70ch}
+.ve{display:inline-block;margin:0 0 10px;font-weight:800;font-size:clamp(15px,1.6vw,18px);color:var(--red);letter-spacing:.01em}
+.ve::before{content:"";display:inline-block;width:28px;height:3px;border-radius:2px;background:currentColor;vertical-align:middle;margin-right:10px}
+.slogan{list-style:none;margin:0 0 22px;padding:16px 0 16px 20px;border-left:5px solid var(--red);display:grid;gap:4px}
+.slogan li{font-weight:800;font-size:clamp(18px,2.1vw,24px);line-height:1.3;color:var(--deep)}
+.slogan li:nth-child(2){color:var(--blue)}
+.slogan li:nth-child(3){color:var(--red)}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 button{font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,.ph:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
@@ -261,7 +267,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 </style>
 </head>
 <body>
-<nav aria-label="Mục lục"><div class="wrap"><a class="brand" href="#" aria-label="Về đầu trang"><img src="img/nav-logo.png" alt="Hội Sinh viên Việt Nam, Đoàn TNCS Hồ Chí Minh, Trung tâm Công tác xã hội Thanh niên TP.HCM" width="115" height="36"><b>Triển lãm online 2026</b></a><a href="#lich">Lịch</a><a href="#hanh-trinh">Hành trình</a><a href="#anh">Phòng ảnh</a><a href="#truc-tiep">Ảnh trực tiếp</a><a href="#clb">CLB, đội nhóm</a><a href="#do-vui">Đố vui</a></div></nav>
+<nav aria-label="Mục lục"><div class="wrap"><a class="brand" href="#" aria-label="Về đầu trang"><img src="img/nav-logo.png" alt="Hội Sinh viên Việt Nam, Hội Liên hiệp Thanh niên Việt Nam, Trung tâm Công tác xã hội Thanh niên TP.HCM" width="115" height="36"><b>Triển lãm online 2026</b></a><a href="#lich">Lịch</a><a href="#hanh-trinh">Hành trình</a><a href="#anh">Phòng ảnh</a><a href="#truc-tiep">Sắc màu Thành phố</a><a href="#clb">CLB, đội nhóm</a><a href="#do-vui">Đố vui</a></div></nav>
 
 <header class="hero">
   <div class="heroArt" id="heroArt">
@@ -275,6 +281,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
   <div class="band" style="padding-top:0">
     <div class="wrap lead">
       <div>
+        <ul class="slogan" aria-label="Thông điệp triển lãm">
+          <li>Mỗi khoảnh khắc – Một dấu chân.</li>
+          <li>Mỗi hành trình – Một trái tim.</li>
+          <li>Mỗi tình nguyện viên – Một sắc màu tươi đẹp của Thành phố.</li>
+        </ul>
         <h1>Triển lãm ảnh “Sức trẻ thành phố <span>tình nguyện vì cộng đồng</span>”</h1>
         <p>Phiên bản online của khu triển lãm tại Ngày hội Quốc tế những người tình nguyện lần thứ 15 và Liên hoan Câu lạc bộ, đội, nhóm toàn thành năm 2026, chào mừng 41 năm Ngày Quốc tế những người tình nguyện (05/12/1985 - 05/12/2026).</p>
       </div>
@@ -298,8 +309,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 
 <section class="band alt" id="hanh-trinh">
   <div class="wrap">
+    <p class="ve">Mỗi hành trình – Một trái tim</p>
     <h2>Hành trình tình nguyện 2026</h2>
-    <p class="sub">Chọn một mốc để xem nơi đến và hình ảnh của chuyến đi đó.</p>
+    <p class="sub">Mỗi chặng đường là một trái tim mang đến cho cộng đồng. Chọn một mốc để xem nơi đến và hình ảnh của chuyến đi đó.</p>
     <div class="trip">
       <div class="map" id="map"></div>
       <div><ol class="steps" id="steps"></ol><div class="strip" id="strip"></div></div>
@@ -310,8 +322,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 
 <section class="band" id="anh">
   <div class="wrap">
+    <p class="ve">Mỗi khoảnh khắc – Một dấu chân</p>
     <h2>Phòng ảnh</h2>
-    <p class="sub">Hình ảnh hoạt động tình nguyện của các câu lạc bộ, đội, nhóm. Chọn từng phòng để xem, bấm vào ảnh để phóng to, thả tim cho ảnh bạn thích.</p>
+    <p class="sub">Mỗi tấm ảnh là một dấu chân tình nguyện còn ở lại. Hình ảnh hoạt động tình nguyện của các câu lạc bộ, đội, nhóm. Chọn từng phòng để xem, bấm vào ảnh để phóng to, thả tim cho ảnh bạn thích.</p>
     <div class="vmode" role="group" aria-label="Cách xem phòng ảnh">
       <button type="button" data-v="dao" aria-pressed="true">Đi dạo trong phòng</button>
       <button type="button" data-v="bando" aria-pressed="false">Bản đồ ảnh</button>
@@ -337,8 +350,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 
 <section class="band alt" id="truc-tiep">
   <div class="wrap">
-    <h2>Ảnh trực tiếp tại Ngày hội</h2>
-    <p class="sub">Chụp một tấm tại Ngày hội, ảnh tự ghép vào khung chính thức. Bạn gửi lên tường ảnh bên dưới cho mọi người cùng xem, in ra mang về, hoặc lưu vào máy. Ảnh qua bộ lọc tự động là hiện lên ngay.</p>
+    <p class="ve">Mỗi tình nguyện viên – Một sắc màu tươi đẹp của Thành phố</p>
+    <h2>Sắc màu Thành phố</h2>
+    <p class="sub">Chụp ảnh, để lại lời nhắn và góp sắc màu của bạn lên tường. Ảnh tự ghép vào khung chính thức của Ngày hội; bạn gửi lên tường ảnh bên dưới cho mọi người cùng xem, in ra mang về, hoặc lưu vào máy. Ảnh qua bộ lọc tự động là hiện lên ngay.</p>
     <div class="ci" id="check-in">
       <canvas id="cv" width="1080" height="1350" aria-label="Xem trước ảnh check-in"></canvas>
       <div class="ctrl">
@@ -357,7 +371,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
         <img class="out" id="ciOut" alt="Ảnh check-in của bạn" hidden>
       </div>
     </div>
-    <h3 class="wallH">Tường ảnh trực tiếp</h3>
+    <h3 class="wallH">Tường sắc màu Thành phố</h3>
     <div class="wall" id="wall"></div>
     <p class="note" id="wallNote">Đang tải tường ảnh…</p>
   </div>
@@ -627,7 +641,7 @@ function drawCI(){
   if(kChu.complete&&kChu.naturalWidth)cx.drawImage(kChu,(W-wC)/2,y,wC,hC);
   y+=hC+22;
   // 4. bang chu duoi cung (tinh truoc de biet cho con lai cho anh)
-  const bH=158,bY=H-30-bH;
+  const bH=206,bY=H-30-bH;
   // 3. o dat anh
   const px=LE,py=Math.round(y),pw=W-LE*2,ph=bY-56-py;
   cx.save();rr(px,py,pw,ph,30);cx.fillStyle='#dfe9fb';cx.fill();cx.clip();
@@ -652,10 +666,12 @@ function drawCI(){
   cx.fillStyle='#fff';cx.font='800 42px "Be Vietnam Pro",sans-serif';
   let tx=nm?nm.slice(0,40):'Tôi đã có mặt tại Ngày hội!';
   while(cx.measureText(tx).width>W-LE*2-60&&tx.length>4)tx=tx.slice(0,-2)+'…';
-  cx.fillText(tx,W/2,bY+60);
+  cx.fillText(tx,W/2,bY+58);
+  cx.fillStyle='#ffd166';cx.font='italic 700 29px "Be Vietnam Pro",sans-serif';
+  cx.fillText('Mỗi tình nguyện viên – Một sắc màu tươi đẹp của Thành phố',W/2,bY+104);
   cx.fillStyle='#cfe0ff';cx.font='500 27px "Be Vietnam Pro",sans-serif';
-  cx.fillText('Ngày hội Quốc tế những người tình nguyện · 05.12.2026',W/2,bY+103);
-  cx.fillText('Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu',W/2,bY+139);
+  cx.fillText('Ngày hội Quốc tế những người tình nguyện · 05.12.2026',W/2,bY+148);
+  cx.fillText('Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu',W/2,bY+182);
 }
 const outUpd=()=>{if(!userImg)return;try{$('ciOut').src=cv.toDataURL('image/jpeg',.9);$('ciOut').hidden=false}catch(_){}};
 kNen.onload=drawCI;kChu.onload=drawCI;kLogo.onload=drawCI;(document.fonts?document.fonts.ready:Promise.resolve()).then(drawCI);drawCI();
