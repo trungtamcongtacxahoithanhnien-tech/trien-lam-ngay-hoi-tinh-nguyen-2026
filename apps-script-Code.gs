@@ -58,33 +58,6 @@ function datVisionKey(key) {
 }
 
 /**
- * Cong API cho trang trien lam dat o may chu khac (GitHub Pages).
- * Tra ve JSONP khi co tham so cb, vi trinh duyet khong goi thang qua mien khac duoc.
- */
-function api_(q) {
-  const cb = String(q.cb || '').replace(/[^A-Za-z0-9_$]/g, '').slice(0, 60);
-  let kq;
-  try {
-    const fn = String(q.fn || '');
-    if (fn === 'dsLoiNhan') kq = { ok: true, d: dsLoiNhan() };
-    else if (fn === 'guiLoiNhan') kq = { ok: true, d: guiLoiNhan({ uid: q.uid, name: q.name, text: q.text }) };
-    else if (fn === 'dsTim') kq = { ok: true, d: dsTim(q.uid) };
-    else if (fn === 'thaTim') kq = { ok: true, d: thaTim(q.uid, q.anh, String(q.bat) === '1') };
-    else if (fn === 'tuongAnh') kq = { ok: true, d: listApproved() };
-    else if (fn === 'baoAnh') kq = { ok: true, d: report(q.id) };
-    else throw new Error('Không rõ yêu cầu.');
-  } catch (err) {
-    kq = { ok: false, loi: String((err && err.message) || err) };
-  }
-  const js = JSON.stringify(kq);
-  if (!cb) {
-    return ContentService.createTextOutput(js).setMimeType(ContentService.MimeType.JSON);
-  }
-  return ContentService.createTextOutput(cb + '(' + js + ');')
-    .setMimeType(ContentService.MimeType.JAVASCRIPT);
-}
-
-/**
  * Nhan anh gui thang tu trang trien lam dat o may chu khac.
  * Khong doc duoc ket qua qua mien khac nen tra ve mot trang nho,
  * trang do bao ket qua nguoc len khung cha bang postMessage.
@@ -105,8 +78,14 @@ function doPost(e) {
     kq = { ok: false, loi: String((err && err.message) || err) };
   }
   const js = JSON.stringify(kq);
+  if (String(q.kieu) === 'json') {
+    return ContentService.createTextOutput(js).setMimeType(ContentService.MimeType.JSON);
+  }
   const html = '<!doctype html><meta charset="utf-8"><script>' +
-    'try{parent.postMessage({tuNgayHoi:1,kq:' + js + '},"*")}catch(e){}' +
+    'var m={tuNgayHoi:1,kq:' + js + '};' +
+    'try{top.postMessage(m,"*")}catch(e){}' +
+    'try{parent.postMessage(m,"*")}catch(e){}' +
+    'try{parent.parent.postMessage(m,"*")}catch(e){}' +
     '<' + '/script><p style="font:14px sans-serif;padding:16px">' +
     (kq.ok ? 'Đã nhận ảnh.' : 'Chưa gửi được.') + '</p>';
   return HtmlService.createHtmlOutput(html)
@@ -125,12 +104,6 @@ function doGet(e) {
     return t.evaluate()
       .setTitle('Gỡ nhanh - ' + TEN)
       .addMetaTag('viewport', 'width=device-width,initial-scale=1');
-  }
-  if (q.p === 'trienlam') {
-    return HtmlService.createTemplateFromFile('Trienlam').evaluate()
-      .setTitle('Triển lãm online · Ngày hội Tình nguyện 2026')
-      .addMetaTag('viewport', 'width=device-width,initial-scale=1')
-      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
   }
   const t = HtmlService.createTemplateFromFile('Live');
   t.src = String(q.src || 'web').replace(/[^a-z0-9-]/gi, '').slice(0, 20);
@@ -474,10 +447,35 @@ function setStatus(k, id, st) {
   return true;
 }
 
-/* ------------------------------------------------------------------ *
- *  LỜI NHẮN VÀ THẢ TIM (cho trang triển lãm chạy trên Apps Script)
- *  Dùng chung Sheet nhật ký, thêm 2 trang tính: LoiNhan và Tim.
- * ------------------------------------------------------------------ */
+/**
+ * Cong API cho trang trien lam dat o may chu khac (GitHub Pages).
+ * Tra ve JSONP khi co tham so cb, vi trinh duyet khong goi thang qua mien khac duoc.
+ */
+function api_(q) {
+  const cb = String(q.cb || '').replace(/[^A-Za-z0-9_$]/g, '').slice(0, 60);
+  let kq;
+  try {
+    const fn = String(q.fn || '');
+    if (fn === 'dsLoiNhan') kq = { ok: true, d: dsLoiNhan() };
+    else if (fn === 'guiLoiNhan') kq = { ok: true, d: guiLoiNhan({ uid: q.uid, name: q.name, text: q.text }) };
+    else if (fn === 'dsTim') kq = { ok: true, d: dsTim(q.uid) };
+    else if (fn === 'thaTim') kq = { ok: true, d: thaTim(q.uid, q.anh, String(q.bat) === '1') };
+    else if (fn === 'tuongAnh') kq = { ok: true, d: listApproved() };
+    else if (fn === 'baoAnh') kq = { ok: true, d: report(q.id) };
+    else if (fn === 'dsQuanTri') kq = { ok: true, d: adminList(q.k) };
+    else if (fn === 'anhQuanTri') kq = { ok: true, d: adminImage(q.k, q.id) };
+    else if (fn === 'datTrangThai') kq = { ok: true, d: setStatus(q.k, q.id, q.st) };
+    else throw new Error('Không rõ yêu cầu.');
+  } catch (err) {
+    kq = { ok: false, loi: String((err && err.message) || err) };
+  }
+  const js = JSON.stringify(kq);
+  if (!cb) {
+    return ContentService.createTextOutput(js).setMimeType(ContentService.MimeType.JSON);
+  }
+  return ContentService.createTextOutput(cb + '(' + js + ');')
+    .setMimeType(ContentService.MimeType.JAVASCRIPT);
+}
 
 function sheetPhu_(ten, tieuDe) {
   const ss = SpreadsheetApp.openById(prop_('SHEET'));
@@ -585,3 +583,4 @@ function thuLocAnh() {
   Logger.log('ket qua: ' + r.ket + ' | ly do: ' + r.ly);
 
 }
+

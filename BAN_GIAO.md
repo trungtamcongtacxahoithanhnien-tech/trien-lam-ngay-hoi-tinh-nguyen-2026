@@ -1,0 +1,183 @@
+# BÀN GIAO – TRIỂN LÃM ONLINE NGÀY HỘI TÌNH NGUYỆN 2026
+
+**Chương trình:** Ngày hội Quốc tế những người tình nguyện lần thứ 15 và Liên hoan Câu lạc bộ, đội, nhóm toàn thành năm 2026.
+**Thời gian, địa điểm:** Thứ Bảy 05/12/2026, Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu (160 Hạ Long, Vũng Tàu, Hồ Chí Minh).
+**Bàn giao lúc:** 02/12/2026, 15:00. Bản trang đang chạy: commit `b001f46` trở về sau. Máy chủ Apps Script: Phiên bản 8.
+
+Tài liệu này đủ để một phiên Claude mới (hoặc người khác) làm tiếp mà không cần đọc lại cuộc trò chuyện cũ.
+
+---
+
+## 1. Các đường link
+
+| Việc | Địa chỉ | Ghi chú |
+|---|---|---|
+| **Trang triển lãm** | https://trungtamcongtacxahoithanhnien-tech.github.io/trien-lam-ngay-hoi-tinh-nguyen-2026/ | Công khai. Gửi cho mọi người |
+| **TV / máy chiếu tại quầy** | `…/?tv=1` | Bật chế độ quầy (xem mục 3.6) |
+| Màn hình trình chiếu riêng | `…/man-hinh.html` | Chỉ chiếu tường ảnh + mã QR, không có các mục khác |
+| Chụp ảnh bằng điện thoại | `…/#truc-tiep` | Mã QR trên TV mở đúng chỗ này |
+| **Trang gỡ nhanh (quản trị)** | `…/quan-tri.html` | Lần đầu nhập **mã quản trị** (ghi trong tài liệu bàn giao ở Project, **không ghi ở đây vì repo công khai**), trình duyệt sẽ nhớ. Chỉ đưa cho người trực |
+| Repo mã nguồn | https://github.com/trungtamcongtacxahoithanhnien-tech/trien-lam-ngay-hoi-tinh-nguyen-2026 | GitHub Pages lấy từ nhánh `main`, thư mục gốc |
+| Máy chủ (Apps Script) | https://script.google.com/u/2/home/projects/1StMzIPA8Reb0oGDrOoQXqaenfgH9KZYyvcfrn3IW10u7V2dKmpZV2iUx/edit | Tài khoản **trungtamcongtacxahoithanhnien@gmail.com** (trên Chrome máy ynq-pc là tài khoản thứ 3, `/u/2/`) |
+| Thư mục ảnh khách gửi | https://drive.google.com/drive/folders/1QwPodr-z1peo8eftFhPAqK5ZLaDYwo8y | Drive của trung tâm |
+| Sheet nhật ký | https://docs.google.com/spreadsheets/d/1aTKdMlOEuESEjXFlHsOAjlzo_F-kLy-IExUeNra2zmk | Trang tính chính + `LoiNhan` + `Tim` |
+| Kho ảnh 39 CLB (nguồn) | https://drive.google.com/drive/folders/1JqDjah4G4Q7WsduA1k7hO9nbAtJmF7lv → thư mục "CLB - Đội - Nhóm" | Được chia sẻ cho ynhatquang37@gmail.com |
+| Bản xem thử (artifact) | https://claude.ai/artifact/XnkqW71guX1CvMNffS8LCh | Bản cũ, **không còn cập nhật**. Dùng link GitHub |
+
+Sau mỗi lần sửa, GitHub Pages cần khoảng 1 phút để lên bản mới, trình duyệt có thể giữ bản cũ tới 10 phút. Nhấn **Ctrl+Shift+R** để tải lại hẳn.
+
+---
+
+## 2. Việc còn dang dở
+
+1. **Gỡ các ảnh thử trên tường** ("TEST", "Test", "Kiểm thử Gemini"…) trước 05/12 ở trang gỡ nhanh. Lời nhắn của chúng đang bay trên ảnh nền đầu trang.
+2. **Nội dung giới thiệu CLB P.A.S.T Vì bình yên Thành phố** do Claude tự viết vì Drive không có thông tin. Cần câu giới thiệu thật. Sửa trong mảng `GROUPS` của `index.html`.
+3. **Mô tả 8 CLB** (trừ Đội CTXH và YSSC) do Claude viết từ ảnh, chưa ai duyệt.
+4. **28 thư mục CLB trên Drive đang trống.** Khi có ảnh mới: làm theo mục 5.2.
+5. **Bản đồ ảnh:** 143 ảnh ghim ở TP. Hồ Chí Minh là **giả định** (các CLB này không ghi nơi chụp). 51 ảnh chưa có ghim (G9 trao quà miền Trung - Bắc, một số chương trình an sinh, 17 ảnh YSSC). Ảnh lắp đèn ở Champasak (Lào) nằm ngoài khung bản đồ.
+6. **Ô đồng ý khi gửi ảnh** chưa nói rằng ảnh được máy (Gemini) kiểm tra tự động. Gemini bản miễn phí có thể dùng dữ liệu gửi lên để cải thiện sản phẩm — cân nhắc thêm một câu vào ô đồng ý.
+7. **"Thành phố tôi yêu" có tặng quà khi hoàn thành không** — chưa xác nhận, nên chưa ghi lên trang.
+8. **Dọn tài khoản cá nhân ynhatquang37@gmail.com:** dự án Apps Script thừa `1D7vR8lXrsPSc5ee-Rq3efPyLw6CRau8P-6MLhvzF-KjyX4UFav6yC2XM`, thư mục Drive và Sheet nhật ký cũ.
+9. **Đổi tên dự án Apps Script** (đang là "Dự án không có tiêu đề").
+10. File tạm `J:\Download\anh-clb-trien-lam.zip` (198 MB) trên máy ynq-pc có thể xoá.
+
+---
+
+## 3. Trang triển lãm gồm những gì
+
+Thứ tự từ trên xuống. Thanh menu: cụm logo (có chữ THÀNH PHỐ HỒ CHÍ MINH màu trắng) + "Triển lãm online 2026", rồi Hành trình · Phòng ảnh · Sắc màu Thành phố · CLB, đội nhóm · Đố vui.
+
+### 3.1 Đầu trang
+- 10 ảnh nền chạy luân phiên (`img/hero/`, danh sách ở `hero.json`), cụm logo + chữ chương trình + dòng thời gian, địa điểm, địa chỉ.
+- Lớp phủ tối đã làm nhẹ để thấy ảnh nền (CSS `.hScrim`).
+- **Lời nhắn bay ngang:** lấy lời nhắn (không lấy ảnh) của các ảnh đã lên tường, bay phía sau cụm logo. Lời nhắn mới có màu cam. Tạm dừng khi cuộn khỏi đầu trang. CSS `.bay`, JS `napBay / thaBay / chayBay`.
+- Thông điệp 3 vế: "Mỗi khoảnh khắc – Một dấu chân. Mỗi hành trình – Một trái tim. Mỗi tình nguyện viên – Một sắc màu tươi đẹp của Thành phố." Mỗi vế mở đầu một mục (`.ve`).
+- Ô thông tin: Thời gian, Địa điểm (đã bỏ dòng Đơn vị tổ chức theo yêu cầu).
+
+### 3.2 Hành trình tình nguyện 2026 (vế "Mỗi hành trình – Một trái tim")
+6 mốc trong mảng `STEPS`, bấm mốc thì bản đồ Google nhúng chuyển tới nơi đó. Mốc 21/3 đã ghim Đoàn Cảnh sát đặc nhiệm số 2, Long Bình. Toạ độ các nơi ở `PLACES`.
+
+### 3.3 Phòng ảnh (vế "Mỗi khoảnh khắc – Một dấu chân")
+**267 ảnh, 11 phòng**, ba cách xem: Đi dạo trong phòng / Bản đồ ảnh / Lưới. Nút thả tim là trái tim SVG.
+
+| Phòng (`g`) | Ảnh |
+|---|---|
+| Nhóm G9 - Vì nụ cười trẻ thơ (`g9`) | 79 |
+| Đội TNV Nghệ sĩ TP.HCM (`tnv-nghe-si`) | 42 |
+| CLB Huấn luyện Nghiệp vụ và Kỹ năng công tác Hội (`huan-luyen`) | 32 |
+| CLB Sài Gòn Xanh (`sai-gon-xanh`) | 28 |
+| Đội Công tác xã hội Thanh niên Thành phố (`doi-ctxh`) | 21 |
+| Nhóm Thiện nguyện Bếp Hoa Từ Tâm (`bep-hoa-tu-tam`) | 19 |
+| YSSC (`yssc`) | 17 |
+| CLB Xung kích Bình Dương (`xung-kich-bd`) | 11 |
+| Nhóm Tình nguyện xanh (`tinh-nguyen-xanh`) | 10 |
+| Tổng đoàn Sao Bắc Đẩu (`sao-bac-dau`) | 7 |
+| CLB P.A.S.T Vì bình yên Thành phố (`past`) | 1 |
+
+Toàn bộ ảnh có trong thư mục Drive "CLB - Đội - Nhóm" đã được đưa lên (02/12).
+
+`photos.json`: mỗi ảnh `{g, f, t, w, h, c?, d?, n?}`
+- `f` ảnh lớn `img/f/` (rộng tối đa 1800 px), `t` ảnh nhỏ `img/t/` (640 px).
+- `c` chú thích, `d` dòng phụ (ngày, nơi).
+- `n` khoá nơi chụp cho **Bản đồ ảnh**, trùng khoá trong `PLACES`: `hcm, lb, vt, dr, ta, tt, hl, vl, ag, kh, nt, tn, dl, ld, kr, bl`. Ảnh Đội CTXH được ghim theo `STEPS` (khớp chữ trong `c/d`), không dùng `n`.
+- Trang tải `photos.json` với `cache:'no-cache'` nên sửa xong là người xem thấy ngay.
+
+Địa điểm đã kiểm chứng bằng băng rôn trong ảnh: cầu G9 số 36/38/39/40 (Vĩnh Long), lễ chào cờ mốc 314 Hà Tiên và mốc 301 Giang Thành (An Giang), Nghĩa trang liệt sĩ Bảo Lộc, Cam Ranh, camera an ninh biên giới Vĩnh Hưng (Long An cũ → Tây Ninh), đèn năng lượng Thuận Nam (Ninh Thuận cũ → Khánh Hòa), "Về vùng lũ" Xuân Lộc (Đắk Lắk), "Tết yêu thương" La Dạ (Lâm Đồng), mốc 69 Hoa Lư, Kratie (Campuchia), Trung tâm Huấn luyện Vùng 2 Hải quân (ghim Vũng Tàu), Trường Sa (ghim Cam Ranh).
+
+Bản đồ vẽ từ `map.json` (khung kinh độ 104.8–109.2, vĩ độ 9.4–13.4). Nơi ngoài khung phải dời vào sát mép.
+
+### 3.4 Sắc màu Thành phố (vế "Mỗi tình nguyện viên – Một sắc màu…") — mục `#truc-tiep`
+Đổi tên từ "Ảnh trực tiếp". Gộp khung check-in với tường ảnh.
+1. Bấm **Chụp hoặc chọn ảnh** → ảnh tự ghép vào khung 1080×1350 (`drawCI()`): cụm logo trên cùng, chữ chương trình, ảnh, nhãn #TôiLàTìnhNguyệnViên, bảng xanh dưới cùng có tên, dòng "Mỗi tình nguyện viên – Một sắc màu tươi đẹp của Thành phố", ngày và nơi.
+2. Điền tên, lời nhắn, tick đồng ý → **Gửi lên tường ảnh** hoặc **Lưu về máy**. Nút In ảnh đã bỏ theo yêu cầu.
+3. Thẻ **"Đang xem trên TV hoặc máy chiếu?"** có mã QR (chỉ hiện trên màn hình lớn).
+4. Tường ảnh tự làm mới 15 giây (8 giây ở chế độ TV), mỗi ảnh có nút **Báo ảnh**. Nút **Trình chiếu toàn màn hình** mở `man-hinh.html` phủ lên trang, chạm để quay lại.
+
+### 3.5 CLB, đội nhóm · Đố vui
+Thẻ giới thiệu từ mảng `GROUPS` (bấm mở đúng phòng ảnh). Đố vui 6 câu, không có quà.
+
+Đã bỏ theo yêu cầu: mục **Lịch Ngày hội**, mục **Lời nhắn** riêng, nút **In ảnh**.
+
+### 3.6 Chế độ quầy `?tv=1`
+- Mã QR nổi ở góc phải trên mọi mục.
+- Có ảnh mới lên tường → thông báo kèm hình ở góc trái 9 giây.
+- Không ai chạm trong 2 phút → tự trình chiếu tường ảnh toàn màn hình; chạm là quay lại.
+- Cách đặt: mở `…/?tv=1` trên trình duyệt của TV / máy nối máy chiếu, bấm toàn màn hình (F11). Cần Wi-Fi ổn định.
+
+### 3.7 Trang gỡ nhanh `quan-tri.html`
+Các mục: **Bị báo** (nhấp nháy đỏ khi có ảnh bị báo, mở trang là vào thẳng) · Đang chờ · Trên tường · Đã gỡ. Nút: Cho lên tường / Gỡ / Giữ lại (đưa số lượt báo về 0). Tự làm mới 20 giây.
+
+---
+
+## 4. Máy chủ Apps Script
+
+Chỉ làm máy chủ dữ liệu, **không phục vụ trang HTML nào cho người dùng** (`Live.html`, `Admin.html` trong dự án là đồ cũ, không dùng).
+
+- Code: `Mã.gs`. **Bản sao khớp từng ký tự** (đã đối chiếu mã băm SHA-256 ngày 02/12) nằm ở `apps-script-Code.gs` trong repo.
+- Triển khai: Ứng dụng web, thực thi bằng tài khoản trung tâm, quyền truy cập "Bất kỳ ai". **Phiên bản 8.** ID triển khai `AKfycbwCHfCjOiaS3DdBzN3bG23Cal9cFqfmF2NM49rOyqEpyK9aaP3KYvDzaIMn7nGYAgaMHg` — hằng `LIVE` trong `index.html`, `quan-tri.html`, `man-hinh.html`.
+- Thuộc tính tập lệnh (Cài đặt dự án → Thuộc tính tập lệnh): `FOLDER`, `SHEET`, `KEY` (mã quản trị), `GEMINI_KEY`, `GEMINI_MODEL`, `VISION_KEY` (không dùng được vì cần bật thanh toán). **Không chép giá trị key vào tài liệu hay repo.**
+
+### API
+`GET …/exec?p=api&fn=<tên>&…` → JSON `{"ok":true,"d":…}` (thêm `&cb=` để nhận JSONP).
+
+| fn | Tham số | Việc |
+|---|---|---|
+| `tuongAnh` | — | ảnh đã lên tường (mới nhất trước, tối đa 240, nhớ đệm 15 giây) |
+| `baoAnh` | `id` | báo ảnh; đủ **2** lượt (`NGUONG_BAO`) thì ảnh tự ẩn về Đang chờ |
+| `dsTim` / `thaTim` | `uid` / `uid, anh, bat` | lượt tim |
+| `dsLoiNhan` / `guiLoiNhan` | — / `uid, name, text` | sổ lời nhắn (trang không còn dùng) |
+| `dsQuanTri` | `k` | toàn bộ ảnh kèm trạng thái, số lượt báo |
+| `anhQuanTri` | `k, id` | xem ảnh chưa công khai |
+| `datTrangThai` | `k, id, st` | `da_duyet` / `tu_choi` / `cho_duyet`; `da_duyet` đưa số lượt báo về 0 |
+
+`POST …/exec` nhận ảnh: `anh` (dataURL), `ten`, `loi`, `dongY=1`, `src`, `kieu=json` (trả JSON; không có thì trả trang nhỏ báo kết quả bằng postMessage).
+
+### Lọc
+1. **Lọc chữ** tên và lời nhắn (từ cấm kể cả viết tắt `dm, vl, clgt, cmm`, link, số điện thoại, email…), chặn ngay.
+2. **Lọc ảnh bằng Gemini** (AI Studio, miễn phí, không cần thanh toán; tự chọn model `gemini-flash-lite-latest`): `dat` → lên tường **ngay**, `cho` → Đang chờ, `chan` → không lưu. Đã thử: ảnh thường lên ngay, ảnh căn cước bị chặn.
+3. **Người xem báo ảnh.**
+
+---
+
+## 5. Cách làm các việc thường gặp
+
+### 5.1 Sửa trang
+Sửa file trong repo → `git commit` → `git push origin main`. Đợi ~1 phút. Kiểm tra JS trước khi đẩy:
+```bash
+python3 -c "import re;s=open('index.html',encoding='utf-8').read();open('/tmp/c.js','w').write('\n;\n'.join(re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>',s,re.S)))" && node --check /tmp/c.js
+```
+
+### 5.2 Thêm ảnh mới từ Drive
+1. Mở thư mục Drive bằng Chrome (tài khoản được chia sẻ). Trong tab Drive, `fetch('/drive/u/0/folders/<id>')` rồi đọc `_DRIVE_ivd` để liệt kê file (id, tên, mime, cỡ).
+2. Tải ảnh thu nhỏ qua `fetch('/thumbnail?id=<id>&sz=w1800')`, gom thành 1 file zip ngay trong trình duyệt rồi tải về `J:\Download` (thư mục đã nối với Claude). **Phải hỏi người dùng trước khi tải.**
+3. `device_stage_files` đưa zip vào máy làm việc → nén `img/f` 1800 px (chất lượng 82) và `img/t` 640 px (78) → thêm vào `photos.json`.
+4. Lọc trùng bằng dHash so với `img/f/*` (ngưỡng khoảng cách ≤ 40).
+5. Gắn `n` nếu đọc được nơi chụp; thêm khoá mới vào `PLACES` và `MAPLBL` khi cần.
+6. Đơn vị mới: thêm dòng vào `GROUPS` (`id` trùng `g`).
+
+### 5.3 Sửa code máy chủ Apps Script
+Trình soạn thảo có `window.monaco`. `monaco.editor.getModels()[0]` là `Mã.gs`. Đưa code vào bằng base64 trong biến `window` (**đừng chuyển trang giữa chừng**, biến sẽ mất), `setValue`, Ctrl+S, **so số ký tự** trước và sau.
+Rồi **Triển khai → Quản lý các tùy chọn triển khai → bút chì → Phiên bản: Phiên bản mới → Triển khai**. Xác nhận số phiên bản trong hộp thoại. Không triển khai mới thì bản chạy vẫn là code cũ.
+Hàm muốn chạy tay trong trình soạn thảo **không được kết thúc bằng `_`**.
+Đọc code ra ngoài: công cụ trình duyệt chặn văn bản có `? & = %`, phải thay các ký tự này trước khi in ra, hoặc so khác biệt với `apps-script-Code.gs` rồi đối chiếu mã băm.
+
+---
+
+## 6. Những bẫy đã gặp
+
+- **Chrome đăng nhập nhiều tài khoản Google** chèn `/u/N/` vào mọi yêu cầu có cookie tới `script.google.com` → hỏng. Cách chữa: gọi máy chủ bằng `fetch(…, {credentials:'omit'})`, JSONP chỉ để dự phòng.
+- **JavaScript trong trang HTML do Apps Script phục vụ không chạy** → đã chuyển hết giao diện sang GitHub Pages.
+- **Cloud Vision bắt bật thanh toán** (403) → chuyển sang Gemini.
+- Trình duyệt giữ bản cũ của trang → Ctrl+Shift+R.
+- `check_repo_access` có thể báo không được push nhưng `git push` vẫn chạy.
+- Tài khoản Chrome trên máy ynq-pc: `/u/0/` = ynhatquang37@gmail.com (cá nhân), `/u/2/` = tài khoản trung tâm. **Mọi thứ của máy chủ dùng tài khoản trung tâm.**
+- Không bao giờ nhập thông tin thanh toán hay chấp nhận điều khoản thay người dùng.
+
+---
+
+## 7. Để phiên Claude mới làm tiếp
+
+1. Mở phiên mới, gắn repo `trungtamcongtacxahoithanhnien-tech/trien-lam-ngay-hoi-tinh-nguyen-2026` (cần quyền push) và Project "Y NHẬT QUANG".
+2. Bảo Claude đọc `BAN_GIAO.md` trong repo (hoặc tài liệu này trong Project) trước khi làm.
+3. Nếu cần sửa máy chủ hoặc Drive: nối Chrome trên máy ynq-pc (Claude in Chrome), đăng nhập sẵn tài khoản trung tâm.
+4. Nếu cần lấy ảnh từ máy: mở cuộc trò chuyện trong ứng dụng Claude trên máy tính, thêm thư mục `J:\Download`.
