@@ -104,7 +104,7 @@ Thẻ giới thiệu từ mảng `GROUPS` (bấm mở đúng phòng ảnh). Đ�
 - Có ảnh mới lên tường → thông báo kèm hình ở góc trái 9 giây.
 - Không ai chạm trong 2 phút → tự trình chiếu tường ảnh toàn màn hình; chạm là quay lại.
 - Cách đặt: mở `…/?tv=1` trên trình duyệt của TV / máy nối máy chiếu, bấm toàn màn hình (F11). Cần Wi-Fi ổn định.
-- Mục Sắc màu Thành phố trên TV nhúng `man-hinh.html?khung=1` (mã QR, 4 bước có bước in, tường ảnh). Mở trang là chạy video `vid/huong-dan.mp4` (tắt tiếng) trước, sau đó cứ 4 ảnh chạy lại một lần (hằng `MOI_VIDEO`); tường trống thì video chạy liên tục. Chạm vào khung để xem toàn màn hình.
+- Mục Sắc màu Thành phố trên TV nhúng `man-hinh.html?khung=1` (mã QR, 4 bước có bước in, tường ảnh). Trong khung này chỉ chạy lặp video `vid/huong-dan.mp4` (tắt tiếng); ảnh người dùng gửi hiện ở tường ảnh bên dưới như trang thường. Màn hình trình chiếu toàn màn hình (`man-hinh.html` thường) vẫn xen video sau mỗi 4 ảnh (hằng `MOI_VIDEO`); tường trống thì video chạy liên tục. Chạm vào khung để xem toàn màn hình.
 
 ### 3.7 Trang gỡ nhanh `quan-tri.html`
 Các mục: **Bị báo** (nhấp nháy đỏ khi có ảnh bị báo, mở trang là vào thẳng) · Đang chờ · Trên tường · Đã gỡ. Nút: Cho lên tường / Gỡ / Giữ lại (đưa số lượt báo về 0). Tự làm mới 20 giây.
