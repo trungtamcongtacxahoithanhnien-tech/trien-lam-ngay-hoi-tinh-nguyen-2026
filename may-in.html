@@ -1,6 +1,170 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<title>Máy in tại quầy</title>
-<meta http-equiv="refresh" content="0;url=./?tv=1&amp;in=1">
-<script>location.replace('./?tv=1&in=1')</script>
-</head><body><p>Đang chuyển sang trang máy quầy… <a href="./?tv=1&amp;in=1">Bấm vào đây nếu trang không tự chuyển</a>.</p></body></html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quầy in ảnh · Sắc màu Thành phố</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0a2f7c;--blue:#0b45b5;--red:#e3202c;--orange:#f7941d;--line:#d8e2f3;--mute:#5a6b8c;--bg:#f2f6fd}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--deep);font-family:"Be Vietnam Pro",system-ui,sans-serif}
+button,input{font:inherit}
+header{background:var(--deep);color:#fff}
+.dau{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px}
+.dau img{height:46px;width:auto;background:#fff;border-radius:10px;padding:4px 8px}
+.dau h1{margin:0;font-size:22px;font-weight:800;line-height:1.2}
+.dau h1 small{display:block;font-size:13px;font-weight:600;color:#cfe0ff}
+.dau .so{margin-left:auto;text-align:right;font-size:13px;color:#cfe0ff}
+.dau .so b{display:block;font-size:24px;color:#fff}
+main{max-width:1280px;margin:0 auto;padding:24px}
+.tim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:stretch}
+.o{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 10px 30px -16px rgba(10,47,124,.35)}
+.o h2{margin:0 0 4px;font-size:20px;font-weight:800}
+.o p{margin:0 0 14px;color:var(--mute);font-weight:500;line-height:1.45}
+form{display:flex;gap:10px}
+#ma{flex:1;min-width:0;font-size:40px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;text-align:center;border:3px solid var(--line);border-radius:14px;padding:6px 10px;color:var(--deep)}
+#ma:focus{outline:none;border-color:var(--blue)}
+form button{border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:800;font-size:20px;padding:0 28px;cursor:pointer}
+.hd{margin:0;padding-left:20px;color:var(--deep);font-weight:600;line-height:1.55}
+.hd li+li{margin-top:4px}
+.hd small{color:var(--mute);font-weight:500}
+.tuong{margin-top:26px}
+.tuong h2{margin:0 0 4px;font-size:20px;font-weight:800}
+.tuong>p{margin:0 0 14px;color:var(--mute);font-weight:500}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.the{background:#fff;border:0;border-radius:14px;padding:0;overflow:hidden;text-align:left;cursor:pointer;box-shadow:0 6px 18px -10px rgba(10,47,124,.4);color:inherit;display:flex;flex-direction:column;outline:3px solid transparent;transition:outline-color .2s}
+.the:hover,.the:focus-visible{outline-color:var(--blue)}
+.the.sang{outline-color:var(--orange)}
+.the img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e6eefb}
+.the div{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px}
+.the b{font-size:20px;letter-spacing:.15em;font-weight:800}
+.the span{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.the em{font-style:normal;font-size:12px;font-weight:700;color:var(--blue)}
+.the.het em{color:var(--red)}
+.trong{padding:40px;text-align:center;color:var(--mute);font-weight:600;background:#fff;border-radius:14px}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(560px,94vw);width:100%;color:var(--deep);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(6,22,66,.6)}
+.hop{padding:20px 22px 22px}
+.hop img.lon{display:block;width:100%;max-height:56vh;object-fit:contain;border-radius:12px;background:#eef3fb}
+.hop h3{margin:14px 0 4px;font-size:22px;font-weight:800}
+.hop p{margin:0 0 6px;color:var(--mute);font-weight:500;line-height:1.45}
+.hop .mabig{font-size:28px;font-weight:800;letter-spacing:.3em;color:var(--deep)}
+.nut{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.nut button{border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:17px;cursor:pointer;background:var(--blue);color:#fff}
+.nut button.phu{background:#e8eef9;color:var(--deep)}
+.nut button.cam{background:var(--orange);color:#1b1200}
+.nut button[disabled]{opacity:.6;cursor:default}
+.chon{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:8px}
+.chon button{border:2px solid var(--line);border-radius:12px;background:#fff;padding:0;overflow:hidden;cursor:pointer;text-align:left}
+.chon img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.chon span{display:block;padding:6px 8px;font-size:13px;font-weight:600}
+.loi{color:var(--red)!important}
+@media (max-width:800px){.tim{grid-template-columns:1fr}.dau .so{display:none}}
+</style>
+</head>
+<body>
+<header><div class="dau">
+  <img src="img/nd-logo.png" width="900" height="399" alt="Hội Sinh viên Việt Nam, Hội Liên hiệp Thanh niên Việt Nam, Trung tâm Công tác xã hội Thanh niên TP.HCM">
+  <h1>Quầy in ảnh · Sắc màu Thành phố<small>Trang dành cho cộng tác viên trực máy in</small></h1>
+  <div class="so"><b id="soAnh">–</b>ảnh trên tường</div>
+</div></header>
+<main>
+  <div class="tim">
+    <section class="o" aria-labelledby="tMa">
+      <h2 id="tMa">Nhập mã in của khách</h2>
+      <p>Khách bấm “In ảnh” trên điện thoại sẽ thấy mã 4 ký tự. Gõ mã rồi bấm Tìm.</p>
+      <form id="fMa" autocomplete="off"><input id="ma" maxlength="4" inputmode="text" aria-label="Mã in 4 ký tự" placeholder="____" autofocus><button type="submit">Tìm</button></form>
+    </section>
+    <section class="o" aria-labelledby="tHd">
+      <h2 id="tHd">Cách trực quầy</h2>
+      <ol class="hd">
+        <li>Nhập mã hoặc chạm vào ảnh của khách bên dưới → xem lại đúng ảnh → bấm <b>In ảnh</b>.</li>
+        <li>Mỗi ảnh in tối đa <b id="soLuot">5</b> lần (đủ cho ảnh nhóm). Hết lượt, người trực có thể cho in thêm.</li>
+        <li>Ảnh vừa gửi cần vài giây để lên tường. Không thấy mã thì chờ chút rồi tìm lại.<br><small>Chỉ dùng một máy quầy cho một máy in: số lần in được đếm trên chính máy này.</small></li>
+      </ol>
+    </section>
+  </div>
+  <section class="tuong" aria-labelledby="tTuong">
+    <h2 id="tTuong">Ảnh trên tường</h2>
+    <p>Mới nhất ở trên. Trang tự cập nhật mỗi 10 giây.</p>
+    <div class="luoi" id="luoi"><div class="trong">Đang tải tường ảnh…</div></div>
+  </section>
+</main>
+<dialog id="hop" aria-labelledby="hopT"><div class="hop" id="hopND"></div></dialog>
+<script src="in-anh.js?v=2"></script>
+<script>
+const LIVE='https://script.google.com/macros/s/AKfycbwCHfCjOiaS3DdBzN3bG23Cal9cFqfmF2NM49rOyqEpyK9aaP3KYvDzaIMn7nGYAgaMHg/exec';
+const API=LIVE+'?p=api';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cbSo=0;
+function goiJsonp(fn){return new Promise((xong,hong)=>{
+  const cb='__mi'+(++cbSo)+Date.now().toString(36),sc=document.createElement('script');
+  const hen=setTimeout(()=>{don();hong(new Error('cham'))},16000);
+  function don(){clearTimeout(hen);try{delete window[cb]}catch(_){window[cb]=null}sc.remove()}
+  window[cb]=r=>{don();r&&r.ok?xong(r.d):hong(new Error('loi'))};
+  sc.onerror=()=>{don();hong(new Error('mang'))};
+  sc.src=API+'&fn='+fn+'&cb='+cb;document.head.appendChild(sc)})}
+async function goi(fn){
+  let r;
+  try{const ac=new AbortController(),h=setTimeout(()=>ac.abort(),20000);
+    const res=await fetch(API+'&fn='+fn+'&_='+Date.now(),{credentials:'omit',signal:ac.signal,cache:'no-store'});
+    clearTimeout(h);r=await res.json()}catch(_){return goiJsonp(fn)}
+  if(r&&r.ok)return r.d;throw new Error('loi');
+}
+const IA=window.InAnh;$('soLuot').textContent=IA.SO_LUOT;
+let DS=[],daTai=false,sang='';
+function nhan(a){const c=IA.conLai(a.id);return c>0?'Còn '+c+'/'+IA.SO_LUOT+' lượt in':'Đã in đủ'}
+function ve(){
+  $('soAnh').textContent=DS.length;
+  if(!DS.length){$('luoi').innerHTML='<div class="trong">'+(daTai?'Chưa có ảnh nào trên tường.':'Đang tải tường ảnh…')+'</div>';return}
+  $('luoi').innerHTML=DS.map(a=>`<button type="button" class="the${IA.conLai(a.id)?'':' het'}${sang&&IA.maIn(a.id)===sang?' sang':''}" data-id="${esc(a.id)}">`
+    +`<img src="${esc(a.th)}" referrerpolicy="no-referrer" loading="lazy" alt="">`
+    +`<div><b>${esc(IA.maIn(a.id))}</b><span>${esc(a.name||'Khách tham gia')}</span><em>${nhan(a)}</em></div></button>`).join('');
+}
+async function tai(){
+  try{DS=(await goi('tuongAnh'))||[];daTai=true;ve()}
+  catch(_){if(!daTai)$('luoi').innerHTML='<div class="trong loi">Chưa tải được tường ảnh. Kiểm tra Wi-Fi, trang sẽ tự thử lại.</div>'}
+}
+const hop=$('hop'),nd=$('hopND');
+function mo(html){nd.innerHTML=html;if(!hop.open){try{hop.showModal()}catch(_){hop.setAttribute('open','')}}}
+function dong(){try{hop.close()}catch(_){hop.removeAttribute('open')}$('ma').focus()}
+hop.addEventListener('click',e=>{if(e.target===hop)dong()});
+function xemAnh(a,thongBao){
+  const c=IA.conLai(a.id);
+  mo(`<img class="lon" src="${esc(a.img)}" referrerpolicy="no-referrer" alt="Ảnh của ${esc(a.name||'khách tham gia')}">`
+    +`<h3 id="hopT">${esc(a.name||'Khách tham gia')}</h3>`
+    +`<p>Mã in <span class="mabig">${esc(IA.maIn(a.id))}</span></p>`
+    +`<p${thongBao&&thongBao.loi?' class="loi"':''}>${thongBao?esc(thongBao.chu):(c>0?'Còn <b>'+c+'</b> / '+IA.SO_LUOT+' lượt in.':'Ảnh này đã in đủ '+IA.SO_LUOT+' lần.')}</p>`
+    +`<div class="nut">${c>0?`<button type="button" data-in="${esc(a.id)}">In ảnh</button>`:`<button type="button" class="cam" data-mokhoa="${esc(a.id)}">Người trực: cho in thêm 1 lần</button>`}<button type="button" class="phu" data-dong>Đóng</button></div>`);
+}
+function timMa(ma){
+  ma=String(ma||'').trim().toUpperCase();
+  if(ma.length<4){mo('<h3 id="hopT">Mã in có 4 ký tự</h3><p>Bạn kiểm tra lại mã trên điện thoại của khách.</p><div class="nut"><button type="button" data-dong>Đóng</button></div>');return}
+  sang=ma;ve();
+  const L=DS.filter(a=>IA.maIn(a.id)===ma);
+  if(!L.length){mo(`<h3 id="hopT">Chưa thấy ảnh có mã ${esc(ma)}</h3><p>Ảnh có thể vừa gửi hoặc đang chờ duyệt. Chờ vài giây rồi bấm Tìm lại.</p><div class="nut"><button type="button" data-dong>Đóng</button></div>`);tai();return}
+  if(L.length===1)return xemAnh(L[0]);
+  mo(`<h3 id="hopT">Có ${L.length} ảnh cùng mã ${esc(ma)}</h3><p>Hỏi khách để chọn đúng ảnh.</p><div class="chon">${L.map(a=>`<button type="button" data-chon="${esc(a.id)}"><img src="${esc(a.th)}" referrerpolicy="no-referrer" alt=""><span>${esc(a.name||'Khách tham gia')}</span></button>`).join('')}</div><div class="nut"><button type="button" class="phu" data-dong>Đóng</button></div>`);
+}
+$('fMa').addEventListener('submit',e=>{e.preventDefault();const i=$('ma');timMa(i.value);i.value=''});
+$('luoi').addEventListener('click',e=>{const b=e.target.closest('.the');if(!b)return;const a=DS.find(x=>x.id===b.dataset.id);if(a)xemAnh(a)});
+nd.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.hasAttribute('data-dong'))return dong();
+  if(t.dataset.chon){const a=DS.find(x=>x.id===t.dataset.chon);if(a)xemAnh(a);return}
+  if(t.dataset.mokhoa){if(confirm('Cho ảnh này in thêm 1 lần?')){IA.moKhoa(t.dataset.mokhoa);const a=DS.find(x=>x.id===t.dataset.mokhoa);if(a)xemAnh(a);ve()}return}
+  if(t.dataset.in){const a=DS.find(x=>x.id===t.dataset.in);if(!a)return;t.disabled=true;t.textContent='Đang in…';
+    try{const c=await IA.inAnh(a.img,a.id);xemAnh(a,{chu:'Đã gửi lệnh in. Còn '+c+' / '+IA.SO_LUOT+' lượt.'})}
+    catch(err){xemAnh(a,{chu:err.message,loi:true})}
+    ve()}
+});
+tai();setInterval(()=>{if(!document.hidden)tai()},10000);
+</script>
+</body>
+</html>

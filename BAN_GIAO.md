@@ -13,9 +13,9 @@ Tài liệu này đủ để một phiên Claude mới (hoặc người khác) l
 | Việc | Địa chỉ | Ghi chú |
 |---|---|---|
 | **Trang triển lãm** | https://trungtamcongtacxahoithanhnien-tech.github.io/trien-lam-ngay-hoi-tinh-nguyen-2026/ | Công khai. Gửi cho mọi người |
-| **TV / máy chiếu tại quầy** | `…/?tv=1` | Bật chế độ quầy (xem mục 3.6) |
+| **TV trình chiếu** | `…/?tv=1` | Chiếu cả trang; mục Sắc màu Thành phố thay bằng khung mã QR + tường ảnh + video hướng dẫn. TV không chụp, không in (mục 3.6) |
 | Màn hình trình chiếu riêng | `…/man-hinh.html` | Chỉ chiếu tường ảnh + mã QR, không có các mục khác |
-| **Máy quầy (chiếu + in)** | `…/?tv=1&in=1` | Máy tính nối TV và máy in (mục 3.8) |
+| **Quầy in (cộng tác viên)** | `…/may-in.html` | Laptop nối máy in: nhập mã in của khách hoặc chọn ảnh trên tường để in (mục 3.8). Link cũ `?in=1` tự chuyển sang đây |
 | Chụp ảnh bằng điện thoại | `…/#truc-tiep` | Mã QR trên TV mở đúng chỗ này |
 | **Trang gỡ nhanh (quản trị)** | `…/quan-tri.html` | Lần đầu nhập **mã quản trị** (ghi trong tài liệu bàn giao ở Project, **không ghi ở đây vì repo công khai**), trình duyệt sẽ nhớ. Chỉ đưa cho người trực |
 | Repo mã nguồn | https://github.com/trungtamcongtacxahoithanhnien-tech/trien-lam-ngay-hoi-tinh-nguyen-2026 | GitHub Pages lấy từ nhánh `main`, thư mục gốc |
@@ -104,12 +104,13 @@ Thẻ giới thiệu từ mảng `GROUPS` (bấm mở đúng phòng ảnh). Đ�
 - Có ảnh mới lên tường → thông báo kèm hình ở góc trái 9 giây.
 - Không ai chạm trong 2 phút → tự trình chiếu tường ảnh toàn màn hình; chạm là quay lại.
 - Cách đặt: mở `…/?tv=1` trên trình duyệt của TV / máy nối máy chiếu, bấm toàn màn hình (F11). Cần Wi-Fi ổn định.
+- Mục Sắc màu Thành phố trên TV nhúng `man-hinh.html?khung=1` (mã QR, 4 bước có bước in, tường ảnh). Cứ 6 ảnh thì chạy video `vid/huong-dan.mp4` (tắt tiếng) một lần; tường trống thì video chạy liên tục. Chạm vào khung để xem toàn màn hình.
 
 ### 3.7 Trang gỡ nhanh `quan-tri.html`
 Các mục: **Bị báo** (nhấp nháy đỏ khi có ảnh bị báo, mở trang là vào thẳng) · Đang chờ · Trên tường · Đã gỡ. Nút: Cho lên tường / Gỡ / Giữ lại (đưa số lượt báo về 0). Tự làm mới 20 giây.
 
 ### 3.8 In ảnh (làm lại 02/12 tối theo yêu cầu)
-- **Chỉ máy quầy in.** Máy quầy là trang mở với `?in=1` — dùng `…/?tv=1&in=1` (vừa chiếu TV vừa in). `may-in.html` chỉ còn tự chuyển sang link này.
+- **Từ 03/12: ba link tách riêng.** TV `?tv=1` chỉ trình chiếu. Người dùng chụp và gửi ảnh trên điện thoại, bấm In ảnh để lấy mã. Cộng tác viên in tại `may-in.html` (laptop nối máy in). Các dòng dưới về "máy quầy" nay áp dụng cho `may-in.html`.
 - **Chụp tại máy quầy:** chụp/chọn ảnh xong bấm **In ảnh (còn n lượt)** là mở hộp thoại in ngay (in thẳng nếu Chrome chạy với `--kiosk-printing`), không cần gửi lên tường.
 - **Chụp bằng điện thoại:** gửi lên tường như thường. Bấm **In ảnh** trên điện thoại chỉ hiện thông báo mời qua quầy kèm **mã in 4 ký tự** (4 ký tự cuối của mã ảnh, viết hoa). Ảnh của chính mình trên tường cũng có nút In ảnh để xem lại mã.
 - Tại máy quầy: gõ mã vào ô **"In ảnh chụp bằng điện thoại"** ở góc dưới bên trái (hoặc chạm nút In ảnh trên từng ảnh của tường) → hộp xem ảnh → **In ảnh**. Nhiều ảnh trùng mã thì cho chọn theo hình. Ảnh đang chờ duyệt chưa in được.
