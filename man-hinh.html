@@ -118,8 +118,9 @@ async function goi(fn){
 }
 const nap=src=>new Promise(ok=>{const i=new Image();i.referrerPolicy='no-referrer';i.onload=i.onerror=()=>ok();i.src=src});
 
-let DS=[],daThay=null,hangMoi=[],vt=0,henQuay=null,lopCu=null,soAnh=0,dangVideo=false;
-const VIDEO='vid/huong-dan.mp4',MOI_VIDEO=6;
+let DS=[],daThay=null,hangMoi=[],vt=0,henQuay=null,lopCu=null,dangVideo=false;
+const VIDEO='vid/huong-dan.mp4',MOI_VIDEO=4;
+let soAnh=MOI_VIDEO; /* mo trang la chay video huong dan truoc */
 const QUAY=8000,GIU_MOI=14000;
 
 async function hien(a,moi){
