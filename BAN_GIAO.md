@@ -56,7 +56,7 @@ Thứ tự từ trên xuống. Thanh menu: cụm logo (có chữ THÀNH PHỐ H�
 - Ô thông tin: Thời gian, Địa điểm (đã bỏ dòng Đơn vị tổ chức theo yêu cầu).
 
 ### 3.2 Hành trình tình nguyện 2026 (vế "Mỗi hành trình – Một trái tim")
-6 mốc trong mảng `STEPS`, bấm mốc thì bản đồ Google nhúng chuyển tới nơi đó. Mốc 21/3 đã ghim Đoàn Cảnh sát đặc nhiệm số 2, Long Bình. Toạ độ các nơi ở `PLACES`.
+11 mốc trong mảng `STEPS` (mở rộng 03/12 thành hành trình chung của tuổi trẻ Thành phố): 6 mốc của Đội CTXH (mô tả mở đầu bằng "Đội CTXH:") và 5 mốc đọc từ ảnh `tn-hcm` — Chuyến xe mùa xuân (Tháng 2), Tháng Thanh niên (Tháng 3), Ngày Chủ nhật xanh lần 166 (Tháng 5), Ra quân Mùa hè tình nguyện (Đầu hè), Ngày hội của những người tình nguyện 2026 (Tháng 8). Các mốc mới chỉ ghi tháng vì ảnh không ghi ngày — có ngày chính xác thì sửa `t`. Bấm mốc thì bản đồ Google nhúng chuyển tới nơi đó (`at`, khoá trong `PLACES`) và hiện ảnh có chú thích khớp regex `m`. Mốc mặc định: `let step=7` (Mùa hè xanh).
 
 ### 3.3 Phòng ảnh (vế "Mỗi khoảnh khắc – Một dấu chân")
 **403 ảnh, 14 phòng**, ba cách xem: Đi dạo trong phòng / Bản đồ ảnh / Lưới. Nút thả tim là trái tim SVG.

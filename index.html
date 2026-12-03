@@ -363,7 +363,7 @@ body.coQuayIn .toastAnh{bottom:150px}
   <div class="wrap">
     <p class="ve">Mỗi hành trình – Một trái tim</p>
     <h2>Hành trình tình nguyện 2026</h2>
-    <p class="sub">Mỗi chặng đường là một trái tim mang đến cho cộng đồng. Chọn một mốc để xem nơi đến và hình ảnh của chuyến đi đó.</p>
+    <p class="sub">Mỗi chặng đường là một trái tim mang đến cho cộng đồng. Chọn một mốc trong năm 2026 của tuổi trẻ Thành phố để xem nơi đến và hình ảnh hoạt động.</p>
     <div class="trip">
       <div class="map" id="map"></div>
       <div><ol class="steps" id="steps"></ol><div class="strip" id="strip"></div></div>
@@ -491,13 +491,18 @@ const pid=p=>p.f.split('/').pop().replace(/\.\w+$/,'');
 
 const PLACES={hcm:["TP. Hồ Chí Minh",10.78,106.70,5,1.3,"start"],lb:["Long Bình, TP.HCM",10.8639,106.8166,4,-4,"start"],vt:["Vũng Tàu",10.35,107.08,5,1.3,"start"],dr:["Đam Rông 2, Lâm Đồng",12.05,108.13,2,7.5,"end"],ta:["Thuận An, Lâm Đồng",12.48,107.66,0,-6,"middle"],tt:["Tân Tiến, Đồng Nai",11.99,106.85,4,-4.5,"start"],hl:["Cửa khẩu Hoa Lư",11.93,106.62,-1,7.5,"start"],vl:["Vĩnh Long",10.25,105.97,0,0,"start"],ag:["Biên giới An Giang (Hà Tiên, Giang Thành)",10.42,105.12,0,0,"start"],kh:["Cam Ranh, Khánh Hòa",11.92,108.93,0,0,"start"],nt:["Thuận Nam, Khánh Hòa",11.12,108.5,0,0,"start"],tn:["Vĩnh Hưng, Tây Ninh",10.88,105.77,0,0,"start"],dl:["Xuân Lộc, Đắk Lắk",13.12,108.98,0,0,"start"],ld:["La Dạ, Lâm Đồng",11.2,107.93,0,0,"start"],kr:["Kratie, Campuchia",12.49,106.02,0,0,"start"],bl:["Nghĩa trang liệt sĩ Bảo Lộc, Lâm Đồng",11.55,107.81,0,0,"start"],bd:["Bình Dương",11.05,106.65,4,-4,"start"],ntg:["Nha Trang, Khánh Hòa",12.24,109.0,0,0,"end"],cd:["Côn Đảo (Bà Rịa - Vũng Tàu)",9.5,106.6,0,0,"start"],lg:["Đồn Biên phòng Lò Gò, Tây Ninh",11.55,105.98,0,0,"start"],pk:["Pleiku, Gia Lai",13.05,108.0,0,0,"start"]};
 const STEPS=[
- {t:"03 - 04/01",n:"Về với biên giới",d:"Thăm chốt, đồn biên phòng, cột mốc 49(2) và gia đình chính sách",at:["ta"],m:/Thuận An/},
- {t:"21/3",n:"Giai điệu tuổi trẻ - Khát vọng thanh niên",d:"Giao lưu tại Đoàn Cảnh sát đặc nhiệm số 2, Đường số 2, Long Bình, TP.HCM",at:["lb"],m:/đặc nhiệm/},
- {t:"25 - 26/4",n:"Tân Tiến và Cửa khẩu Hoa Lư",d:"Tặng quà thiếu nhi, tập huấn phòng chống đuối nước, tham quan cột mốc 69",at:["tt","hl"],m:/Tân Tiến|Hoa Lư/},
- {t:"03 - 18/7",n:"Chiến dịch Mùa hè xanh 2026",d:"Sơn trường học, sửa sân chơi, xây dựng tuyến đường cờ Tổ quốc",at:["dr"],m:/Đam Rông/},
- {t:"14/8",n:"Tự hào truyền thống - Vững bước tương lai",d:"Giao lưu tại Đoàn Phòng Cảnh sát cơ động - Công an TP.HCM",at:["hcm"],m:/cơ động/},
+ {t:"03 - 04/01",n:"Về với biên giới",d:"Đội CTXH: thăm chốt, đồn biên phòng, cột mốc 49(2) và gia đình chính sách",at:["ta"],m:/Thuận An/},
+ {t:"Tháng 2",n:"Chuyến xe mùa xuân",d:"Tiễn công nhân về quê đón Tết Bính Ngọ, trao quà Tết cho người dân có hoàn cảnh khó khăn",at:["hcm"],m:/Chuyến xe mùa xuân|Xuân 2026|Xuân yêu thương/},
+ {t:"Tháng 3",n:"Tháng Thanh niên 2026",d:"Khởi động Tháng Thanh niên: cải tạo môi trường rạch tại phường Thới An; ra quân “Ngày thứ Bảy tình nguyện” tại xã Bàu Bàng",at:["hcm","bd"],m:/Tháng Thanh niên 2026|Ngày thứ Bảy tình nguyện/},
+ {t:"21/3",n:"Giai điệu tuổi trẻ - Khát vọng thanh niên",d:"Đội CTXH: giao lưu tại Đoàn Cảnh sát đặc nhiệm số 2, Đường số 2, Long Bình, TP.HCM",at:["lb"],m:/đặc nhiệm/},
+ {t:"25 - 26/4",n:"Tân Tiến và Cửa khẩu Hoa Lư",d:"Đội CTXH: tặng quà thiếu nhi, tập huấn phòng chống đuối nước, tham quan cột mốc 69",at:["tt","hl"],m:/Tân Tiến|Hoa Lư/},
+ {t:"Tháng 5",n:"Ngày Chủ nhật xanh lần thứ 166",d:"Ra quân làm sạch môi trường, tặng cây xanh và thùng rác phân loại cho người dân",at:["hcm"],m:/lần thứ 166/},
+ {t:"Đầu hè",n:"Ra quân Mùa hè tình nguyện 2026",d:"Lễ ra quân các chương trình, chiến dịch tình nguyện hè của tuổi trẻ Thành phố",at:["hcm"],m:/chiến dịch tình nguyện hè/},
+ {t:"03 - 18/7",n:"Chiến dịch Mùa hè xanh 2026",d:"Đội CTXH: sơn trường học, sửa sân chơi, xây dựng tuyến đường cờ Tổ quốc tại Đam Rông 2, Lâm Đồng",at:["dr"],m:/Đam Rông/},
+ {t:"14/8",n:"Tự hào truyền thống - Vững bước tương lai",d:"Đội CTXH: giao lưu tại Đoàn Phòng Cảnh sát cơ động - Công an TP.HCM",at:["hcm"],m:/cơ động/},
+ {t:"Tháng 8",n:"Ngày hội của những người tình nguyện 2026",d:"Ngày hội của các chiến sĩ tình nguyện hè Thành phố",at:["hcm"],m:/những người tình nguyện 2026/},
  {t:"05/12",n:"Ngày hội tại Vũng Tàu",d:"Hẹn gặp bạn tại Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu, 160 Hạ Long, Vũng Tàu, TP. Hồ Chí Minh",at:["vt"],m:null}];
-let step=3;
+let step=7;
 const stepPhotos=s=>s.m?PH.filter(p=>s.m.test((p.c||'')+' '+(p.d||''))):[];
 function drawMap(){
   const at=STEPS[step].at, box=$('map'), note=$('mapNote');
