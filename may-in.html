@@ -64,6 +64,14 @@ dialog::backdrop{background:rgba(6,22,66,.6)}
 .chon img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .chon span{display:block;padding:6px 8px;font-size:13px;font-weight:600}
 .loi{color:var(--red)!important}
+.caiDat{margin-top:24px}
+.caiDat .hang{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.kho{display:flex;gap:10px;flex-wrap:wrap}
+.kho label{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}
+.kho label:has(input:checked){border-color:var(--blue);background:#eef4ff}
+.kho small{display:block;font-weight:500;color:var(--mute)}
+.nutPhu{border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:16px;cursor:pointer;background:#e8eef9;color:var(--deep)}
+.hop canvas.phoi{display:block;height:min(56vh,520px);width:auto;margin:0 auto;border-radius:6px;box-shadow:0 6px 20px rgba(10,47,124,.25);background:#eef3fb}
 @media (max-width:800px){.tim{grid-template-columns:1fr}.dau .so{display:none}}
 </style>
 </head>
@@ -84,11 +92,23 @@ dialog::backdrop{background:rgba(6,22,66,.6)}
       <h2 id="tHd">Cách trực quầy</h2>
       <ol class="hd">
         <li>Nhập mã hoặc chạm vào ảnh của khách bên dưới → xem lại đúng ảnh → bấm <b>In ảnh</b>.</li>
-        <li>Mỗi ảnh in tối đa <b id="soLuot">5</b> lần (đủ cho ảnh nhóm). Hết lượt, người trực có thể cho in thêm.</li>
+        <li>Mỗi lần in ra 1 phôi 3 ảnh. Mỗi ảnh in tối đa <b id="soLuot">5</b> lần (đủ cho ảnh nhóm). Hết lượt, người trực có thể cho in thêm.</li>
         <li>Ảnh vừa gửi cần vài giây để lên tường. Không thấy mã thì chờ chút rồi tìm lại.<br><small>Chỉ dùng một máy quầy cho một máy in: số lần in được đếm trên chính máy này.</small></li>
       </ol>
     </section>
   </div>
+  <section class="o caiDat" aria-labelledby="tCd">
+    <h2 id="tCd">Khổ giấy in</h2>
+    <p>Mỗi lần in ra một phôi kiểu photobooth: dải dọc 99 × 210 mm, cùng một ảnh lặp 3 lần, dưới cùng là chữ chương trình.</p>
+    <div class="hang">
+      <div class="kho" role="radiogroup" aria-label="Khổ giấy">
+        <label><input type="radio" name="kho" value="phoi"><span>Phôi 1/3 A4 đã cắt sẵn<small>99 × 210 mm, đặt dọc trong khay</small></span></label>
+        <label><input type="radio" name="kho" value="a4"><span>Tờ A4 nằm ngang<small>Phôi in ở 1/3 bên trái, có vạch cắt</small></span></label>
+      </div>
+      <button type="button" class="nutPhu" id="xemMau">Xem phôi mẫu</button>
+      <button type="button" class="nutPhu" id="inMau">In thử (không trừ lượt)</button>
+    </div>
+  </section>
   <section class="tuong" aria-labelledby="tTuong">
     <h2 id="tTuong">Ảnh trên tường</h2>
     <p>Mới nhất ở trên. Trang tự cập nhật mỗi 10 giây.</p>
@@ -96,7 +116,7 @@ dialog::backdrop{background:rgba(6,22,66,.6)}
   </section>
 </main>
 <dialog id="hop" aria-labelledby="hopT"><div class="hop" id="hopND"></div></dialog>
-<script src="in-anh.js?v=2"></script>
+<script src="in-anh.js?v=3"></script>
 <script>
 const LIVE='https://script.google.com/macros/s/AKfycbwCHfCjOiaS3DdBzN3bG23Cal9cFqfmF2NM49rOyqEpyK9aaP3KYvDzaIMn7nGYAgaMHg/exec';
 const API=LIVE+'?p=api';
@@ -137,11 +157,16 @@ function dong(){try{hop.close()}catch(_){hop.removeAttribute('open')}$('ma').foc
 hop.addEventListener('click',e=>{if(e.target===hop)dong()});
 function xemAnh(a,thongBao){
   const c=IA.conLai(a.id);
-  mo(`<img class="lon" src="${esc(a.img)}" referrerpolicy="no-referrer" alt="Ảnh của ${esc(a.name||'khách tham gia')}">`
+  mo(`<div class="phoiCho" aria-label="Phôi in của ${esc(a.name||'khách tham gia')}"><img class="lon" src="${esc(a.img)}" referrerpolicy="no-referrer" alt=""></div>`
     +`<h3 id="hopT">${esc(a.name||'Khách tham gia')}</h3>`
     +`<p>Mã in <span class="mabig">${esc(IA.maIn(a.id))}</span></p>`
     +`<p${thongBao&&thongBao.loi?' class="loi"':''}>${thongBao?esc(thongBao.chu):(c>0?'Còn <b>'+c+'</b> / '+IA.SO_LUOT+' lượt in.':'Ảnh này đã in đủ '+IA.SO_LUOT+' lần.')}</p>`
     +`<div class="nut">${c>0?`<button type="button" data-in="${esc(a.id)}">In ảnh</button>`:`<button type="button" class="cam" data-mokhoa="${esc(a.id)}">Người trực: cho in thêm 1 lần</button>`}<button type="button" class="phu" data-dong>Đóng</button></div>`);
+  veMau(a.img);
+}
+function veMau(src){
+  const cho=nd.querySelector('.phoiCho');if(!cho)return;
+  IA.dungPhoi(src).then(cv=>{if(!nd.contains(cho))return;cv.className='phoi';cho.innerHTML='';cho.appendChild(cv)}).catch(()=>{});
 }
 function timMa(ma){
   ma=String(ma||'').trim().toUpperCase();
@@ -164,6 +189,10 @@ nd.addEventListener('click',async e=>{
     catch(err){xemAnh(a,{chu:err.message,loi:true})}
     ve()}
 });
+document.querySelectorAll('input[name=kho]').forEach(r=>{r.checked=r.value===IA.kho();r.addEventListener('change',()=>IA.kho(r.value))});
+const anhMau=()=>DS.length?DS[0].img:'img/f/g9-70.jpg';
+$('xemMau').addEventListener('click',()=>{mo('<h3 id="hopT">Phôi mẫu</h3><div class="phoiCho"></div><p>Khổ đang chọn: '+(IA.kho()==='a4'?'tờ A4 nằm ngang, phôi ở 1/3 bên trái.':'phôi 99 × 210 mm.')+'</p><div class="nut"><button type="button" class="phu" data-dong>Đóng</button></div>');veMau(anhMau())});
+$('inMau').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Đang chuẩn bị…';try{await IA.inThu(anhMau())}catch(err){alert(err.message)}b.disabled=false;b.textContent='In thử (không trừ lượt)'});
 tai();setInterval(()=>{if(!document.hidden)tai()},10000);
 </script>
 </body>
