@@ -71,7 +71,7 @@ dialog::backdrop{background:rgba(6,22,66,.6)}
 .kho label:has(input:checked){border-color:var(--blue);background:#eef4ff}
 .kho small{display:block;font-weight:500;color:var(--mute)}
 .nutPhu{border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:16px;cursor:pointer;background:#e8eef9;color:var(--deep)}
-.hop canvas.phoi{display:block;height:min(56vh,520px);width:auto;margin:0 auto;border-radius:6px;box-shadow:0 6px 20px rgba(10,47,124,.25);background:#eef3fb}
+.hop canvas.phoi{display:block;height:min(50vh,440px);width:auto;margin:0 auto;border-radius:6px;box-shadow:0 6px 20px rgba(10,47,124,.25);background:#eef3fb}
 @media (max-width:800px){.tim{grid-template-columns:1fr}.dau .so{display:none}}
 </style>
 </head>
@@ -92,18 +92,18 @@ dialog::backdrop{background:rgba(6,22,66,.6)}
       <h2 id="tHd">Cách trực quầy</h2>
       <ol class="hd">
         <li>Nhập mã hoặc chạm vào ảnh của khách bên dưới → xem lại đúng ảnh → bấm <b>In ảnh</b>.</li>
-        <li>Mỗi lần in ra 1 phôi 3 ảnh. Mỗi ảnh in tối đa <b id="soLuot">5</b> lần (đủ cho ảnh nhóm). Hết lượt, người trực có thể cho in thêm.</li>
+        <li>Mỗi lần in ra 1 ảnh. Mỗi ảnh in tối đa <b id="soLuot">5</b> lần (đủ cho ảnh nhóm). Hết lượt, người trực có thể cho in thêm.</li>
         <li>Ảnh vừa gửi cần vài giây để lên tường. Không thấy mã thì chờ chút rồi tìm lại.<br><small>Chỉ dùng một máy quầy cho một máy in: số lần in được đếm trên chính máy này.</small></li>
       </ol>
     </section>
   </div>
   <section class="o caiDat" aria-labelledby="tCd">
     <h2 id="tCd">Khổ giấy in</h2>
-    <p>Mỗi lần in ra một phôi kiểu photobooth: dải dọc 99 × 210 mm, cùng một ảnh lặp 3 lần, dưới cùng là chữ chương trình.</p>
+    <p>Mỗi lần in ra một ảnh nguyên khung, cỡ 64,7 × 80,8 mm, đặt giữa phôi 70 × 99 mm (1/9 tờ A4).</p>
     <div class="hang">
       <div class="kho" role="radiogroup" aria-label="Khổ giấy">
-        <label><input type="radio" name="kho" value="phoi"><span>Phôi 1/3 A4 đã cắt sẵn<small>99 × 210 mm, đặt dọc trong khay</small></span></label>
-        <label><input type="radio" name="kho" value="a4"><span>Tờ A4 nằm ngang<small>Phôi in ở 1/3 bên trái, có vạch cắt</small></span></label>
+        <label><input type="radio" name="kho" value="phoi"><span>Phôi 1/9 A4 đã cắt sẵn<small>70 × 99 mm, đặt dọc trong khay</small></span></label>
+        <label><input type="radio" name="kho" value="a4"><span>Tờ A4 dọc<small>Ảnh in ở góc trên trái, có vạch cắt</small></span></label>
       </div>
       <button type="button" class="nutPhu" id="xemMau">Xem phôi mẫu</button>
       <button type="button" class="nutPhu" id="inMau">In thử (không trừ lượt)</button>
@@ -116,7 +116,7 @@ dialog::backdrop{background:rgba(6,22,66,.6)}
   </section>
 </main>
 <dialog id="hop" aria-labelledby="hopT"><div class="hop" id="hopND"></div></dialog>
-<script src="in-anh.js?v=3"></script>
+<script src="in-anh.js?v=4"></script>
 <script>
 const LIVE='https://script.google.com/macros/s/AKfycbwCHfCjOiaS3DdBzN3bG23Cal9cFqfmF2NM49rOyqEpyK9aaP3KYvDzaIMn7nGYAgaMHg/exec';
 const API=LIVE+'?p=api';
@@ -191,7 +191,7 @@ nd.addEventListener('click',async e=>{
 });
 document.querySelectorAll('input[name=kho]').forEach(r=>{r.checked=r.value===IA.kho();r.addEventListener('change',()=>IA.kho(r.value))});
 const anhMau=()=>DS.length?DS[0].img:'img/f/g9-70.jpg';
-$('xemMau').addEventListener('click',()=>{mo('<h3 id="hopT">Phôi mẫu</h3><div class="phoiCho"></div><p>Khổ đang chọn: '+(IA.kho()==='a4'?'tờ A4 nằm ngang, phôi ở 1/3 bên trái.':'phôi 99 × 210 mm.')+'</p><div class="nut"><button type="button" class="phu" data-dong>Đóng</button></div>');veMau(anhMau())});
+$('xemMau').addEventListener('click',()=>{mo('<h3 id="hopT">Phôi mẫu</h3><div class="phoiCho"></div><p>Khổ đang chọn: '+(IA.kho()==='a4'?'tờ A4 dọc, ảnh ở góc trên trái.':'phôi 70 × 99 mm.')+'</p><div class="nut"><button type="button" class="phu" data-dong>Đóng</button></div>');veMau(anhMau())});
 $('inMau').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Đang chuẩn bị…';try{await IA.inThu(anhMau())}catch(err){alert(err.message)}b.disabled=false;b.textContent='In thử (không trừ lượt)'});
 tai();setInterval(()=>{if(!document.hidden)tai()},10000);
 </script>

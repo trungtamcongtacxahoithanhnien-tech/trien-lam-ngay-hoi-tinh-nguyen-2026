@@ -5,11 +5,11 @@
  * in được: bấm "In ảnh" trên điện thoại chỉ hiện mã in và mời qua quầy.
  * Mỗi ảnh in tối đa SO_LUOT lần, đếm ngay trên máy quầy (localStorage).
  *
- * Mỗi lần in ra MỘT PHÔI kiểu photobooth: dải dọc 99 × 210 mm (1/3 tờ A4 cắt dọc),
- * cùng một ảnh lặp 3 lần, dưới cùng là chữ chương trình.
+ * Mỗi lần in ra MỘT ẢNH check-in nguyên khung, cỡ 64,7 × 80,8 mm, trên phôi 70 × 99 mm
+ * (1/9 tờ A4: cắt A4 thành 3 × 3).
  * Hai khổ giấy (chọn trên trang quầy in, nhớ trong localStorage 'tl_kho'):
- *   'phoi' : giấy đã cắt sẵn 99 × 210 mm (cần khai báo khổ tuỳ chỉnh trong máy in).
- *   'a4'   : tờ A4 nằm ngang, phôi in ở 1/3 bên trái, có vạch cắt (dự phòng / in thử).
+ *   'phoi' : phôi đã cắt sẵn 70 × 99 mm (cần khai báo khổ tuỳ chỉnh trong máy in).
+ *   'a4'   : tờ A4 dọc, ảnh in ở ô 70 × 99 mm góc trên trái, có vạch cắt (dự phòng / in thử).
  *
  * Mở Chrome với cờ --kiosk-printing thì bấm In là in thẳng, không hiện hộp thoại.
  */
@@ -17,7 +17,8 @@
   var SO_LUOT = 5;
   var KHOA = 'tl_so_in', KHOA_KHO = 'tl_kho';
   var MM = 300 / 25.4;                       // 300 dpi
-  var DAI_W = 99, DAI_H = 210;               // mm
+  var PHOI_W = 70, PHOI_H = 99;              // phôi 1/9 tờ A4, mm
+  var ANH_W = 64.7, ANH_H = 80.8;            // ảnh in, mm (tỉ lệ 4:5 của khung check-in)
 
   function docDem() { try { return JSON.parse(localStorage.getItem(KHOA) || '{}'); } catch (_) { return {}; } }
   function ghiDem(o) { try { localStorage.setItem(KHOA, JSON.stringify(o)); } catch (_) {} }
@@ -43,45 +44,21 @@
       i.src = src;
     });
   }
-  var nenTL = null;
-  function tainguyen() {
-    if (!nenTL) nenTL = Promise.all([napAnh('img/nd-nen.jpg').catch(function () { return null; }),
-      napAnh('img/nd-typo-2026.png').catch(function () { return null; })]);
-    return nenTL;
-  }
-  function boGoc(c, x, y, w, h, r) {
-    c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
-    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
-  }
 
   /**
-   * Dựng phôi 99 × 210 mm ở 300 dpi (1169 × 2480 px) từ một ảnh tường.
-   * Ảnh tường là khung check-in 1080 × 1350: lấy đúng ô ảnh (kèm nhãn hashtag) để 3 ảnh đủ lớn.
+   * Dựng phôi 70 × 99 mm (1/9 tờ A4) ở 300 dpi: MỘT ảnh check-in nguyên khung,
+   * cỡ 64,7 × 80,8 mm, đặt giữa phôi. Ảnh không đúng tỉ lệ 4:5 thì cắt giữa cho vừa.
    */
   async function dungPhoi(src) {
-    var anh = await napAnh(src), tl = await tainguyen(), nen = tl[0], chu = tl[1];
-    var W = Math.round(DAI_W * MM), H = Math.round(DAI_H * MM);
+    var anh = await napAnh(src);
+    var W = Math.round(PHOI_W * MM), H = Math.round(PHOI_H * MM);
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d');
-    c.fillStyle = '#eaf3ff'; c.fillRect(0, 0, W, H);
-    if (nen) { var s = Math.max(W / nen.width, H / nen.height); c.drawImage(nen, (W - nen.width * s) / 2, (H - nen.height * s) / 2, nen.width * s, nen.height * s); }
-    // vùng cắt trong ảnh gốc
-    var sw = anh.naturalWidth, sh = anh.naturalHeight, cx, cy, cw, ch, R = 970 / 609;
-    if (Math.abs(sw / sh - 0.8) < 0.02) { cx = sw * 55 / 1080; cy = sh * 486 / 1350; cw = sw * 970 / 1080; ch = sh * 609 / 1350; }
-    else if (sw / sh > R) { ch = sh; cw = sh * R; cx = (sw - cw) / 2; cy = 0; }
-    else { cw = sw; ch = sw / R; cx = 0; cy = (sh - ch) / 2; }
-    var pw = Math.round(84 * MM), ph = Math.round(pw / R), px = Math.round((W - pw) / 2);
-    var gap = Math.round(2.5 * MM), y = Math.round(5 * MM), r = Math.round(3 * MM), vien = Math.round(0.9 * MM);
-    for (var i = 0; i < 3; i++) {
-      c.save(); c.shadowColor = 'rgba(10,47,124,.25)'; c.shadowBlur = 18; c.shadowOffsetY = 6;
-      boGoc(c, px - vien, y - vien, pw + 2 * vien, ph + 2 * vien, r + vien); c.fillStyle = '#fff'; c.fill(); c.restore();
-      c.save(); boGoc(c, px, y, pw, ph, r); c.clip(); c.drawImage(anh, cx, cy, cw, ch, px, y, pw, ph); c.restore();
-      y += ph + gap;
-    }
-    if (chu) {
-      var cw2 = Math.round(84 * MM), chh = cw2 * chu.height / chu.width, cyy = y + (H - Math.round(5 * MM) - y - chh) / 2;
-      c.drawImage(chu, (W - cw2) / 2, cyy, cw2, chh);
-    }
+    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+    var pw = Math.round(ANH_W * MM), ph = Math.round(ANH_H * MM), px = Math.round((W - pw) / 2), py = Math.round((H - ph) / 2);
+    var sw = anh.naturalWidth, sh = anh.naturalHeight, R = pw / ph, cx = 0, cy = 0, cw = sw, ch = sh;
+    if (sw / sh > R) { cw = sh * R; cx = (sw - cw) / 2; } else { ch = sw / R; cy = (sh - ch) / 2; }
+    c.drawImage(anh, cx, cy, cw, ch, px, py, pw, ph);
     return cv;
   }
 
@@ -92,22 +69,24 @@
       v = document.createElement('div'); v.id = 'vungIn'; v.setAttribute('aria-hidden', 'true');
       document.body.appendChild(v);
     }
-    var k = kho(), trang = k === 'a4' ? '297mm 210mm' : DAI_W + 'mm ' + DAI_H + 'mm';
+    var k = kho(), trang = k === 'a4' ? '210mm 297mm' : PHOI_W + 'mm ' + PHOI_H + 'mm';
     document.getElementById('cssIn').textContent = '#vungIn{display:none}' +
       '@media print{@page{size:' + trang + ';margin:0}html,body{margin:0!important;padding:0!important;background:#fff!important}' +
       'body>*:not(#vungIn){display:none!important}' +
-      '#vungIn{display:block!important;position:fixed;left:0;top:0;width:' + (k === 'a4' ? '297mm' : DAI_W + 'mm') + ';height:210mm;background:#fff}' +
-      '#vungIn canvas{position:absolute;left:0;top:0;width:' + DAI_W + 'mm;height:' + DAI_H + 'mm}' +
-      '#vungIn .cat{position:absolute;top:0;bottom:0;width:0;border-left:0.2mm dashed #9aa}}';
+      '#vungIn{display:block!important;position:fixed;left:0;top:0;width:' + (k === 'a4' ? '210mm;height:297mm' : PHOI_W + 'mm;height:' + PHOI_H + 'mm') + ';background:#fff}' +
+      '#vungIn canvas{position:absolute;left:0;top:0;width:' + PHOI_W + 'mm;height:' + PHOI_H + 'mm}' +
+      '#vungIn .cat{position:absolute;border:0 dashed #9aa}}';
     return v;
   }
 
+  var henXoa = null;
   async function inCanvas(cv) {
+    clearTimeout(henXoa);
     var v = vung(); v.innerHTML = ''; v.appendChild(cv);
-    if (kho() === 'a4') v.insertAdjacentHTML('beforeend', '<i class="cat" style="left:99mm"></i><i class="cat" style="left:198mm"></i>');
+    if (kho() === 'a4') v.insertAdjacentHTML('beforeend', '<i class="cat" style="left:' + PHOI_W + 'mm;top:0;height:' + PHOI_H + 'mm;border-left-width:0.2mm"></i><i class="cat" style="top:' + PHOI_H + 'mm;left:0;width:' + PHOI_W + 'mm;border-top-width:0.2mm"></i>');
     await new Promise(function (r) { setTimeout(r, 250); });
     window.print();
-    setTimeout(function () { v.innerHTML = ''; }, 1500);
+    henXoa = setTimeout(function () { v.innerHTML = ''; }, 1500);
   }
 
   /** In một phôi từ ảnh src, trừ một lượt của khoá k. */
