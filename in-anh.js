@@ -5,7 +5,8 @@
  * in được: bấm "In ảnh" trên điện thoại chỉ hiện mã in và mời qua quầy.
  * Mỗi ảnh in tối đa SO_LUOT lần, đếm ngay trên máy quầy (localStorage).
  *
- * Mỗi lần in ra MỘT ẢNH check-in nguyên khung, cỡ 94 × 117,5 mm, giữa phôi 10 × 15,5 cm (đặt dọc).
+ * Mỗi lần in ra MỘT ẢNH check-in nguyên khung phủ kín phôi 10 × 15,5 cm (đặt dọc): khung rộng
+ * đúng 100 mm (cao 125 mm), dải trên và dưới kéo dài nền của khung nên không còn vùng trắng.
  * Hai khổ giấy (chọn trên trang quầy in, nhớ trong localStorage 'tl_kho'):
  *   'phoi' : phôi đã cắt sẵn 100 × 155 mm (khai báo khổ tuỳ chỉnh trong máy in).
  *   'a4'   : tờ A4 dọc, ảnh in ở ô 100 × 155 mm góc trên trái, có vạch cắt (dự phòng / in thử).
@@ -17,8 +18,7 @@
   var KHOA = 'tl_so_in', KHOA_KHO = 'tl_kho';
   var MM = 300 / 25.4;                       // 300 dpi
   var PHOI_W = 100, PHOI_H = 155;            // phôi 10 × 15,5 cm, mm
-  var ANH_W = 94, ANH_H = 117.5;             // ảnh in, mm (tỉ lệ 4:5 của khung check-in), lề hai bên 3 mm
-
+  
   function docDem() { try { return JSON.parse(localStorage.getItem(KHOA) || '{}'); } catch (_) { return {}; } }
   function ghiDem(o) { try { localStorage.setItem(KHOA, JSON.stringify(o)); } catch (_) {} }
   function daIn(k) { return docDem()[k] || 0; }
@@ -45,19 +45,25 @@
   }
 
   /**
-   * Dựng phôi 100 × 155 mm ở 300 dpi: MỘT ảnh check-in nguyên khung,
-   * cỡ 94 × 117,5 mm, đặt giữa phôi. Ảnh không đúng tỉ lệ 4:5 thì cắt giữa cho vừa.
+   * Dựng phôi 100 × 155 mm ở 300 dpi, phủ kín: MỘT ảnh check-in nguyên khung. Ảnh không đúng tỉ lệ 4:5 thì cắt giữa cho vừa.
    */
   async function dungPhoi(src) {
     var anh = await napAnh(src);
     var W = Math.round(PHOI_W * MM), H = Math.round(PHOI_H * MM);
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d');
-    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
-    var pw = Math.round(ANH_W * MM), ph = Math.round(ANH_H * MM), px = Math.round((W - pw) / 2), py = Math.round((H - ph) / 2);
-    var sw = anh.naturalWidth, sh = anh.naturalHeight, R = pw / ph, cx = 0, cy = 0, cw = sw, ch = sh;
-    if (sw / sh > R) { cw = sh * R; cx = (sw - cw) / 2; } else { ch = sw / R; cy = (sh - ch) / 2; }
-    c.drawImage(anh, cx, cy, cw, ch, px, py, pw, ph);
+    var sw = anh.naturalWidth, sh = anh.naturalHeight;
+    if (Math.abs(sw / sh - 0.8) < 0.03) {
+      // khung check-in: phủ kín bề ngang phôi; phần trống trên và dưới kéo dài nền của chính khung
+      var ph = Math.round(W * sh / sw), py = Math.round((H - ph) / 2), d = Math.round(sh * 0.02);
+      c.drawImage(anh, 0, 0, sw, d, 0, 0, W, py + 2);
+      c.drawImage(anh, 0, sh - d, sw, d, 0, py + ph - 2, W, H - py - ph + 2);
+      c.drawImage(anh, 0, py, W, ph);
+    } else {
+      var R = W / H, cx = 0, cy = 0, cw = sw, ch = sh;
+      if (sw / sh > R) { cw = sh * R; cx = (sw - cw) / 2; } else { ch = sw / R; cy = (sh - ch) / 2; }
+      c.drawImage(anh, cx, cy, cw, ch, 0, 0, W, H);
+    }
     return cv;
   }
 
