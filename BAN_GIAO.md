@@ -59,7 +59,7 @@ Thứ tự từ trên xuống. Thanh menu: cụm logo (có chữ THÀNH PHỐ H�
 6 mốc trong mảng `STEPS`, bấm mốc thì bản đồ Google nhúng chuyển tới nơi đó. Mốc 21/3 đã ghim Đoàn Cảnh sát đặc nhiệm số 2, Long Bình. Toạ độ các nơi ở `PLACES`.
 
 ### 3.3 Phòng ảnh (vế "Mỗi khoảnh khắc – Một dấu chân")
-**267 ảnh, 11 phòng**, ba cách xem: Đi dạo trong phòng / Bản đồ ảnh / Lưới. Nút thả tim là trái tim SVG.
+**403 ảnh, 14 phòng**, ba cách xem: Đi dạo trong phòng / Bản đồ ảnh / Lưới. Nút thả tim là trái tim SVG.
 
 | Phòng (`g`) | Ảnh |
 |---|---|
@@ -74,8 +74,15 @@ Thứ tự từ trên xuống. Thanh menu: cụm logo (có chữ THÀNH PHỐ H�
 | Nhóm Tình nguyện xanh (`tinh-nguyen-xanh`) | 10 |
 | Tổng đoàn Sao Bắc Đẩu (`sao-bac-dau`) | 7 |
 | CLB P.A.S.T Vì bình yên Thành phố (`past`) | 1 |
+| Tình nguyện TP. Hồ Chí Minh (`tn-hcm`) | 72 |
+| Tình nguyện Bà Rịa - Vũng Tàu (`tn-brvt`) | 44 |
+| Tình nguyện Bình Dương (`tn-bd`) | 20 |
 
 Toàn bộ ảnh có trong thư mục Drive "CLB - Đội - Nhóm" đã được đưa lên (02/12).
+
+**Ba phòng `tn-*` (thêm 03/12):** lọc từ 4 thư mục còn lại của cùng kho Drive (TP. Hồ Chí Minh, TP. HỒ CHÍ MINH KHI HỢP NHẤT, BR-VT, Bình Dương, Phần 3; khoảng 1.260 ảnh làm sách ảnh Đại hội Hội LHTN TP). Đã bỏ 211 ảnh trùng giữa các thư mục và 3 ảnh trùng với triển lãm (dHash). Chỉ giữ ảnh hoạt động tình nguyện (trao quà, dọn vệ sinh, trồng cây, bàn giao công trình, hiến máu, thăm gia đình chính sách...); bỏ ảnh hội nghị, đại hội, lễ trao thưởng, ảnh chụp chung tại hội trường. Ảnh chưa có chú thích; ghim bản đồ theo địa phương (`hcm`, `vt`, `bd` — `bd` thêm mới vào `PLACES`/`MAPLBL`). Mô tả 3 phòng trong `GROUPS` do Claude viết, cần người duyệt.
+
+**Giữ từ ghép trên một dòng:** `giu-tu.js` (dùng chung 4 trang) nối các từ ghép, địa danh, số đi kèm đơn vị bằng dấu cách không ngắt. Thấy chữ nào còn bị tách dòng thì thêm vào danh sách `TU` trong file đó.
 
 `photos.json`: mỗi ảnh `{g, f, t, w, h, c?, d?, n?}`
 - `f` ảnh lớn `img/f/` (rộng tối đa 1800 px), `t` ảnh nhỏ `img/t/` (640 px).
