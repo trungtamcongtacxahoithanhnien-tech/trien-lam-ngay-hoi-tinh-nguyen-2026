@@ -49,7 +49,7 @@ Sau mỗi lần sửa, GitHub Pages cần khoảng 1 phút để lên bản mớ
 Thứ tự từ trên xuống. Thanh menu: cụm logo (có chữ THÀNH PHỐ HỒ CHÍ MINH màu trắng) + "Triển lãm online 2026", rồi Hành trình · Phòng ảnh · Sắc màu Thành phố · CLB, đội nhóm · Đố vui.
 
 ### 3.1 Đầu trang
-- 10 ảnh nền chạy luân phiên (`img/hero/`, danh sách ở `hero.json`), cụm logo + chữ chương trình + dòng thời gian, địa điểm, địa chỉ.
+- 10 ảnh nền chạy luân phiên (đổi 03/12 sang ảnh nhiều cảm xúc: trao quà, nụ cười người dân, thiếu nhi) (`img/hero/`, danh sách ở `hero.json`), cụm logo + chữ chương trình + dòng thời gian, địa điểm, địa chỉ.
 - Lớp phủ tối đã làm nhẹ để thấy ảnh nền (CSS `.hScrim`).
 - **Lời nhắn bay ngang:** lấy lời nhắn (không lấy ảnh) của các ảnh đã lên tường, bay phía sau cụm logo. Lời nhắn mới có màu cam. Tạm dừng khi cuộn khỏi đầu trang. CSS `.bay`, JS `napBay / thaBay / chayBay`.
 - Thông điệp 3 vế: "Mỗi khoảnh khắc – Một dấu chân. Mỗi hành trình – Một trái tim. Mỗi tình nguyện viên – Một sắc màu tươi đẹp của Thành phố." Mỗi vế mở đầu một mục (`.ve`).
@@ -80,7 +80,7 @@ Thứ tự từ trên xuống. Thanh menu: cụm logo (có chữ THÀNH PHỐ H�
 
 Toàn bộ ảnh có trong thư mục Drive "CLB - Đội - Nhóm" đã được đưa lên (02/12).
 
-**Ba phòng `tn-*` (thêm 03/12):** lọc từ 4 thư mục còn lại của cùng kho Drive (TP. Hồ Chí Minh, TP. HỒ CHÍ MINH KHI HỢP NHẤT, BR-VT, Bình Dương, Phần 3; khoảng 1.260 ảnh làm sách ảnh Đại hội Hội LHTN TP). Đã bỏ 211 ảnh trùng giữa các thư mục và 3 ảnh trùng với triển lãm (dHash). Chỉ giữ ảnh hoạt động tình nguyện (trao quà, dọn vệ sinh, trồng cây, bàn giao công trình, hiến máu, thăm gia đình chính sách...); bỏ ảnh hội nghị, đại hội, lễ trao thưởng, ảnh chụp chung tại hội trường. Ảnh chưa có chú thích; ghim bản đồ theo địa phương (`hcm`, `vt`, `bd` — `bd` thêm mới vào `PLACES`/`MAPLBL`). Mô tả 3 phòng trong `GROUPS` do Claude viết, cần người duyệt.
+**Ba phòng `tn-*` (thêm 03/12):** lọc từ 4 thư mục còn lại của cùng kho Drive (TP. Hồ Chí Minh, TP. HỒ CHÍ MINH KHI HỢP NHẤT, BR-VT, Bình Dương, Phần 3; khoảng 1.260 ảnh làm sách ảnh Đại hội Hội LHTN TP). Đã bỏ 211 ảnh trùng giữa các thư mục và 3 ảnh trùng với triển lãm (dHash). Chỉ giữ ảnh hoạt động tình nguyện (trao quà, dọn vệ sinh, trồng cây, bàn giao công trình, hiến máu, thăm gia đình chính sách...); bỏ ảnh hội nghị, đại hội, lễ trao thưởng, ảnh chụp chung tại hội trường. Chú thích (`c`, `d`) đọc từ băng rôn, phông nền trong ảnh (134/136 ảnh). Ghim theo nơi chụp đọc được: `hcm`, `vt`, `bd` và các khoá mới `ntg` (Nha Trang), `cd` (Côn Đảo, dời vào mép khung), `lg` (Đồn BP Lò Gò), `pk` (Pleiku, dời vào mép khung). Ảnh chụp ở Sơn La, Cao Bằng, biên giới Việt - Lào, hành trình du khảo và các ảnh không rõ nơi chụp thì bỏ ghim. Mô tả 3 phòng trong `GROUPS` do Claude viết, cần người duyệt.
 
 **Giữ từ ghép trên một dòng:** `giu-tu.js` (dùng chung 4 trang) nối các từ ghép, địa danh, số đi kèm đơn vị bằng dấu cách không ngắt. Thấy chữ nào còn bị tách dòng thì thêm vào danh sách `TU` trong file đó.
 
