@@ -5,10 +5,10 @@
  * in được: bấm "In ảnh" trên điện thoại chỉ hiện mã in và mời qua quầy.
  * Mỗi ảnh in tối đa SO_LUOT lần, đếm ngay trên máy quầy (localStorage).
  *
- * Mỗi lần in ra MỘT ẢNH check-in nguyên khung, cỡ 99 × 123,75 mm, giữa tờ A6 (105 × 148 mm).
+ * Mỗi lần in ra MỘT ẢNH check-in nguyên khung, cỡ 94 × 117,5 mm, giữa phôi 10 × 15,5 cm (đặt dọc).
  * Hai khổ giấy (chọn trên trang quầy in, nhớ trong localStorage 'tl_kho'):
- *   'phoi' : giấy A6 105 × 148 mm (khổ chuẩn, máy in thường có sẵn; hoặc A4 cắt tư).
- *   'a4'   : tờ A4 dọc, ảnh in ở ô A6 góc trên trái, có vạch cắt (dự phòng / in thử).
+ *   'phoi' : phôi đã cắt sẵn 100 × 155 mm (khai báo khổ tuỳ chỉnh trong máy in).
+ *   'a4'   : tờ A4 dọc, ảnh in ở ô 100 × 155 mm góc trên trái, có vạch cắt (dự phòng / in thử).
  *
  * Mở Chrome với cờ --kiosk-printing thì bấm In là in thẳng, không hiện hộp thoại.
  */
@@ -16,8 +16,8 @@
   var SO_LUOT = 5;
   var KHOA = 'tl_so_in', KHOA_KHO = 'tl_kho';
   var MM = 300 / 25.4;                       // 300 dpi
-  var PHOI_W = 105, PHOI_H = 148;            // phôi A6 (1/4 tờ A4), mm
-  var ANH_W = 99, ANH_H = 123.75;            // ảnh in, mm (tỉ lệ 4:5 của khung check-in), lề hai bên 3 mm
+  var PHOI_W = 100, PHOI_H = 155;            // phôi 10 × 15,5 cm, mm
+  var ANH_W = 94, ANH_H = 117.5;             // ảnh in, mm (tỉ lệ 4:5 của khung check-in), lề hai bên 3 mm
 
   function docDem() { try { return JSON.parse(localStorage.getItem(KHOA) || '{}'); } catch (_) { return {}; } }
   function ghiDem(o) { try { localStorage.setItem(KHOA, JSON.stringify(o)); } catch (_) {} }
@@ -45,8 +45,8 @@
   }
 
   /**
-   * Dựng phôi A6 105 × 148 mm ở 300 dpi: MỘT ảnh check-in nguyên khung,
-   * cỡ 99 × 123,75 mm, đặt giữa phôi. Ảnh không đúng tỉ lệ 4:5 thì cắt giữa cho vừa.
+   * Dựng phôi 100 × 155 mm ở 300 dpi: MỘT ảnh check-in nguyên khung,
+   * cỡ 94 × 117,5 mm, đặt giữa phôi. Ảnh không đúng tỉ lệ 4:5 thì cắt giữa cho vừa.
    */
   async function dungPhoi(src) {
     var anh = await napAnh(src);
