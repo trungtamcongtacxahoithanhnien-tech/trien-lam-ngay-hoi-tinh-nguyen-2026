@@ -1,7 +1,7 @@
 # BÀN GIAO – TRIỂN LÃM ONLINE NGÀY HỘI TÌNH NGUYỆN 2026
 
 **Chương trình:** Ngày hội Quốc tế những người tình nguyện lần thứ 15 và Liên hoan Câu lạc bộ, đội, nhóm toàn thành năm 2026.
-**Thời gian, địa điểm:** Thứ Bảy 05/12/2026, Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu (160 Hạ Long, Vũng Tàu, Hồ Chí Minh).
+**Thời gian, địa điểm:** Thứ Bảy 05/12/2026, Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu (160 Hạ Long, Vũng Tàu, TP. Hồ Chí Minh).
 **Bàn giao lúc:** 02/12/2026, 15:00. Bản trang đang chạy: commit `b001f46` trở về sau. Máy chủ Apps Script: Phiên bản 8.
 
 Tài liệu này đủ để một phiên Claude mới (hoặc người khác) làm tiếp mà không cần đọc lại cuộc trò chuyện cũ.
