@@ -118,6 +118,9 @@ Thẻ giới thiệu từ mảng `GROUPS` (bấm mở đúng phòng ảnh). Đ�
 ### 3.7 Trang gỡ nhanh `quan-tri.html`
 Các mục: **Bị báo** (nhấp nháy đỏ khi có ảnh bị báo, mở trang là vào thẳng) · Đang chờ · Trên tường · Đã gỡ. Nút: Cho lên tường / Gỡ / Giữ lại (đưa số lượt báo về 0). Tự làm mới 20 giây.
 
+
+**Trang quản trị gộp (03/12):** `quan-tri.html` giờ có 2 khu chuyển bằng nút ở đầu trang: **Duyệt ảnh** (gỡ nhanh như cũ, nút có số ảnh cần xem: bị báo + đang chờ) và **Quầy in ảnh** (nhúng `may-in.html?nhung=1`, ẩn đầu trang riêng của quầy in). Thêm `#in` vào link để mở thẳng khu quầy in; trang nhớ khu đang mở. `may-in.html` vẫn dùng riêng được. Đã sửa lỗi số đếm trên nút bị lặp “(0) (0)”.
+
 ### 3.8 In ảnh (làm lại 02/12 tối theo yêu cầu)
 - **Từ 03/12: ba link tách riêng.** TV `?tv=1` chỉ trình chiếu. Người dùng chụp và gửi ảnh trên điện thoại, bấm In ảnh để lấy mã. Cộng tác viên in tại `may-in.html` (laptop nối máy in). Các dòng dưới về "máy quầy" nay áp dụng cho `may-in.html`.
 - **Chụp tại máy quầy:** chụp/chọn ảnh xong bấm **In ảnh (còn n lượt)** là mở hộp thoại in ngay (in thẳng nếu Chrome chạy với `--kiosk-printing`), không cần gửi lên tường.

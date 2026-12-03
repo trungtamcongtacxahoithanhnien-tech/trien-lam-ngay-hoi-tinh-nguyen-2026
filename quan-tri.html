@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Gỡ nhanh · Ngày hội Tình nguyện 2026</title>
+<title>Quản trị · Ngày hội Tình nguyện 2026</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -26,6 +26,13 @@ header p{margin:0 0 14px;font-size:14px;color:#c8d8ff;max-width:60ch}
 .it.bibao{border:2px solid #e3202c}
 .tabs button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#13203f}
 main{padding:16px max(4vw,16px) 60px}
+.khu{display:inline-flex;gap:4px;padding:4px;margin:2px 0 14px;border-radius:999px;background:rgba(255,255,255,.12)}
+.khu button{border:0;background:none;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:8px 18px;border-radius:999px;cursor:pointer;position:relative}
+.khu button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.khu .dem{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--red);color:#fff;font-size:12px}
+.khu .dem:empty{display:none}
+header.gon{padding-bottom:12px}header.gon .khu{margin-bottom:0}
+.khungIn{display:block;width:100%;border:0;background:#f2f6fd}
 .note{margin:0 0 14px;font-size:14px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .it{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
@@ -51,8 +58,13 @@ main{padding:16px max(4vw,16px) 60px}
 </head>
 <body>
 <div id="app" hidden>
-<header>
-  <h1>Gỡ nhanh · Ngày hội Tình nguyện 2026</h1>
+<header id="dau">
+  <h1>Quản trị · Ngày hội Tình nguyện 2026</h1>
+  <div class="khu" id="khu" role="group" aria-label="Chọn khu quản trị">
+    <button type="button" data-k="duyet" aria-pressed="true">Duyệt ảnh<span class="dem" id="demDuyet"></span></button>
+    <button type="button" data-k="in" aria-pressed="false">Quầy in ảnh</button>
+  </div>
+  <div id="dauDuyet">
   <p>Ảnh qua được bộ lọc tự động sẽ lên tường ngay. Bạn chỉ cần ngó mục <b>Đang chờ</b> và quyết định cho lên hay gỡ.</p>
   <div class="tabs" id="tabs">
     <button data-s="bi_bao" class="bao" aria-pressed="false">Bị báo</button>
@@ -60,17 +72,19 @@ main{padding:16px max(4vw,16px) 60px}
     <button data-s="da_duyet" aria-pressed="false">Trên tường</button>
     <button data-s="tu_choi" aria-pressed="false">Đã gỡ</button>
   </div>
+  </div>
 </header>
-<main>
+<main id="phanDuyet">
   <p class="note" id="hint">Đang tải…</p>
   <div class="grid" id="grid"></div>
 </main>
+<iframe class="khungIn" id="khungIn" title="Quầy in ảnh" hidden></iframe>
 </div>
 
 <div class="khoa" id="khoa" hidden>
   <label for="k">Mã quản trị</label>
   <input type="password" id="k" autocomplete="off">
-  <button type="button" id="vao">Mở trang gỡ nhanh</button>
+  <button type="button" id="vao">Mở trang quản trị</button>
   <p class="note" id="loiKhoa"></p>
 </div>
 
@@ -118,11 +132,12 @@ function ve(){
   const thuoc=(r,t)=>t==='bi_bao'?biBao(r):r.st===t;
   const L=ALL.filter(r=>thuoc(r,cur)).sort((x,y)=>cur==='bi_bao'?(y.bao-x.bao)||(y.t-x.t):(y.t-x.t));
   const soBao=ALL.filter(biBao).length;
-  document.title=(soBao?'('+soBao+' bị báo) ':'')+'Gỡ nhanh · Ngày hội Tình nguyện 2026';
+  document.title=(soBao?'('+soBao+' bị báo) ':'')+'Quản trị · Ngày hội Tình nguyện 2026';
+  {const can=soBao+ALL.filter(r=>r.st==='cho_duyet'&&!(r.bao>=1)).length;$('demDuyet').textContent=can?String(can):''}
   [...$('tabs').children].forEach(b=>{
     const n=ALL.filter(r=>thuoc(r,b.dataset.s)).length;
     if(b.dataset.s==='bi_bao')b.classList.toggle('co',n>0);
-    b.textContent=b.textContent.replace(/ \(\d+\)$/,'')+' ('+n+')';
+    b.textContent=b.textContent.replace(/\s\(\d+\)$/,'')+' ('+n+')';
     b.setAttribute('aria-pressed',String(b.dataset.s===cur));
   });
   $('hint').textContent=cur==='bi_bao'
@@ -175,9 +190,22 @@ async function moTrang(ma){
   try{localStorage.setItem('tl_ma',MA)}catch(_){}
   if(ALL.some(r=>r.bao>=1&&r.st!=='tu_choi'))cur='bi_bao';
   $('khoa').hidden=true;$('app').hidden=false;ve();
+  {let k=location.hash==='#in'?'in':'';if(!k){try{k=localStorage.getItem('tl_khu')||''}catch(_){}}chonKhu(k==='in'?'in':'duyet')}
   setInterval(()=>{if(!document.hidden)nap()},20000);
   return true;
 }
+/* Hai khu trong mot trang: duyet anh va quay in (quay in nhung may-in.html) */
+function chonKhu(k){
+  const laIn=k==='in';
+  [...$('khu').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
+  $('dauDuyet').hidden=laIn;$('phanDuyet').hidden=laIn;$('khungIn').hidden=!laIn;$('dau').classList.toggle('gon',laIn);
+  if(laIn&&!$('khungIn').getAttribute('src'))$('khungIn').src='may-in.html?nhung=1';
+  if(laIn)caoKhung();
+  try{history.replaceState(null,'',location.pathname+location.search+(laIn?'#in':''));localStorage.setItem('tl_khu',k)}catch(_){}
+}
+function caoKhung(){const f=$('khungIn');if(!f.hidden)f.style.height=Math.max(400,innerHeight-$('dau').offsetHeight)+'px'}
+addEventListener('resize',caoKhung);
+$('khu').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)chonKhu(b.dataset.k)});
 $('vao').addEventListener('click',()=>{const v=$('k').value.trim();if(v)moTrang(v)});
 $('k').addEventListener('keydown',e=>{if(e.key==='Enter')$('vao').click()});
 
