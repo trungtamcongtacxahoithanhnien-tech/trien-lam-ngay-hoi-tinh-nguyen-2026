@@ -99,7 +99,7 @@ dialog::backdrop{background:rgba(6,22,66,.6)}
   </div>
   <section class="o caiDat" aria-labelledby="tCd">
     <h2 id="tCd">Khổ giấy in</h2>
-    <p>Mỗi lần in ra một ảnh nguyên khung, cỡ 94 × 117,5 mm, đặt giữa phôi 10 × 15,5 cm.</p>
+    <p>Mỗi lần in ra một ảnh nguyên khung, cỡ 94 × 117,5 mm, đặt giữa phôi 10 × 15,5 cm. Góc phải dưới in giờ:phút ngày/tháng/năm khách gửi ảnh.</p>
     <div class="hang">
       <div class="kho" role="radiogroup" aria-label="Khổ giấy">
         <label><input type="radio" name="kho" value="phoi"><span>Phôi 10 × 15,5 cm<small>Đã cắt sẵn, đặt dọc trong khay</small></span></label>
@@ -116,7 +116,7 @@ dialog::backdrop{background:rgba(6,22,66,.6)}
   </section>
 </main>
 <dialog id="hop" aria-labelledby="hopT"><div class="hop" id="hopND"></div></dialog>
-<script src="in-anh.js?v=8"></script>
+<script src="in-anh.js?v=9"></script>
 <script>
 const LIVE='https://script.google.com/macros/s/AKfycbwCHfCjOiaS3DdBzN3bG23Cal9cFqfmF2NM49rOyqEpyK9aaP3KYvDzaIMn7nGYAgaMHg/exec';
 const API=LIVE+'?p=api';
@@ -162,11 +162,11 @@ function xemAnh(a,thongBao){
     +`<p>Mã in <span class="mabig">${esc(IA.maIn(a.id))}</span></p>`
     +`<p${thongBao&&thongBao.loi?' class="loi"':''}>${thongBao?esc(thongBao.chu):(c>0?'Còn <b>'+c+'</b> / '+IA.SO_LUOT+' lượt in.':'Ảnh này đã in đủ '+IA.SO_LUOT+' lần.')}</p>`
     +`<div class="nut">${c>0?`<button type="button" data-in="${esc(a.id)}">In ảnh</button>`:`<button type="button" class="cam" data-mokhoa="${esc(a.id)}">Người trực: cho in thêm 1 lần</button>`}<button type="button" class="phu" data-dong>Đóng</button></div>`);
-  veMau(a.img);
+  veMau(a.img,a.t);
 }
-function veMau(src){
+function veMau(src,t){
   const cho=nd.querySelector('.phoiCho');if(!cho)return;
-  IA.dungPhoi(src).then(cv=>{if(!nd.contains(cho))return;cv.className='phoi';cho.innerHTML='';cho.appendChild(cv)}).catch(()=>{});
+  IA.dungPhoi(src,t).then(cv=>{if(!nd.contains(cho))return;cv.className='phoi';cho.innerHTML='';cho.appendChild(cv)}).catch(()=>{});
 }
 function timMa(ma){
   ma=String(ma||'').trim().toUpperCase();
@@ -185,14 +185,14 @@ nd.addEventListener('click',async e=>{
   if(t.dataset.chon){const a=DS.find(x=>x.id===t.dataset.chon);if(a)xemAnh(a);return}
   if(t.dataset.mokhoa){if(confirm('Cho ảnh này in thêm 1 lần?')){IA.moKhoa(t.dataset.mokhoa);const a=DS.find(x=>x.id===t.dataset.mokhoa);if(a)xemAnh(a);ve()}return}
   if(t.dataset.in){const a=DS.find(x=>x.id===t.dataset.in);if(!a)return;t.disabled=true;t.textContent='Đang in…';
-    try{const c=await IA.inAnh(a.img,a.id);xemAnh(a,{chu:'Đã gửi lệnh in. Còn '+c+' / '+IA.SO_LUOT+' lượt.'})}
+    try{const c=await IA.inAnh(a.img,a.id,a.t);xemAnh(a,{chu:'Đã gửi lệnh in. Còn '+c+' / '+IA.SO_LUOT+' lượt.'})}
     catch(err){xemAnh(a,{chu:err.message,loi:true})}
     ve()}
 });
 document.querySelectorAll('input[name=kho]').forEach(r=>{r.checked=r.value===IA.kho();r.addEventListener('change',()=>IA.kho(r.value))});
-const anhMau=()=>DS.length?DS[0].img:'img/f/g9-70.jpg';
-$('xemMau').addEventListener('click',()=>{mo('<h3 id="hopT">Phôi mẫu</h3><div class="phoiCho"></div><p>Khổ đang chọn: '+(IA.kho()==='a4'?'tờ A4 dọc, ảnh ở góc trên trái.':'phôi 10 × 15,5 cm.')+'</p><div class="nut"><button type="button" class="phu" data-dong>Đóng</button></div>');veMau(anhMau())});
-$('inMau').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Đang chuẩn bị…';try{await IA.inThu(anhMau())}catch(err){alert(err.message)}b.disabled=false;b.textContent='In thử (không trừ lượt)'});
+const anhMau=()=>DS.length?DS[0].img:'img/f/g9-70.jpg',tMau=()=>DS.length?DS[0].t:0;
+$('xemMau').addEventListener('click',()=>{mo('<h3 id="hopT">Phôi mẫu</h3><div class="phoiCho"></div><p>Khổ đang chọn: '+(IA.kho()==='a4'?'tờ A4 dọc, ảnh ở góc trên trái.':'phôi 10 × 15,5 cm.')+'</p><div class="nut"><button type="button" class="phu" data-dong>Đóng</button></div>');veMau(anhMau(),tMau())});
+$('inMau').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Đang chuẩn bị…';try{await IA.inThu(anhMau(),tMau())}catch(err){alert(err.message)}b.disabled=false;b.textContent='In thử (không trừ lượt)'});
 tai();setInterval(()=>{if(!document.hidden)tai()},10000);
 </script>
 </body>

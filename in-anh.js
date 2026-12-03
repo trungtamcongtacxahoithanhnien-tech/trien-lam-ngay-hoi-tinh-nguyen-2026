@@ -48,8 +48,14 @@
    * Dựng phôi 100 × 155 mm ở 300 dpi: MỘT ảnh check-in nguyên khung,
    * cỡ 94 × 117,5 mm, đặt giữa phôi. Ảnh không đúng tỉ lệ 4:5 thì cắt giữa cho vừa.
    */
-  async function dungPhoi(src) {
+  function gio(t) {
+    var d = new Date(t > 0 ? t : Date.now()), h = function (n) { return (n < 10 ? '0' : '') + n; };
+    return h(d.getHours()) + ':' + h(d.getMinutes()) + ' ' + h(d.getDate()) + '/' + h(d.getMonth() + 1) + '/' + d.getFullYear();
+  }
+  /** t: thời điểm khách gửi ảnh (ms); không có thì lấy lúc in. In ở góc phải dưới, trong lề trắng dưới ảnh. */
+  async function dungPhoi(src, t) {
     var anh = await napAnh(src);
+    try { await document.fonts.load('600 40px "Be Vietnam Pro"'); } catch (_) {}
     var W = Math.round(PHOI_W * MM), H = Math.round(PHOI_H * MM);
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d');
@@ -58,6 +64,9 @@
     var sw = anh.naturalWidth, sh = anh.naturalHeight, R = pw / ph, cx = 0, cy = 0, cw = sw, ch = sh;
     if (sw / sh > R) { cw = sh * R; cx = (sw - cw) / 2; } else { ch = sw / R; cy = (sh - ch) / 2; }
     c.drawImage(anh, cx, cy, cw, ch, px, py, pw, ph);
+    c.fillStyle = '#0a2f7c'; c.textAlign = 'right'; c.textBaseline = 'top';
+    c.font = '600 ' + Math.round(3.2 * MM) + 'px "Be Vietnam Pro", Arial, sans-serif';
+    c.fillText(gio(t), px + pw, py + ph + Math.round(2.2 * MM));
     return cv;
   }
 
@@ -89,15 +98,15 @@
   }
 
   /** In một phôi từ ảnh src, trừ một lượt của khoá k. */
-  async function inAnh(src, k) {
+  async function inAnh(src, k, t) {
     if (conLai(k) <= 0) throw new Error('Ảnh này đã in đủ ' + SO_LUOT + ' lần.');
-    var cv = await dungPhoi(src);
+    var cv = await dungPhoi(src, t);
     await inCanvas(cv);
     cong(k);
     return conLai(k);
   }
   /** In thử một phôi mẫu, không trừ lượt. */
-  async function inThu(src) { await inCanvas(await dungPhoi(src)); }
+  async function inThu(src, t) { await inCanvas(await dungPhoi(src, t)); }
 
   window.InAnh = { SO_LUOT: SO_LUOT, inAnh: inAnh, inThu: inThu, dungPhoi: dungPhoi, kho: kho, conLai: conLai, daIn: daIn, moKhoa: moKhoa, chuyen: chuyen, maIn: maIn };
 })();
