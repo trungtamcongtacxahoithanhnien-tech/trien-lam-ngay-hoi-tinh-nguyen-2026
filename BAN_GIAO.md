@@ -101,6 +101,8 @@ Bản đồ vẽ từ `map.json` (khung kinh độ 104.8–109.2, vĩ độ 9.4�
 3. Thẻ **"Đang xem trên TV hoặc máy chiếu?"** có mã QR (chỉ hiện trên màn hình lớn).
 4. Tường ảnh tự làm mới 15 giây (8 giây ở chế độ TV), mỗi ảnh có nút **Báo ảnh**. Nút **Trình chiếu toàn màn hình** mở `man-hinh.html` phủ lên trang, chạm để quay lại.
 
+**Căn ảnh, lọc màu, hashtag, nhãn dán (thêm 03/12):** chọn ảnh xong hiện bảng `#ciChinh`. Ảnh mặc định *vừa khung* (thấy trọn ảnh, phần trống lót bằng chính ảnh làm mờ); kéo trong vùng ảnh để chọn phần giữ, thanh trượt/“Lấp đầy”/hai ngón để phóng to (`CN`, `kepAnh`). 5 bộ lọc tính từng điểm ảnh (`LOC`, `locMau`) để chạy cả trên iPhone. Hashtag chọn trong `TAGS` hoặc tự viết (`lamTag`: chỉ chữ/số, tối đa 26 ký tự, chặn từ bậy, số điện thoại, link). 9 nhãn dán vẽ bằng mã (`STK`, không dùng emoji của máy), kéo/phóng/xoay bằng chấm tròn ở góc hoặc hai ngón, bấm × để xóa, chỉ đặt trong vùng ảnh, tối đa 12. Khung chọn là lớp HTML `#cvLop` đè lên canvas nên ảnh xuất ra/gửi/in không dính khung chọn. Chỉ vùng ảnh chặn cuộn trang trên điện thoại.
+
 ### 3.5 CLB, đội nhóm · Đố vui
 Thẻ giới thiệu từ mảng `GROUPS` (bấm mở đúng phòng ảnh). Đố vui 6 câu, không có quà.
 
@@ -109,7 +111,7 @@ Thẻ giới thiệu từ mảng `GROUPS` (bấm mở đúng phòng ảnh). Đ�
 ### 3.6 Chế độ quầy `?tv=1`
 - Mã QR nổi ở góc phải trên mọi mục.
 - Có ảnh mới lên tường → thông báo kèm hình ở góc trái 9 giây.
-- Không ai chạm trong 2 phút → tự trình chiếu tường ảnh toàn màn hình; chạm là quay lại.
+- (Đã bỏ 03/12) Không còn tự trình chiếu khi không ai chạm; muốn trình chiếu thì bấm nút “Trình chiếu toàn màn hình”.
 - Cách đặt: mở `…/?tv=1` trên trình duyệt của TV / máy nối máy chiếu, bấm toàn màn hình (F11). Cần Wi-Fi ổn định.
 - Mục Sắc màu Thành phố trên TV nhúng `man-hinh.html?khung=1` (mã QR, 4 bước có bước in, tường ảnh). Trong khung này chỉ chạy lặp video `vid/huong-dan.mp4` (tắt tiếng); ảnh người dùng gửi hiện ở tường ảnh bên dưới như trang thường. Màn hình trình chiếu toàn màn hình (`man-hinh.html` thường) vẫn xen video sau mỗi 4 ảnh (hằng `MOI_VIDEO`); tường trống thì video chạy liên tục. Chạm vào khung để xem toàn màn hình.
 
