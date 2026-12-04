@@ -131,6 +131,15 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .heart[aria-pressed=true] svg{fill:currentColor}
 .heart:not(:disabled):hover svg{transform:scale(1.12)}
 .heart svg{transition:transform .15s}
+.timBay{position:fixed;z-index:40;width:22px;height:22px;pointer-events:none;color:#e3202c;animation:timBay .9s ease-out forwards}
+.timBay svg{width:100%;height:100%;fill:currentColor;stroke:#fff;stroke-width:1.5}
+@keyframes timBay{0%{transform:translateY(0) scale(.6);opacity:1}100%{transform:translateY(-70px) scale(1.3);opacity:0}}
+.heart.nay svg{animation:timNay .28s}
+@keyframes timNay{50%{transform:scale(1.35)}}
+.heart svg{fill:#e3202c;stroke:#e3202c}.fr .heart svg{fill:#ff5a64;stroke:#ff5a64}
+.lb #lbTim .heart{position:static;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+.lb #lbTim .heart svg{fill:#ff5a64;stroke:#ff5a64}
+@media(prefers-reduced-motion:reduce){.timBay,.heart.nay svg{animation:none;display:none}.heart.nay svg{display:block}}
 .empty{padding:40px 20px;text-align:center;border:2px dashed var(--line);border-radius:14px;color:var(--mute)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
@@ -416,7 +425,7 @@ body.coQuayIn .toastAnh{bottom:150px}
     <h2>Phòng ảnh</h2>
     <p class="sub">Mỗi tấm ảnh là một dấu chân tình nguyện còn ở lại. Hình ảnh hoạt động tình nguyện của các câu lạc bộ, đội, nhóm. Chọn từng phòng để xem, bấm vào ảnh để phóng to, thả tim cho ảnh bạn thích.</p>
     <div class="vmode" role="group" aria-label="Cách xem phòng ảnh">
-      <button type="button" data-v="dao" aria-pressed="true">Đi dạo trong phòng</button>
+      <button type="button" data-v="dao" aria-pressed="true">Giao diện phòng</button>
       <button type="button" data-v="bando" aria-pressed="false">Bản đồ ảnh</button>
       <button type="button" data-v="luoi" aria-pressed="false">Xem dạng lưới</button>
     </div>
@@ -526,7 +535,7 @@ body.coQuayIn .toastAnh{bottom:150px}
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh">
   <figure><img id="lbImg" alt=""></figure>
-  <div class="nav"><button id="lbPrev" aria-label="Ảnh trước">‹ Trước</button><span class="cap" id="lbCap"></span><button id="lbNext" aria-label="Ảnh sau">Sau ›</button><button id="lbClose">Đóng</button></div>
+  <div class="nav"><button id="lbPrev" aria-label="Ảnh trước">‹ Trước</button><span class="cap" id="lbCap"></span><button id="lbNext" aria-label="Ảnh sau">Sau ›</button><span id="lbTim"></span><button id="lbClose">Đóng</button></div>
 </div>
 
 <dialog id="hopIn" aria-labelledby="hopInT"><div class="hi" id="hopInND"></div></dialog>
@@ -606,8 +615,8 @@ function renderTabs(){
 }
 function renderGridView(){
   view=cur==='all'?PH:PH.filter(p=>p.g===cur);
-  $('grid').innerHTML=view.length?view.map((p,i)=>{const k=pid(p),n=LIKES[k]||0,m=MINE.has(k);
-    return `<div class="tile"><button type="button" class="ph" data-i="${i}"><img loading="lazy" src="${esc(p.t)}" width="${+p.w||400}" height="${+p.h||300}" alt="${esc(p.c||('Ảnh hoạt động '+gName(p.g)))}"><span>${p.c?`<b>${esc(p.c)}</b>${esc(p.d||'')}`:esc(gName(p.g))}</span></button>${canLike||n?`<button type="button" class="heart" data-k="${esc(k)}" aria-pressed="${m}" aria-label="Thả tim, ${n} lượt" ${canLike?'':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6l-1.3-1.2C5.6 14.8 2.4 11.9 2.4 8.3 2.4 5.4 4.7 3.2 7.5 3.2c1.7 0 3.3.8 4.5 2.1 1.2-1.3 2.8-2.1 4.5-2.1 2.8 0 5.1 2.2 5.1 5.1 0 3.6-3.2 6.5-8.3 11.1L12 20.6z"/></svg><span>${n}</span></button>`:''}</div>`}).join(''):`<p class="empty">Ảnh đang được cập nhật.</p>`;
+  $('grid').innerHTML=view.length?view.map((p,i)=>{const k=pid(p);
+    return `<div class="tile"><button type="button" class="ph" data-i="${i}"><img loading="lazy" src="${esc(p.t)}" width="${+p.w||400}" height="${+p.h||300}" alt="${esc(p.c||('Ảnh hoạt động '+gName(p.g)))}"><span>${p.c?`<b>${esc(p.c)}</b>${esc(p.d||'')}`:esc(gName(p.g))}</span></button>${timNut(k)}</div>`}).join(''):`<p class="empty">Ảnh đang được cập nhật.</p>`;
 }
 let MAPD=null,mplace=null,MVIEW=[],PLP={};
 const MAPLBL={ta:'Thuận An',dr:'Đam Rông 2',tt:'Tân Tiến',hl:'Cửa khẩu Hoa Lư',hcm:'TP. Hồ Chí Minh',vt:'Vũng Tàu',vl:'Vĩnh Long',ag:'Biên giới An Giang',kh:'Cam Ranh',nt:'Thuận Nam',tn:'Vĩnh Hưng',dl:'Xuân Lộc',ld:'La Dạ',kr:'Kratie (Campuchia)',bl:'Bảo Lộc',bd:'Bình Dương',ntg:'Nha Trang',cd:'Côn Đảo',lg:'Lò Gò',pk:'Pleiku'};
@@ -671,10 +680,10 @@ function renderHall(){
   view.forEach((p,i)=>{
     if(p.g!==prevG){prevG=p.g;n++;const g=GROUPS.find(x=>x.id===p.g)||{};
       h+=`<div class="sign"><b>Phòng ${String(n).padStart(2,'0')}</b><h3>${esc(g.name||p.g)}</h3><p>${esc(g.unit||'')}</p></div>`}
-    const k=pid(p),c=LIKES[k]||0,m=MINE.has(k);
+    const k=pid(p);
     h+=`<figure class="fr"><button type="button" class="ph" data-i="${i}"><img loading="lazy" src="${esc(p.t)}" alt="${esc(p.c||('Ảnh hoạt động '+gName(p.g)))}"></button>`
       +`<figcaption class="plq">${p.c?esc(p.c):esc(gName(p.g))}</figcaption>`
-      +(canLike||c?`<button type="button" class="heart" data-k="${esc(k)}" aria-pressed="${m}" aria-label="Thả tim, ${c} lượt" ${canLike?'':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6l-1.3-1.2C5.6 14.8 2.4 11.9 2.4 8.3 2.4 5.4 4.7 3.2 7.5 3.2c1.7 0 3.3.8 4.5 2.1 1.2-1.3 2.8-2.1 4.5-2.1 2.8 0 5.1 2.2 5.1 5.1 0 3.6-3.2 6.5-8.3 11.1L12 20.6z"/></svg><span>${c}</span></button>`:'')
+      +timNut(k)
       +`</figure>`});
   h+=`<div class="endp"><b>Hết phần trưng bày</b><p>Cảm ơn bạn đã đi hết ${view.length} tấm ảnh${n>1?` của ${n} phòng`:''}.</p></div>`;
   inn.innerHTML=h;$('hall').scrollLeft=keep;hbar();
@@ -699,23 +708,38 @@ function renderCards(){
 function render(){renderTabs();renderGrid();renderCards();drawSteps();drawMap()}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;renderTabs();renderGrid()});
 $('cards').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;cur=b.dataset.open;renderTabs();renderGrid();$('anh').scrollIntoView()});
-function onPhoto(e){const h=e.target.closest('.heart');if(h){toggleLike(h.dataset.k);return}const b=e.target.closest('.ph');if(b){view=b.dataset.src==='map'?MVIEW:(cur==='all'?PH:PH.filter(p=>p.g===cur));open(+b.dataset.i)}}
+function onPhoto(e){const h=e.target.closest('.heart');if(h){toggleLike(h.dataset.k,h);return}const b=e.target.closest('.ph');if(b){view=b.dataset.src==='map'?MVIEW:(cur==='all'?PH:PH.filter(p=>p.g===cur));open(+b.dataset.i)}}
 $('grid').addEventListener('click',onPhoto);$('hallIn').addEventListener('click',onPhoto);$('mapSide').addEventListener('click',onPhoto);
-async function toggleLike(k){
-  if(!canLike||likeBusy)return;likeBusy=true;
-  const bat=!MINE.has(k);
-  bat?MINE.add(k):MINE.delete(k);LIKES[k]=Math.max(0,(LIKES[k]||0)+(bat?1:-1));renderGrid();
-  try{await goi('thaTim',{uid:UID,anh:k,bat:bat?1:0});$('heartNote').hidden=true}
-  catch(e){bat?MINE.delete(k):MINE.add(k);LIKES[k]=Math.max(0,(LIKES[k]||0)+(bat?-1:1));renderGrid();
-    $('heartNote').hidden=false;$('heartNote').textContent='Chưa lưu được lượt thả tim, bạn thử lại nhé.'}
-  finally{likeBusy=false}}
+/* Tha tim: bam bao nhieu lan tinh bay nhieu (man cam ung dung chung). Gom cac lan bam roi gui mot lan. */
+const TIM_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6l-1.3-1.2C5.6 14.8 2.4 11.9 2.4 8.3 2.4 5.4 4.7 3.2 7.5 3.2c1.7 0 3.3.8 4.5 2.1 1.2-1.3 2.8-2.1 4.5-2.1 2.8 0 5.1 2.2 5.1 5.1 0 3.6-3.2 6.5-8.3 11.1L12 20.6z"/></svg>';
+let CHO={},DANGGUI={},henTim=null;
+const soTim=k=>(LIKES[k]||0)+(CHO[k]||0)+(DANGGUI[k]||0);
+function timNut(k){const n=soTim(k);return `<button type="button" class="heart" data-k="${esc(k)}" aria-label="Thả tim, ${n} lượt">${TIM_SVG}<span>${n}</span></button>`}
+function capNhatTim(k){const n=soTim(k);document.querySelectorAll('.heart[data-k="'+k+'"]').forEach(b=>{b.querySelector('span').textContent=n;b.setAttribute('aria-label','Thả tim, '+n+' lượt')})}
+function bayTim(b){const r=b.getBoundingClientRect(),t=document.createElement('i');t.className='timBay';t.innerHTML=TIM_SVG;
+  t.style.left=(r.left+r.width/2-11+(Math.random()*16-8))+'px';t.style.top=(r.top-6)+'px';document.body.append(t);setTimeout(()=>t.remove(),900);
+  b.classList.remove('nay');void b.offsetWidth;b.classList.add('nay')}
+function toggleLike(k,b){CHO[k]=(CHO[k]||0)+1;capNhatTim(k);if(b)bayTim(b);clearTimeout(henTim);henTim=setTimeout(guiTim,1200)}
+async function guiTim(){
+  if(likeBusy){clearTimeout(henTim);henTim=setTimeout(guiTim,800);return}
+  const ks=Object.keys(CHO).filter(k=>CHO[k]>0);if(!ks.length)return;likeBusy=true;
+  try{for(const k of ks){const n=Math.min(50,CHO[k]);CHO[k]-=n;DANGGUI[k]=(DANGGUI[k]||0)+n;let xong=0;
+      try{try{await goi('themTim',{anh:k,n});xong=n}
+        catch(e){if(!/Không rõ/.test(e.message))throw e;
+          /* may chu chua cap nhat themTim: moi tim la mot ma may moi */
+          for(;xong<n;xong++)await goi('thaTim',{uid:'t'+Math.random().toString(36).slice(2,10)+Date.now().toString(36),anh:k,bat:1})}}
+      catch(e){}
+      finally{LIKES[k]=(LIKES[k]||0)+xong;CHO[k]+=n-xong;DANGGUI[k]-=n;capNhatTim(k)}}}
+  finally{likeBusy=false}
+  if(Object.values(CHO).some(n=>n>0)){clearTimeout(henTim);henTim=setTimeout(guiTim,5000)}}
 
 let last=null;
-function show(i){idx=(i+view.length)%view.length;const p=view[idx];$('lbImg').src=p.f;$('lbImg').alt=p.c||('Ảnh hoạt động '+gName(p.g));$('lbCap').textContent=`${p.c?p.c+(p.d?' · '+p.d:''):gName(p.g)} · ${idx+1}/${view.length}`}
+function show(i){idx=(i+view.length)%view.length;const p=view[idx];$('lbImg').src=p.f;$('lbImg').alt=p.c||('Ảnh hoạt động '+gName(p.g));$('lbCap').textContent=`${p.c?p.c+(p.d?' · '+p.d:''):gName(p.g)} · ${idx+1}/${view.length}`;$('lbTim').innerHTML=p.g?timNut(pid(p)):''}
 function open(i){if(i<0||!view.length)return;last=document.activeElement;show(i);$('lb').classList.add('on');$('lbClose').focus()}
 let viewGiu=null;
 function close(){$('lb').classList.remove('on');$('lbImg').removeAttribute('src');if(viewGiu){view=viewGiu;viewGiu=null}if(last)last.focus()}
 $('lbPrev').onclick=()=>show(idx-1);$('lbNext').onclick=()=>show(idx+1);$('lbClose').onclick=close;
+$('lbTim').addEventListener('click',e=>{const h=e.target.closest('.heart');if(h)toggleLike(h.dataset.k,h)});
 $('lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.tagName==='FIGURE')close()});
 document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
 
@@ -1280,11 +1304,11 @@ function goiJsonp(fn,tham){
 }
 
 async function napTim(){
-  if(!API){canLike=false;renderGrid();return}
+  if(!API){canLike=false;return}
   try{const r=await goi('dsTim',{uid:UID});
-    LIKES=(r&&r.dem)||{};MINE=new Set((r&&r.cua)||[]);canLike=true;$('heartNote').hidden=true}
-  catch(e){canLike=false;$('heartNote').hidden=false;$('heartNote').textContent='Chưa tải được lượt thả tim.'}
-  renderGrid();
+    LIKES=(r&&r.dem)||{};canLike=true;$('heartNote').hidden=true}
+  catch(e){canLike=false}
+  document.querySelectorAll('.heart[data-k]').forEach(b=>capNhatTim(b.dataset.k));if(vmode==='bando')drawMapSide();
 }
 
 napTim();napTuong();

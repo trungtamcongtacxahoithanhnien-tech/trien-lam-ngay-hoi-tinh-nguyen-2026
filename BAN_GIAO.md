@@ -59,7 +59,9 @@ Thứ tự từ trên xuống. Thanh menu: cụm logo (có chữ THÀNH PHỐ H�
 11 mốc trong mảng `STEPS` (mở rộng 03/12 thành hành trình chung của tuổi trẻ Thành phố): 6 mốc của Đội CTXH (mô tả mở đầu bằng "Đội CTXH:") và 5 mốc đọc từ ảnh `tn-hcm` — Chuyến xe mùa xuân (Tháng 2), Tháng Thanh niên (Tháng 3), Ngày Chủ nhật xanh lần 166 (Tháng 5), Ra quân Mùa hè tình nguyện (Đầu hè), Ngày hội của những người tình nguyện 2026 (Tháng 8). Các mốc mới chỉ ghi tháng vì ảnh không ghi ngày — có ngày chính xác thì sửa `t`. Bấm mốc thì bản đồ Google nhúng chuyển tới nơi đó (`at`, khoá trong `PLACES`) và hiện ảnh có chú thích khớp regex `m`. Mốc mặc định: `let step=7` (Mùa hè xanh).
 
 ### 3.3 Phòng ảnh (vế "Mỗi khoảnh khắc – Một dấu chân")
-**428 ảnh, 16 phòng**, ba cách xem: Đi dạo trong phòng / Bản đồ ảnh / Lưới. Nút thả tim là trái tim SVG.
+**428 ảnh, 16 phòng**, ba cách xem: Giao diện phòng / Bản đồ ảnh / Lưới. Nút thả tim là trái tim SVG.
+
+**Thả tim không giới hạn (04/12):** vì có màn cảm ứng đặt công khai, mỗi lần bấm là +1 tim, không giới hạn số lần, không tính theo máy, không bỏ tim được. Nút tim có ở Giao diện phòng, dạng lưới và trong khung phóng to ảnh (nên ảnh mở từ Bản đồ ảnh cũng thả tim được). Trang gom các lần bấm liên tiếp, 1,2 giây sau gửi một lần qua hàm `themTim(anh, n)` (n ≤ 50), máy chủ ghi một dòng `uid = +` vào trang `Tim`, cột `cac_anh` lặp mã ảnh n lần; `dsTim` đếm như cũ. Nếu máy chủ chưa có `themTim`, trang tự gọi `thaTim` với mã máy mới cho từng tim. Gửi lỗi thì giữ lại và gửi lại sau 5 giây.
 
 | Phòng (`g`) | Ảnh |
 |---|---|

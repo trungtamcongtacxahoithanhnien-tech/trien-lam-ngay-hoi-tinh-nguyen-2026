@@ -459,6 +459,7 @@ function api_(q) {
     if (fn === 'dsLoiNhan') kq = { ok: true, d: dsLoiNhan() };
     else if (fn === 'guiLoiNhan') kq = { ok: true, d: guiLoiNhan({ uid: q.uid, name: q.name, text: q.text }) };
     else if (fn === 'dsTim') kq = { ok: true, d: dsTim(q.uid) };
+    else if (fn === 'themTim') kq = { ok: true, d: themTim(q.anh, q.n) };
     else if (fn === 'thaTim') kq = { ok: true, d: thaTim(q.uid, q.anh, String(q.bat) === '1') };
     else if (fn === 'tuongAnh') kq = { ok: true, d: listApproved() };
     else if (fn === 'baoAnh') kq = { ok: true, d: report(q.id) };
@@ -570,6 +571,27 @@ function thaTim(uid, anh, bat) {
     if (dong) sh.getRange(dong, 1, 1, 3).setValues([[u, new Date(), ids.join(',')]]);
     else sh.appendRow([u, new Date(), ids.join(',')]);
     return true;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Thêm n tim cho một ảnh (bấm bao nhiêu lần tính bấy nhiêu, không giới hạn theo máy).
+ * Mỗi lần gửi ghi một dòng mới, cột cac_anh lặp lại mã ảnh n lần nên dsTim đếm đúng n.
+ * Trang gom các lần bấm liên tiếp lại rồi mới gửi, n tối đa 50 mỗi lần.
+ */
+function themTim(anh, n) {
+  const k = String(anh || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60);
+  if (!k) throw new Error('Mã ảnh không hợp lệ.');
+  n = Math.max(1, Math.min(50, parseInt(n, 10) || 1));
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const ids = [];
+    for (let i = 0; i < n; i++) ids.push(k);
+    shTim_().appendRow(['+', new Date(), ids.join(',')]);
+    return n;
   } finally {
     lock.releaseLock();
   }
