@@ -347,11 +347,26 @@ body.coQuayIn .toastAnh{bottom:150px}
 .hbarT i{display:block;height:100%;width:0;background:var(--orange)}
 .hallHint{margin:10px 0 0}
 @media(max-width:600px){.harrow{display:none}.sign{border-right:0}}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:center}
+.stKick{margin:0 0 6px;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+.stBadge{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:4px 12px;border-radius:99px;background:#fff1d6;color:#7a4b00;font-weight:600;font-size:14px}
+.stBadge span{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:stNhay 1.6s infinite}
+@keyframes stNhay{50%{opacity:.25}}
+.stBtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stHero{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:8px;aspect-ratio:16/10}
+.stHero img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
+.stHero img:first-child{grid-row:span 2}
+.stNhin{margin:28px 0 10px;color:var(--mute);font-size:15px}
+.stDai{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px}
+.stDai button{flex:0 0 auto;padding:0;border:0;background:none;border-radius:10px;overflow:hidden;scroll-snap-align:start;cursor:zoom-in}
+.stDai img{height:150px;width:auto;display:block}
+@media(max-width:800px){.st{grid-template-columns:1fr}.stDai img{height:120px}}
+@media(prefers-reduced-motion:reduce){.stBadge span{animation:none}}
 @media(max-width:600px){.lead{grid-template-columns:1fr}.grid{columns:2 140px;column-gap:10px}.tile{padding:5px;margin-bottom:10px}.heart{top:9px;right:9px}nav b{display:none}}
 </style>
 </head>
 <body>
-<nav aria-label="Mục lục"><div class="wrap"><a class="brand" href="#" aria-label="Về đầu trang"><img src="img/nav-logo.png?v=2" alt="Hội Sinh viên Việt Nam, Hội Liên hiệp Thanh niên Việt Nam, Trung tâm Công tác xã hội Thanh niên TP.HCM" width="99" height="44"><b>Triển lãm online 2026</b></a><a href="#hanh-trinh">Hành trình</a><a href="#anh">Phòng ảnh</a><a href="#truc-tiep">Sắc màu Thành phố</a><a href="#clb">CLB, đội nhóm</a><a href="#do-vui">Đố vui</a></div></nav>
+<nav aria-label="Mục lục"><div class="wrap"><a class="brand" href="#" aria-label="Về đầu trang"><img src="img/nav-logo.png?v=2" alt="Hội Sinh viên Việt Nam, Hội Liên hiệp Thanh niên Việt Nam, Trung tâm Công tác xã hội Thanh niên TP.HCM" width="99" height="44"><b>Triển lãm online 2026</b></a><a href="#hanh-trinh">Hành trình</a><a href="#anh">Phòng ảnh</a><a href="#truc-tiep">Sắc màu Thành phố</a><a href="#clb">CLB, đội nhóm</a><a href="#do-vui">Đố vui</a><a href="#sap-toi">Sắp tới</a></div></nav>
 
 <header class="hero">
   <div class="heroArt" id="heroArt">
@@ -484,6 +499,23 @@ body.coQuayIn .toastAnh{bottom:150px}
     <h2>Đố vui sau khi xem triển lãm</h2>
     <p class="sub">Vài câu hỏi nhỏ về hành trình tình nguyện năm 2026. Câu trả lời đều nằm trong phần Hành trình và Phòng ảnh của trang này.</p>
     <div class="quiz" id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="sap-toi">
+  <div class="wrap st">
+    <div class="stTxt">
+      <p class="stKick">Chương trình sắp tới</p>
+      <h2>Xuân Biên giới 2027</h2>
+      <p class="stBadge"><span></span>Sắp diễn ra</p>
+      <p class="sub">Mùa xuân lại về với bà con, các em thiếu nhi và cán bộ, chiến sĩ nơi biên giới: trao quà Tết, tập huấn kỹ năng, sân chơi thiếu nhi, văn nghệ và xây dựng tuyến đường cờ Tổ quốc. Thời gian, địa điểm sẽ được thông báo trên fanpage của Trung tâm.</p>
+      <div class="stBtn"><a class="btn o" href="https://trungtamcongtacxahoithanhnien-tech.github.io/cham-lo-tet-2027/" target="_blank" rel="noopener">Ủng hộ, đồng hành</a><a class="btn g" href="https://www.facebook.com/TTCTXHTPHCM" target="_blank" rel="noopener">Theo dõi fanpage</a></div>
+    </div>
+    <div class="stHero" id="stHero" aria-hidden="true"></div>
+  </div>
+  <div class="wrap">
+    <p class="stNhin">Nhìn lại Xuân Biên giới 2026 tại tỉnh Lâm Đồng · bấm vào ảnh để phóng to</p>
+    <div class="stDai" id="stDai" role="list"></div>
   </div>
 </section>
 
@@ -681,7 +713,8 @@ async function toggleLike(k){
 let last=null;
 function show(i){idx=(i+view.length)%view.length;const p=view[idx];$('lbImg').src=p.f;$('lbImg').alt=p.c||('Ảnh hoạt động '+gName(p.g));$('lbCap').textContent=`${p.c?p.c+(p.d?' · '+p.d:''):gName(p.g)} · ${idx+1}/${view.length}`}
 function open(i){if(i<0||!view.length)return;last=document.activeElement;show(i);$('lb').classList.add('on');$('lbClose').focus()}
-function close(){$('lb').classList.remove('on');$('lbImg').removeAttribute('src');if(last)last.focus()}
+let viewGiu=null;
+function close(){$('lb').classList.remove('on');$('lbImg').removeAttribute('src');if(viewGiu){view=viewGiu;viewGiu=null}if(last)last.focus()}
 $('lbPrev').onclick=()=>show(idx-1);$('lbNext').onclick=()=>show(idx+1);$('lbClose').onclick=close;
 $('lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.tagName==='FIGURE')close()});
 document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
@@ -1289,6 +1322,13 @@ quiz();render();
   document.addEventListener('visibilitychange',()=>{document.hidden?clearTimeout(hen):nhip()});
   fetch('hero.json').then(r=>r.ok?r.json():null).then(d=>{if(Array.isArray(d))dựng(d)}).catch(()=>{});
 })();
+fetch('sap-toi.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(ST=>{
+  if(!Array.isArray(ST)||!ST.length)return;
+  const anh=p=>{const i=new Image();i.src=p.t;i.alt=p.c;i.loading='lazy';i.width=p.w;i.height=p.h;return i};
+  [25,15,27].forEach(k=>{const p=ST[k]||ST[0];const i=anh(p);i.src=p.f;$('stHero').append(i)});
+  ST.forEach((p,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','listitem');b.setAttribute('aria-label','Phóng to: '+p.c);b.append(anh(p));
+    b.onclick=()=>{if(!viewGiu)viewGiu=view;view=ST;open(k)};$('stDai').append(b)});
+}).catch(()=>{});
 fetch('photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d)){PH=d;render()}}).catch(()=>{});
 }
 </script>
