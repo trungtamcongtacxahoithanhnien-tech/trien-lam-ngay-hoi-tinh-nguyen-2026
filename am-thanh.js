@@ -52,10 +52,24 @@
       if(c.trim())ra.push(c.trim())});
     return ra;
   }
+  let bang=null; /* file giong doc thu san (ElevenLabs) dang phat */
   function dungDoc(){
-    if(!coDoc())return;
-    const d=dangDoc;dangDoc=null;speechSynthesis.cancel();
+    const d=dangDoc;dangDoc=null;
+    if(bang){try{bang.pause()}catch(_){}bang=null}
+    if(coDoc())speechSynthesis.cancel();
     if(d&&d.xong)d.xong();
+  }
+  /* phat file mp3 thu san; loi thi doc bang giong may (neu co) */
+  function phat(url,chu,{xong}={}){
+    if(!mo)return false;
+    dungDoc();
+    const phien={xong};dangDoc=phien;
+    const a=new Audio(url);bang=a;a.preload='auto';
+    const het=()=>{if(dangDoc===phien){dangDoc=null;bang=null;if(xong)xong()}};
+    a.addEventListener('ended',het);
+    a.addEventListener('error',()=>{if(dangDoc!==phien)return;dangDoc=null;bang=null;if(!(chu&&doc(chu,{xong}))&&xong)xong()});
+    a.play().catch(()=>{if(dangDoc!==phien)return;dangDoc=null;bang=null;if(!(chu&&doc(chu,{xong}))&&xong)xong()});
+    return true;
   }
   function doc(chu,{xong}={}){
     if(!coDoc()||!giong||!mo)return false;
@@ -86,7 +100,7 @@
     voTay(){for(let i=0;i<14;i++)on(i*.07+Math.random()*.03,.05,{to:.16,tan:1400+Math.random()*1400,q:.9});[784,988,1175,1568].forEach((f,i)=>not(f,.1+i*.09,.35,{to:.08}))},
     /* chuong bao co anh moi */
     chuong(){[[1047,0],[1319,.12],[1568,.24]].forEach(([f,t])=>{not(f,t,1.3,{to:.12});not(f*2.01,t,.6,{to:.03})})},
-    doc,dungDoc,
+    doc,dungDoc,phat,
     get coGiong(){return !!giong},
     get dangDoc(){return !!dangDoc},
     get dangMo(){return mo},

@@ -563,7 +563,7 @@ body.coQuayIn .toastAnh{bottom:150px}
 </div>
 
 <dialog id="hopIn" aria-labelledby="hopInT"><div class="hi" id="hopInND"></div></dialog>
-<script src="am-thanh.js?v=1"></script>
+<script src="am-thanh.js?v=2"></script>
 <script src="in-anh.js?v=9"></script>
 <script>
 {
@@ -633,13 +633,14 @@ function loiMoc(s){return `${s.t}. ${s.n}. ${s.d}`}
 let nutDangDoc=null;
 function datNutDoc(b,dang){if(!b)return;b.classList.toggle('dang',dang);const t=b.querySelector('span');
   if(dang){b.dataset.cu=t.textContent;t.textContent='Dừng đọc'}else if(b.dataset.cu)t.textContent=b.dataset.cu}
-function ngheBam(b,chu){
+function ngheBam(b,chu,tep){
   if(!window.AM)return;
   if(nutDangDoc===b&&AM.dangDoc){AM.dungDoc();return}
   const truoc=nutDangDoc;nutDangDoc=null;datNutDoc(truoc,false);
-  if(AM.doc(chu,{xong:()=>{datNutDoc(b,false);if(nutDangDoc===b)nutDangDoc=null}})){nutDangDoc=b;datNutDoc(b,true)}
+  const xong=()=>{datNutDoc(b,false);if(nutDangDoc===b)nutDangDoc=null};
+  if(tep?AM.phat(tep,chu,{xong}):AM.doc(chu,{xong})){nutDangDoc=b;datNutDoc(b,true)}
 }
-function hienNutNghe(){const co=!!(window.AM&&AM.coGiong&&AM.dangMo);
+function hienNutNghe(){const co=!!(window.AM&&AM.dangMo);
   document.querySelectorAll('.nghe').forEach(b=>b.hidden=!co)}
 document.addEventListener('am-giong',hienNutNghe);
 document.addEventListener('am-bat-tat',e=>{const mo=e.detail.mo,b=$('amNut');b.setAttribute('aria-pressed',String(mo));
@@ -647,8 +648,8 @@ document.addEventListener('am-bat-tat',e=>{const mo=e.detail.mo,b=$('amNut');b.s
 $('amNut').addEventListener('click',()=>{if(!window.AM)return;const mo=AM.batTat();if(mo)keu('bam')});
 if(window.AM&&!AM.dangMo)document.dispatchEvent(new CustomEvent('am-bat-tat',{detail:{mo:false}}));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nghe]');if(!b)return;e.stopPropagation();
-  const [loai,id,so]=b.dataset.nghe.split(':');ngheBam(b,loai==='g'?loiPhong(id,so?String(so).padStart(2,'0'):''):loiPhong(id,''))},true);
-$('ngheMoc').addEventListener('click',e=>ngheBam(e.currentTarget,loiMoc(STEPS[step])));
+  const [loai,id,so]=b.dataset.nghe.split(':');ngheBam(b,loai==='g'?loiPhong(id,so?String(so).padStart(2,'0'):''):loiPhong(id,''),'am/phong-'+id+'.mp3')},true);
+$('ngheMoc').addEventListener('click',e=>ngheBam(e.currentTarget,loiMoc(STEPS[step]),'am/moc-'+String(step+1).padStart(2,'0')+'.mp3'));
 new MutationObserver(hienNutNghe).observe(document.body,{childList:true,subtree:true});
 
 function drawSteps(){
