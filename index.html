@@ -17,7 +17,7 @@
    IDEA: một phòng triển lãm: mỗi CLB, đội nhóm là một "phòng ảnh", ảnh treo như khung trên tường; hành trình 2026 như tấm bản đồ đánh dấu.
    PICTURE: key visual chính thức của Ngày hội làm bìa; sơ đồ hành trình có ghim theo từng mốc.
    COLOUR and TYPE: xanh hoàng gia của key visual làm nền chính, đỏ cờ làm điểm nhấn, cam làm hỗ trợ; Be Vietnam Pro.
-   LAYOUT: bìa, lịch, hành trình (sơ đồ + mốc), tường ảnh, CLB, đố vui, khung check-in, lời nhắn; một cột dưới 600px. */
+   LAYOUT: bìa, lịch, hành trình (sơ đồ + mốc), tường ảnh, CLB, minigame (game bay + đố vui), khung check-in, lời nhắn; một cột dưới 600px. */
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#071433);--ink:light-dark(#0b1a3a,#eaf0ff);--mute:light-dark(#4b5a78,#a9b6d6);
   --blue:#0b45b5;--deep:light-dark(#0a2f7c,#0b2560);--red:#e3202c;--orange:#f7941d;
@@ -159,6 +159,11 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .card .unit{font-size:13px;color:var(--red);font-weight:600}
 .card p{margin:0;color:var(--mute)}
 .card .btn{margin-top:auto;align-self:flex-start}
+.mg{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.mgGame{border-radius:22px;overflow:hidden;background:#0B2545}.mgGame iframe{display:block;width:100%;height:760px;border:0}
+.mgHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-bottom:10px}.mgHead h3{font-size:clamp(20px,2.4vw,26px);margin:0}.mgHead a{font-weight:600;color:var(--blue,#1E88E5)}
+.mgNote{font-size:15px;color:var(--mute);margin:10px 2px 0}
+@media(max-width:900px){.mg{grid-template-columns:minmax(0,1fr)}.mgGame{max-width:460px;width:100%;margin-inline:auto}}
 .quiz{max-width:720px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px)}
 .qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px;color:var(--mute);margin-bottom:10px}
 .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px}.bar i{display:block;height:100%;background:var(--orange);transition:width .3s}
@@ -400,7 +405,7 @@ body.coQuayIn .toastAnh{bottom:150px}
 </style>
 </head>
 <body>
-<nav aria-label="Mục lục"><div class="wrap"><a class="brand" href="#" aria-label="Về đầu trang"><img src="img/nav-logo.png?v=2" alt="Hội Sinh viên Việt Nam, Hội Liên hiệp Thanh niên Việt Nam, Trung tâm Công tác xã hội Thanh niên TP.HCM" width="99" height="44"><b>Triển lãm online 2026</b></a><a href="#hanh-trinh">Hành trình</a><a href="#anh">Phòng ảnh</a><a href="#truc-tiep">Sắc màu Thành phố</a><a href="#clb">CLB, đội nhóm</a><a href="#do-vui">Đố vui</a><a href="#sap-toi">Sắp tới</a><button type="button" class="amNut" id="amNut" aria-pressed="true" aria-label="Âm thanh đang bật, bấm để tắt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="song" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button></div></nav>
+<nav aria-label="Mục lục"><div class="wrap"><a class="brand" href="#" aria-label="Về đầu trang"><img src="img/nav-logo.png?v=2" alt="Hội Sinh viên Việt Nam, Hội Liên hiệp Thanh niên Việt Nam, Trung tâm Công tác xã hội Thanh niên TP.HCM" width="99" height="44"><b>Triển lãm online 2026</b></a><a href="#hanh-trinh">Hành trình</a><a href="#anh">Phòng ảnh</a><a href="#truc-tiep">Sắc màu Thành phố</a><a href="#clb">CLB, đội nhóm</a><a href="#minigame">Minigame</a><a href="#sap-toi">Sắp tới</a><button type="button" class="amNut" id="amNut" aria-pressed="true" aria-label="Âm thanh đang bật, bấm để tắt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="song" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button></div></nav>
 
 <header class="hero">
   <div class="heroArt" id="heroArt">
@@ -528,11 +533,22 @@ body.coQuayIn .toastAnh{bottom:150px}
   </div>
 </section>
 
-<section class="band alt" id="do-vui">
+<section class="band alt" id="minigame">
   <div class="wrap">
-    <h2>Đố vui sau khi xem triển lãm</h2>
-    <p class="sub">Vài câu hỏi nhỏ về hành trình tình nguyện năm 2026. Câu trả lời đều nằm trong phần Hành trình và Phòng ảnh của trang này.</p>
-    <div class="quiz" id="quiz" aria-live="polite"></div>
+    <h2>Minigame</h2>
+    <p class="sub">Chơi một ván bay qua các công trình của Thành phố, rồi thử sức với vài câu đố về hành trình tình nguyện năm 2026.</p>
+    <div class="mg">
+      <div>
+        <div class="mgHead"><h3>Bay cùng Tình nguyện</h3><a href="minigame.html" target="_blank" rel="noopener">Mở toàn màn hình ↗</a></div>
+        <div class="mgGame"><iframe id="mgFrame" src="minigame.html?embed=1" title="Trò chơi Bay cùng Tình nguyện" loading="lazy" allow="autoplay"></iframe></div>
+        <p class="mgNote">Chạm màn hình hoặc bấm phím cách để vỗ cánh. Bay qua mỗi công trình được 1 điểm, nhặt tim được thêm 2 điểm.</p>
+      </div>
+      <div>
+        <div class="mgHead"><h3>Đố vui sau khi xem triển lãm</h3></div>
+        <p class="sub">Câu trả lời đều nằm trong phần Hành trình và Phòng ảnh của trang này.</p>
+        <div class="quiz" id="quiz" aria-live="polite"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1255,7 +1271,7 @@ function dongTrinhChieu(){
 $('moTrinhChieu').addEventListener('click',()=>{
   const e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen)e.requestFullscreen().catch(()=>{});
   moTrinhChieu()});
-addEventListener('message',e=>{if(!e.data)return;if(e.data.tvDong)dongTrinhChieu();if(e.data.tvMo){const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{});moTrinhChieu()}});
+addEventListener('message',e=>{if(!e.data)return;if(e.data.minigameH){const f=$('mgFrame');if(f&&e.source===f.contentWindow)f.style.height=Math.ceil(e.data.minigameH)+'px';return}if(e.data.tvDong)dongTrinhChieu();if(e.data.tvMo){const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{});moTrinhChieu()}});
 /* TV chi trinh chieu: muc Sac mau Thanh pho hien man hinh QR + tuong anh, khong chup, khong in */
 if(CHE_TV){document.body.classList.add('cheTV');const f=document.createElement('iframe');f.title='Quét mã để chụp ảnh – tường ảnh Sắc màu Thành phố';f.src='man-hinh.html?khung=1';f.loading='lazy';$('manTV').appendChild(f)}
 addEventListener('keydown',e=>{if(e.key==='Escape')dongTrinhChieu()});

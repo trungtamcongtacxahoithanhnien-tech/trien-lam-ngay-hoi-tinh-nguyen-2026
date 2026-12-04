@@ -46,7 +46,7 @@ Sau mỗi lần sửa, GitHub Pages cần khoảng 1 phút để lên bản mớ
 
 ## 3. Trang triển lãm gồm những gì
 
-Thứ tự từ trên xuống. Thanh menu: cụm logo (có chữ THÀNH PHỐ HỒ CHÍ MINH màu trắng) + "Triển lãm online 2026", rồi Hành trình · Phòng ảnh · Sắc màu Thành phố · CLB, đội nhóm · Đố vui.
+Thứ tự từ trên xuống. Thanh menu: cụm logo (có chữ THÀNH PHỐ HỒ CHÍ MINH màu trắng) + "Triển lãm online 2026", rồi Hành trình · Phòng ảnh · Sắc màu Thành phố · CLB, đội nhóm · Minigame · Sắp tới.
 
 ### 3.1 Đầu trang
 - 10 ảnh nền chạy luân phiên (đổi 03/12 sang ảnh nhiều cảm xúc: trao quà, nụ cười người dân, thiếu nhi) (`img/hero/`, danh sách ở `hero.json`), cụm logo + chữ chương trình + dòng thời gian, địa điểm, địa chỉ.
@@ -111,8 +111,11 @@ Bản đồ vẽ từ `map.json` (khung kinh độ 104.8–109.2, vĩ độ 9.4�
 
 **Căn ảnh, lọc màu, hashtag, nhãn dán (thêm 03/12):** chọn ảnh xong hiện bảng `#ciChinh`. Ảnh mặc định *vừa khung* (thấy trọn ảnh, phần trống lót bằng chính ảnh làm mờ); kéo trong vùng ảnh để chọn phần giữ, thanh trượt/“Lấp đầy”/hai ngón để phóng to (`CN`, `kepAnh`). 5 bộ lọc tính từng điểm ảnh (`LOC`, `locMau`) để chạy cả trên iPhone. Hashtag chọn trong `TAGS` hoặc tự viết (`lamTag`: chỉ chữ/số, tối đa 26 ký tự, chặn từ bậy, số điện thoại, link). 9 nhãn dán vẽ bằng mã (`STK`, không dùng emoji của máy), kéo/phóng/xoay bằng chấm tròn ở góc hoặc hai ngón, bấm × để xóa, chỉ đặt trong vùng ảnh, tối đa 12. Khung chọn là lớp HTML `#cvLop` đè lên canvas nên ảnh xuất ra/gửi/in không dính khung chọn. Chỉ vùng ảnh chặn cuộn trang trên điện thoại.
 
-### 3.5 CLB, đội nhóm · Đố vui
-Thẻ giới thiệu từ mảng `GROUPS` (bấm mở đúng phòng ảnh). Đố vui 6 câu, không có quà.
+### 3.5 CLB, đội nhóm · Minigame
+Thẻ giới thiệu từ mảng `GROUPS` (bấm mở đúng phòng ảnh).
+Mục Minigame (`#minigame`, trên menu là "Minigame", trước đây là "Đố vui") gồm hai phần:
+- Game **Bay cùng Tình nguyện** (`minigame.html`, nhúng bằng iframe `minigame.html?embed=1`; mở riêng toàn màn hình bằng `minigame.html`). Chim xanh bay qua mây và 7 công trình Thành phố (Landmark 81, Bitexco, Chợ Bến Thành, Bưu điện, Cầu Ba Son, Nhà hát, Dinh Độc Lập), nhặt tim; 6 chặng mỗi 10 điểm. Nền phía sau là tường ảnh ngẫu nhiên lấy từ `photos.json`. Kỷ lục lưu trong localStorage của từng máy, không có bảng xếp hạng chung. Iframe tự báo chiều cao qua postMessage (`minigameH`).
+- Đố vui 6 câu, không có quà.
 
 Đã bỏ theo yêu cầu: mục **Lịch Ngày hội**, mục **Lời nhắn** riêng. Nút In ảnh cũ (in ngay trên máy đang xem) đã bỏ; thay bằng luồng in ở máy quầy (mục 3.8).
 
