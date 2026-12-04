@@ -437,7 +437,7 @@ body.coQuayIn .toastAnh{bottom:150px}
     <p class="sub">Mỗi chặng đường là một trái tim mang đến cho cộng đồng. Dưới đây là một số hoạt động tiêu biểu của tuổi trẻ Thành phố trong năm 2026, chưa thể kể hết những chặng đường tình nguyện trong năm. Chọn một mốc để xem nơi đến và hình ảnh hoạt động.</p>
     <div class="trip">
       <div class="map" id="map"></div>
-      <div><ol class="steps" id="steps"></ol><button type="button" class="nghe" id="ngheMoc" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="song" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Nghe kể mốc này</span></button><div class="strip" id="strip"></div></div>
+      <div><ol class="steps" id="steps"></ol><button type="button" class="nghe" id="ngheMoc" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="song" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Nghe lại mốc này</span></button><div class="strip" id="strip"></div></div>
     </div>
     <p class="note" id="mapNote"></p>
   </div>
@@ -658,7 +658,9 @@ function drawSteps(){
   $('steps').innerHTML=STEPS.map((s,i)=>`<li><button type="button" data-s="${i}" aria-pressed="${i===step}"><time>${esc(s.t)}</time><span><b>${esc(s.n)}</b><small>${esc(s.d)}</small></span></button></li>`).join('');
   $('strip').innerHTML=stepPhotos(STEPS[step]).map(p=>`<button type="button" data-f="${esc(p.f)}" aria-label="Xem ảnh: ${esc(p.c||'')}"><img loading="lazy" src="${esc(p.t)}" alt=""></button>`).join('');
 }
-$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;keu('bam');if(window.AM)AM.dungDoc();step=+b.dataset.s;drawSteps();drawMap()});
+/* bam vao moc nao thi thuyet minh moc do luon (nut ben duoi de dung / nghe lai) */
+$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;if(window.AM)AM.dungDoc();step=+b.dataset.s;drawSteps();drawMap();
+  if(window.AM&&AM.dangMo)ngheBam($('ngheMoc'),loiMoc(STEPS[step]),'am/moc-'+String(step+1).padStart(2,'0')+'.mp3');else keu('bam')});
 $('strip').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;view=stepPhotos(STEPS[step]);open(view.findIndex(p=>p.f===b.dataset.f))});
 
 /* Tường ảnh trực tiếp: dán URL web app Apps Script (…/exec) vào LIVE là mục Trực tiếp tự chạy. */
