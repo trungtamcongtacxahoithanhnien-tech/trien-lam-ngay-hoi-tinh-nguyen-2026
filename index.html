@@ -123,6 +123,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 4px}
 .strip button{flex:none;width:150px;padding:0;border:0;border-radius:8px;overflow:hidden;scroll-snap-align:start;background:none}
 .strip img{display:block;width:150px;height:100px;object-fit:cover}
+.strip button{position:relative}.strip .tt i{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(6,19,47,.72);color:#fff}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
 .tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--blue);background:transparent;color:var(--ink)}
 .tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
@@ -593,19 +594,27 @@ const pid=p=>p.f.split('/').pop().replace(/\.\w+$/,'');
 
 const PLACES={hcm:["TP. Hồ Chí Minh",10.78,106.70,5,1.3,"start"],lb:["Long Bình, TP.HCM",10.8639,106.8166,4,-4,"start"],vt:["Vũng Tàu",10.35,107.08,5,1.3,"start"],dr:["Đam Rông 2, Lâm Đồng",12.05,108.13,2,7.5,"end"],ta:["Thuận An, Lâm Đồng",12.48,107.66,0,-6,"middle"],tt:["Tân Tiến, Đồng Nai",11.99,106.85,4,-4.5,"start"],hl:["Cửa khẩu Hoa Lư",11.93,106.62,-1,7.5,"start"],vl:["Vĩnh Long",10.25,105.97,0,0,"start"],ag:["Biên giới An Giang (Hà Tiên, Giang Thành)",10.42,105.12,0,0,"start"],kh:["Cam Ranh, Khánh Hòa",11.92,108.93,0,0,"start"],nt:["Thuận Nam, Khánh Hòa",11.12,108.5,0,0,"start"],tn:["Vĩnh Hưng, Tây Ninh",10.88,105.77,0,0,"start"],dl:["Xuân Lộc, Đắk Lắk",13.12,108.98,0,0,"start"],ld:["La Dạ, Lâm Đồng",11.2,107.93,0,0,"start"],kr:["Kratie, Campuchia",12.49,106.02,0,0,"start"],bl:["Nghĩa trang liệt sĩ Bảo Lộc, Lâm Đồng",11.55,107.81,0,0,"start"],bd:["Bình Dương",11.05,106.65,4,-4,"start"],ntg:["Nha Trang, Khánh Hòa",12.24,109.0,0,0,"end"],cd:["Côn Đảo (Bà Rịa - Vũng Tàu)",9.5,106.6,0,0,"start"],lg:["Đồn Biên phòng Lò Gò, Tây Ninh",11.55,105.98,0,0,"start"],pk:["Pleiku, Gia Lai",13.05,108.0,0,0,"start"]};
 const STEPS=[
- {t:"03 - 04/01",n:"Về với biên giới",d:"Đội CTXH: thăm chốt, đồn biên phòng, cột mốc 49(2) và gia đình chính sách",at:["ta"],m:/Thuận An/},
- {t:"Tháng 2",n:"Chuyến xe mùa xuân",d:"Tiễn công nhân về quê đón Tết Bính Ngọ, trao quà Tết cho người dân có hoàn cảnh khó khăn",at:["hcm"],m:/Chuyến xe mùa xuân|Xuân 2026|Xuân yêu thương/},
- {t:"Tháng 3",n:"Tháng Thanh niên 2026",d:"Khởi động Tháng Thanh niên: cải tạo môi trường rạch tại phường Thới An; ra quân “Ngày thứ Bảy tình nguyện” tại xã Bàu Bàng",at:["hcm","bd"],m:/Tháng Thanh niên 2026|Ngày thứ Bảy tình nguyện/},
+ {t:"03 - 04/01",n:"Về với biên giới",d:"Đội CTXH: thăm chốt, đồn biên phòng, cột mốc 49(2) và gia đình chính sách",at:["ta"],m:/Thuận An/,x:/[Bb]iên phòng|biên cương|[Nn]ghĩa tình biên giới|vùng biên/},
+ {t:"Tháng 2",n:"Chuyến xe mùa xuân",d:"Tiễn công nhân về quê đón Tết Bính Ngọ, trao quà Tết cho người dân có hoàn cảnh khó khăn",at:["hcm"],m:/Chuyến xe mùa xuân|Xuân 2026|Xuân yêu thương/,x:/Trao quà Tết|bánh chưng/},
+ {t:"Tháng 3",n:"Tháng Thanh niên 2026",d:"Khởi động Tháng Thanh niên: cải tạo môi trường rạch tại phường Thới An; ra quân “Ngày thứ Bảy tình nguyện” tại xã Bàu Bàng",at:["hcm","bd"],m:/Tháng Thanh niên 2026|Ngày thứ Bảy tình nguyện/,x:/kênh rạch|vớt rác|phao chắn rác/,xf:['sai-gon-xanh-03','sai-gon-xanh-04','sai-gon-xanh-19','sai-gon-xanh-01','sai-gon-xanh-10','sai-gon-xanh-17']},
  {t:"21/3",n:"Giai điệu tuổi trẻ - Khát vọng thanh niên",d:"Đội CTXH: giao lưu tại Đoàn Cảnh sát đặc nhiệm số 2, Đường số 2, Long Bình, TP.HCM",at:["lb"],m:/đặc nhiệm/},
  {t:"25 - 26/4",n:"Tân Tiến và Cửa khẩu Hoa Lư",d:"Đội CTXH: tặng quà thiếu nhi, tập huấn phòng chống đuối nước, tham quan cột mốc 69",at:["tt","hl"],m:/Tân Tiến|Hoa Lư/},
- {t:"Tháng 5",n:"Ngày Chủ nhật xanh lần thứ 166",d:"Ra quân làm sạch môi trường, tặng cây xanh và thùng rác phân loại cho người dân",at:["hcm"],m:/lần thứ 166/},
- {t:"Đầu hè",n:"Ra quân Mùa hè tình nguyện 2026",d:"Lễ ra quân các chương trình, chiến dịch tình nguyện hè của tuổi trẻ Thành phố",at:["hcm"],m:/chiến dịch tình nguyện hè/},
- {t:"03 - 18/7",n:"Chiến dịch Mùa hè xanh 2026",d:"Đội CTXH: sơn trường học, sửa sân chơi, xây dựng tuyến đường cờ Tổ quốc tại Đam Rông 2, Lâm Đồng",at:["dr"],m:/Đam Rông/},
+ {t:"Tháng 5",n:"Ngày Chủ nhật xanh lần thứ 166",d:"Ra quân làm sạch môi trường, tặng cây xanh và thùng rác phân loại cho người dân",at:["hcm"],m:/lần thứ 166/,x:/Chủ nhật xanh:|[Tt]rồng cây xanh|tặng cây xanh/},
+ {t:"Đầu hè",n:"Ra quân Mùa hè tình nguyện 2026",d:"Lễ ra quân các chương trình, chiến dịch tình nguyện hè của tuổi trẻ Thành phố",at:["hcm"],m:/chiến dịch tình nguyện hè/,x:/Chiến dịch Mùa hè xanh:|chiến dịch tình nguyện/},
+ {t:"03 - 18/7",n:"Chiến dịch Mùa hè xanh 2026",d:"Đội CTXH: sơn trường học, sửa sân chơi, xây dựng tuyến đường cờ Tổ quốc tại Đam Rông 2, Lâm Đồng",at:["dr"],m:/Đam Rông/,x:/Mùa hè xanh 2026 tại tỉnh Lâm Đồng/},
  {t:"14/8",n:"Tự hào truyền thống - Vững bước tương lai",d:"Đội CTXH: giao lưu tại Đoàn Phòng Cảnh sát cơ động - Công an TP.HCM",at:["hcm"],m:/cơ động/},
- {t:"Tháng 8",n:"Ngày hội của những người tình nguyện 2026",d:"Ngày hội của các chiến sĩ tình nguyện hè Thành phố",at:["hcm"],m:/những người tình nguyện 2026/},
- {t:"05/12",n:"Ngày hội tại Vũng Tàu",d:"Hẹn gặp bạn tại Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu, 160 Hạ Long, Vũng Tàu, TP. Hồ Chí Minh",at:["vt"],m:null}];
+ {t:"Tháng 8",n:"Ngày hội của những người tình nguyện 2026",d:"Ngày hội của các chiến sĩ tình nguyện hè Thành phố",at:["hcm"],m:/những người tình nguyện 2026/,x:/Ngày hội của những người tình nguyện/},
+ {t:"05/12",n:"Ngày hội tại Vũng Tàu",d:"Hẹn gặp bạn tại Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu, 160 Hạ Long, Vũng Tàu, TP. Hồ Chí Minh",at:["vt"],m:null,x:/Bà Rịa - Vũng Tàu|bãi biển/}];
 let step=7;
 const stepPhotos=s=>s.m?PH.filter(p=>s.m.test((p.c||'')+' '+(p.d||''))):[];
+/* anh cung chu de cho moc: chi lay anh khong ghi ngay, noi chup (khong co d) va khong nhac nam hay noi khac, toi da 8 anh */
+const KHAC_NOI=/2024|2025|Lào|Sơn La|Cao Bằng|Campuchia/;
+function stepExtra(s){const co=new Set(stepPhotos(s).map(p=>p.f)),ra=[];
+  if(s.x)PH.forEach(p=>{if(ra.length>=8||co.has(p.f)||p.d||KHAC_NOI.test(p.c||''))return;
+    if(s.x.test(p.c||'')){ra.push(p);co.add(p.f)}});
+  (s.xf||[]).forEach(id=>{const p=PH.find(q=>pid(q)===id);if(p&&ra.length<8&&!co.has(p.f)){ra.push(p);co.add(p.f)}});
+  return ra}
+const stepAll=s=>stepPhotos(s).concat(stepExtra(s));
 function drawMap(){
   const at=STEPS[step].at, box=$('map'), note=$('mapNote');
   if(!at.length){
@@ -661,12 +670,13 @@ new MutationObserver(hienNutNghe).observe(document.body,{childList:true,subtree:
 
 function drawSteps(){
   $('steps').innerHTML=STEPS.map((s,i)=>`<li><button type="button" data-s="${i}" aria-pressed="${i===step}"><time>${esc(s.t)}</time><span><b>${esc(s.n)}</b><small>${esc(s.d)}</small></span></button></li>`).join('');
-  $('strip').innerHTML=stepPhotos(STEPS[step]).map(p=>`<button type="button" data-f="${esc(p.f)}" aria-label="Xem ảnh: ${esc(p.c||'')}"><img loading="lazy" src="${esc(p.t)}" alt=""></button>`).join('');
+  const ss=stepPhotos(STEPS[step]),sx=stepExtra(STEPS[step]),nut=(p,tt)=>`<button type="button" data-f="${esc(p.f)}"${tt?' class="tt"':''} aria-label="Xem ảnh${tt?' cùng chủ đề':''}: ${esc(p.c||gName(p.g))}"><img loading="lazy" src="${esc(p.t)}" alt="">${tt?'<i>Cùng chủ đề</i>':''}</button>`;
+  $('strip').innerHTML=ss.map(p=>nut(p,0)).join('')+sx.map(p=>nut(p,1)).join('');
 }
 /* bam vao moc nao thi thuyet minh moc do luon (nut ben duoi de dung / nghe lai) */
 $('steps').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;if(window.AM)AM.dungDoc();step=+b.dataset.s;drawSteps();drawMap();
   if(window.AM&&AM.dangMo)ngheBam($('ngheMoc'),loiMoc(STEPS[step]),'am/moc-'+String(step+1).padStart(2,'0')+'.mp3');else keu('bam')});
-$('strip').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;view=stepPhotos(STEPS[step]);open(view.findIndex(p=>p.f===b.dataset.f))});
+$('strip').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;view=stepAll(STEPS[step]);open(view.findIndex(p=>p.f===b.dataset.f))});
 
 /* Tường ảnh trực tiếp: dán URL web app Apps Script (…/exec) vào LIVE là mục Trực tiếp tự chạy. */
 const LIVE='https://script.google.com/macros/s/AKfycbwCHfCjOiaS3DdBzN3bG23Cal9cFqfmF2NM49rOyqEpyK9aaP3KYvDzaIMn7nGYAgaMHg/exec';
