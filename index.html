@@ -63,6 +63,14 @@ nav a:hover,nav a:focus-visible{color:var(--orange)}
   box-shadow:0 10px 36px -14px rgba(0,0,0,.6)}
 .hLogo{display:block;width:clamp(210px,30vw,310px);height:auto}
 .hTypo{display:block;width:min(100%,900px);height:auto;filter:drop-shadow(0 16px 30px rgba(0,0,0,.55))}
+.hTypoW{position:relative;display:block;width:min(100%,900px);justify-self:center}
+.hTypoW .hTypo{width:100%}
+.hTypoW::after{content:'';position:absolute;inset:0;pointer-events:none;
+  -webkit-mask:url(img/nd-typo-2026.png) center/100% 100% no-repeat;mask:url(img/nd-typo-2026.png) center/100% 100% no-repeat;
+  background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.12) 47%,rgba(255,255,255,.7) 50%,rgba(255,255,255,.12) 53%,transparent 56%) 0 0/250% 100% no-repeat;
+  animation:tySang 6.5s ease-in-out 1.5s infinite}
+@keyframes tySang{0%{background-position:0 0}28%,100%{background-position:100% 0}}
+@media (prefers-reduced-motion:reduce){.hTypoW::after{animation:none;display:none}}
 .hWhen{margin:0;font-weight:800;color:#06224f;font-size:clamp(13px,1.9vw,18px);line-height:1.45;
   background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   padding:10px 22px;border-radius:999px;box-shadow:0 8px 28px -12px rgba(0,0,0,.6)}
@@ -382,7 +390,7 @@ body.coQuayIn .toastAnh{bottom:150px}
     <div class="hScrim" aria-hidden="true"></div>
     <div class="bay" id="bay" aria-hidden="true"></div>
     <div class="hPlate"><img class="hLogo" src="img/nd-logo.png" width="900" height="399" alt="Hội Sinh viên Việt Nam, Hội Liên hiệp Thanh niên Việt Nam và Trung tâm Công tác xã hội Thanh niên Thành phố Hồ Chí Minh"></div>
-    <img class="hTypo" src="img/nd-typo-2026.png" width="1600" height="574" alt="Ngày hội Quốc tế những người tình nguyện và Liên hoan Câu lạc bộ, đội, nhóm toàn thành năm 2026">
+    <span class="hTypoW"><img class="hTypo" src="img/nd-typo-2026.png" width="1600" height="574" alt="Ngày hội Quốc tế những người tình nguyện và Liên hoan Câu lạc bộ, đội, nhóm toàn thành năm 2026"></span>
     <p class="hWhen">Thứ Bảy, 05/12/2026 · Nhà văn hóa Thanh niên Bà Rịa - Vũng Tàu<small>160 Hạ Long, Vũng Tàu, TP. Hồ Chí Minh</small></p>
     <p class="hCap" id="hCap" aria-live="off"></p>
     <div class="hDots" id="hDots" role="group" aria-label="Chọn ảnh nền"></div>
