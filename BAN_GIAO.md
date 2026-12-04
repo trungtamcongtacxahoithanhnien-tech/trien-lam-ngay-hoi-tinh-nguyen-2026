@@ -61,7 +61,7 @@ Thứ tự từ trên xuống. Thanh menu: cụm logo (có chữ THÀNH PHỐ H�
 ### 3.3 Phòng ảnh (vế "Mỗi khoảnh khắc – Một dấu chân")
 **428 ảnh, 16 phòng**, ba cách xem: Giao diện phòng / Bản đồ ảnh / Lưới. Nút thả tim là trái tim SVG.
 
-**Thả tim không giới hạn (04/12):** vì có màn cảm ứng đặt công khai, mỗi lần bấm là +1 tim, không giới hạn số lần, không tính theo máy, không bỏ tim được. Nút tim có ở Giao diện phòng, dạng lưới và trong khung phóng to ảnh (nên ảnh mở từ Bản đồ ảnh cũng thả tim được). Trang gom các lần bấm liên tiếp, 1,2 giây sau gửi một lần qua hàm `themTim(anh, n)` (n ≤ 50), máy chủ ghi một dòng `uid = +` vào trang `Tim`, cột `cac_anh` lặp mã ảnh n lần; `dsTim` đếm như cũ. Nếu máy chủ chưa có `themTim`, trang tự gọi `thaTim` với mã máy mới cho từng tim. Gửi lỗi thì giữ lại và gửi lại sau 5 giây.
+**Thả tim không giới hạn (04/12):** vì có màn cảm ứng đặt công khai, mỗi lần bấm là +1 tim, không giới hạn số lần, không tính theo máy, không bỏ tim được. Nút tim có ở Giao diện phòng, dạng lưới và trong khung phóng to ảnh (nên ảnh mở từ Bản đồ ảnh cũng thả tim được). Trang gom các lần bấm liên tiếp, 1,2 giây sau gửi một lần qua hàm `themTim(anh, n)` (n ≤ 50), máy chủ ghi một dòng `uid = +` vào trang `Tim`, cột `cac_anh` lặp mã ảnh n lần; `dsTim` đếm như cũ. Máy chủ đã có `themTim` từ phiên bản 9; nếu sau này triển khai nhầm bản cũ, trang tự gọi `thaTim` với mã máy mới cho từng tim. Gửi lỗi thì giữ lại và gửi lại sau 5 giây.
 
 | Phòng (`g`) | Ảnh |
 |---|---|
@@ -146,7 +146,7 @@ Các mục: **Bị báo** (nhấp nháy đỏ khi có ảnh bị báo, mở tran
 Chỉ làm máy chủ dữ liệu, **không phục vụ trang HTML nào cho người dùng** (`Live.html`, `Admin.html` trong dự án là đồ cũ, không dùng).
 
 - Code: `Mã.gs`. **Bản sao khớp từng ký tự** (đã đối chiếu mã băm SHA-256 ngày 02/12) nằm ở `apps-script-Code.gs` trong repo.
-- Triển khai: Ứng dụng web, thực thi bằng tài khoản trung tâm, quyền truy cập "Bất kỳ ai". **Phiên bản 8.** ID triển khai `AKfycbwCHfCjOiaS3DdBzN3bG23Cal9cFqfmF2NM49rOyqEpyK9aaP3KYvDzaIMn7nGYAgaMHg` — hằng `LIVE` trong `index.html`, `quan-tri.html`, `man-hinh.html`.
+- Triển khai: Ứng dụng web, thực thi bằng tài khoản trung tâm, quyền truy cập "Bất kỳ ai". **Phiên bản 9** (04/12, thêm `themTim`). ID triển khai `AKfycbwCHfCjOiaS3DdBzN3bG23Cal9cFqfmF2NM49rOyqEpyK9aaP3KYvDzaIMn7nGYAgaMHg` — hằng `LIVE` trong `index.html`, `quan-tri.html`, `man-hinh.html`.
 - Thuộc tính tập lệnh (Cài đặt dự án → Thuộc tính tập lệnh): `FOLDER`, `SHEET`, `KEY` (mã quản trị), `GEMINI_KEY`, `GEMINI_MODEL`, `VISION_KEY` (không dùng được vì cần bật thanh toán). **Không chép giá trị key vào tài liệu hay repo.**
 
 ### API
