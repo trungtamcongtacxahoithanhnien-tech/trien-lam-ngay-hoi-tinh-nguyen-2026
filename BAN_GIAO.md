@@ -59,7 +59,7 @@ Thứ tự từ trên xuống. Thanh menu: cụm logo (có chữ THÀNH PHỐ H�
 11 mốc trong mảng `STEPS` (mở rộng 03/12 thành hành trình chung của tuổi trẻ Thành phố): 6 mốc của Đội CTXH (mô tả mở đầu bằng "Đội CTXH:") và 5 mốc đọc từ ảnh `tn-hcm` — Chuyến xe mùa xuân (Tháng 2), Tháng Thanh niên (Tháng 3), Ngày Chủ nhật xanh lần 166 (Tháng 5), Ra quân Mùa hè tình nguyện (Đầu hè), Ngày hội của những người tình nguyện 2026 (Tháng 8). Các mốc mới chỉ ghi tháng vì ảnh không ghi ngày — có ngày chính xác thì sửa `t`. Bấm mốc thì bản đồ Google nhúng chuyển tới nơi đó (`at`, khoá trong `PLACES`) và hiện ảnh có chú thích khớp regex `m`. Mốc mặc định: `let step=7` (Mùa hè xanh).
 
 ### 3.3 Phòng ảnh (vế "Mỗi khoảnh khắc – Một dấu chân")
-**403 ảnh, 14 phòng**, ba cách xem: Đi dạo trong phòng / Bản đồ ảnh / Lưới. Nút thả tim là trái tim SVG.
+**428 ảnh, 16 phòng**, ba cách xem: Đi dạo trong phòng / Bản đồ ảnh / Lưới. Nút thả tim là trái tim SVG.
 
 | Phòng (`g`) | Ảnh |
 |---|---|
@@ -74,6 +74,8 @@ Thứ tự từ trên xuống. Thanh menu: cụm logo (có chữ THÀNH PHỐ H�
 | Nhóm Tình nguyện xanh (`tinh-nguyen-xanh`) | 10 |
 | Tổng đoàn Sao Bắc Đẩu (`sao-bac-dau`) | 7 |
 | CLB P.A.S.T Vì bình yên Thành phố (`past`) | 1 |
+| CLB Truyền thông MYSC (`mysc`) | 21 |
+| Đội Công viên không rác (`cong-vien-khong-rac`) | 4 |
 | Tình nguyện TP. Hồ Chí Minh (`tn-hcm`) | 72 |
 | Tình nguyện Bà Rịa - Vũng Tàu (`tn-brvt`) | 44 |
 | Tình nguyện Bình Dương (`tn-bd`) | 20 |
@@ -81,6 +83,8 @@ Thứ tự từ trên xuống. Thanh menu: cụm logo (có chữ THÀNH PHỐ H�
 Toàn bộ ảnh có trong thư mục Drive "CLB - Đội - Nhóm" đã được đưa lên (02/12).
 
 **Ba phòng `tn-*` (thêm 03/12):** lọc từ 4 thư mục còn lại của cùng kho Drive (TP. Hồ Chí Minh, TP. HỒ CHÍ MINH KHI HỢP NHẤT, BR-VT, Bình Dương, Phần 3; khoảng 1.260 ảnh làm sách ảnh Đại hội Hội LHTN TP). Đã bỏ 211 ảnh trùng giữa các thư mục và 3 ảnh trùng với triển lãm (dHash). Chỉ giữ ảnh hoạt động tình nguyện (trao quà, dọn vệ sinh, trồng cây, bàn giao công trình, hiến máu, thăm gia đình chính sách...); bỏ ảnh hội nghị, đại hội, lễ trao thưởng, ảnh chụp chung tại hội trường. Chú thích (`c`, `d`) đọc từ băng rôn, phông nền trong ảnh (134/136 ảnh). Ghim theo nơi chụp đọc được: `hcm`, `vt`, `bd` và các khoá mới `ntg` (Nha Trang), `cd` (Côn Đảo, dời vào mép khung), `lg` (Đồn BP Lò Gò), `pk` (Pleiku, dời vào mép khung). Ảnh chụp ở Sơn La, Cao Bằng, biên giới Việt - Lào, hành trình du khảo và các ảnh không rõ nơi chụp thì bỏ ghim. Mô tả 3 phòng trong `GROUPS` do Claude viết, cần người duyệt.
+
+**Hai phòng `mysc`, `cong-vien-khong-rac` (thêm 04/12):** từ thư mục OneDrive "CẬP NHẬT WEB TRIỂN LÃM/TRIỂN LÃM CLB ĐỘI NHÓM". Chú thích đọc từ phông nền và tên file; ảnh "Giai điệu tháng 4" ghim `tt`, ảnh 14/8 ghim `hcm`, còn lại không ghim. Đơn vị chủ quản và mô tả 2 phòng do Claude viết, cần người duyệt. Thư mục "GIỚI THIỆU CHƯƠNG TRÌNH SẮP TỚI" (62 ảnh Xuân Biên giới 2026, Lâm Đồng) chưa đưa lên, chờ người dùng chốt cách trình bày.
 
 **Giữ từ ghép trên một dòng:** `giu-tu.js` (dùng chung 4 trang) nối các từ ghép, địa danh, số đi kèm đơn vị bằng dấu cách không ngắt. Thấy chữ nào còn bị tách dòng thì thêm vào danh sách `TU` trong file đó.
 
