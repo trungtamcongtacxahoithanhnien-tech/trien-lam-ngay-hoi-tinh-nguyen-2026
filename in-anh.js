@@ -1,8 +1,8 @@
 /*
- * In ảnh tại quầy in — Ngày hội Tình nguyện 2026.
+ * In ảnh tại quầy check-in — Ngày hội Tình nguyện 2026.
  *
  * Chỉ trang quầy in (may-in.html, laptop nối máy in) mới in. Điện thoại không
- * in được: bấm "In ảnh" trên điện thoại chỉ hiện mã in và mời qua quầy.
+ * in được: bấm "In ảnh" trên điện thoại chỉ hiện mã in và mời đến quầy check-in.
  * Mỗi ảnh in tối đa SO_LUOT lần, đếm ngay trên máy quầy (localStorage).
  *
  * Mỗi lần in ra MỘT ẢNH check-in nguyên khung, cỡ 94 × 117,5 mm, giữa phôi 10 × 15,5 cm (đặt dọc).

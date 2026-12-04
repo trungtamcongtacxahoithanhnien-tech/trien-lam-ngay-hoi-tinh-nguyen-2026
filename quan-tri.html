@@ -62,7 +62,7 @@ header.gon{padding-bottom:12px}header.gon .khu{margin-bottom:0}
   <h1>Quản trị · Ngày hội Tình nguyện 2026</h1>
   <div class="khu" id="khu" role="group" aria-label="Chọn khu quản trị">
     <button type="button" data-k="duyet" aria-pressed="true">Duyệt ảnh<span class="dem" id="demDuyet"></span></button>
-    <button type="button" data-k="in" aria-pressed="false">Quầy in ảnh</button>
+    <button type="button" data-k="in" aria-pressed="false">In ảnh (quầy check-in)</button>
   </div>
   <div id="dauDuyet">
   <p>Ảnh qua được bộ lọc tự động sẽ lên tường ngay. Bạn chỉ cần ngó mục <b>Đang chờ</b> và quyết định cho lên hay gỡ.</p>
@@ -78,7 +78,7 @@ header.gon{padding-bottom:12px}header.gon .khu{margin-bottom:0}
   <p class="note" id="hint">Đang tải…</p>
   <div class="grid" id="grid"></div>
 </main>
-<iframe class="khungIn" id="khungIn" title="Quầy in ảnh" hidden></iframe>
+<iframe class="khungIn" id="khungIn" title="In ảnh tại quầy check-in" hidden></iframe>
 </div>
 
 <div class="khoa" id="khoa" hidden>
@@ -216,6 +216,6 @@ $('k').addEventListener('keydown',e=>{if(e.key==='Enter')$('vao').click()});
   $('khoa').hidden=false;$('k').focus();
 })();
 </script>
-<script src="giu-tu.js?v=3"></script>
+<script src="giu-tu.js?v=4"></script>
 </body>
 </html>

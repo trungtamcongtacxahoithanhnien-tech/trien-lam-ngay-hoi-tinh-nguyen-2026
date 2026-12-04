@@ -103,6 +103,7 @@ h2{font-size:clamp(26px,3vw,36px);margin-bottom:8px}
 .slogan li:nth-child(2){color:light-dark(#0b45b5,#9cc2ff)}
 .slogan li:nth-child(3){color:light-dark(#e3202c,#ff7a80)}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
+.inNote{font-size:15px;background:#fff4e5;border-left:4px solid var(--orange);padding:8px 12px;border-radius:8px;color:#5a3300}.inNote[hidden]{display:none}#hopIn .nho{font-size:14px;opacity:.8}
 button{font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,.ph:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--blue);color:#fff}
@@ -513,6 +514,7 @@ body.coQuayIn .toastAnh{bottom:150px}
           <button type="button" class="btn o" id="ciSave" disabled>Lưu về máy</button>
           <button type="button" class="btn g" id="ciIn" hidden>In ảnh</button>
         </div>
+        <p class="note inNote" id="ciInNote" hidden><b>Muốn có ảnh in?</b> Bấm “Lấy mã in ảnh”, rồi mang mã in đến <b>quầy check-in</b> của Ngày hội để cộng tác viên in cho bạn.</p>
         <p class="note" id="ciMsg">Ảnh được ghép khung ngay trên máy bạn. Chỉ khi bạn bấm “Gửi lên tường ảnh” thì ảnh mới rời khỏi máy.</p>
         <img class="out" id="ciOut" alt="Ảnh check-in của bạn" hidden>
       </div>
@@ -1196,7 +1198,8 @@ function veNutIn(){
   const n=$('ciIn');
   if(CHE_IN){n.hidden=!userImg;const k=anhVuaGui||khoaMay;const c=k?InAnh.conLai(k):InAnh.SO_LUOT;
     n.disabled=!userImg||c<=0;n.textContent=c<=0?'Đã in đủ '+InAnh.SO_LUOT+' lần':'In ảnh (còn '+c+' lượt)';return}
-  n.hidden=!anhVuaGui;n.disabled=false;n.textContent='In ảnh';
+  n.hidden=!anhVuaGui;n.disabled=false;n.textContent='Lấy mã in ảnh';
+  const g=$('ciInNote');if(g)g.hidden=!anhVuaGui;
 }
 const hop=$('hopIn'),hopND=$('hopInND');
 function dongHop(){try{hop.close()}catch(_){hop.removeAttribute('open')}}
@@ -1204,10 +1207,11 @@ function moHop(html){hopND.innerHTML=html;try{hop.showModal()}catch(_){hop.setAt
 hop.addEventListener('click',e=>{if(e.target===hop)dongHop()});
 /* Dien thoai: moi qua quay kem ma in */
 function moiQuaQuay(id,daLen){
-  moHop(`<h3 id="hopInT">Mời bạn qua quầy để in ảnh</h3>`
-    +`<p>Đến <b>quầy in</b> tại khu vực triển lãm và đọc mã in dưới đây cho cộng tác viên.</p>`
+  moHop(`<h3 id="hopInT">Mời bạn đến quầy check-in để in ảnh</h3>`
+    +`<p>Mang <b>mã in</b> dưới đây đến <b>quầy check-in</b> của Ngày hội và đọc cho cộng tác viên. Cộng tác viên sẽ in ảnh cho bạn ngay tại quầy.</p>`
     +`<div class="ma">${esc(InAnh.maIn(id))}</div>`
     +`<p>${daLen?'Mỗi ảnh được in tối đa '+InAnh.SO_LUOT+' lần — đủ cho ảnh nhóm.':'Ảnh của bạn đang chờ Ban Tổ chức xem qua. Khi ảnh lên tường là in được ngay.'}</p>`
+    +`<p class="nho">Mẹo: chụp màn hình lại mã này để khỏi quên.</p>`
     +`<div class="nut"><button type="button" data-dong>Đã hiểu</button></div>`);
 }
 /* May quay: xem anh va in */
@@ -1459,6 +1463,6 @@ fetch('sap-toi.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(ST=>{
 fetch('photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d)){PH=d;render()}}).catch(()=>{});
 }
 </script>
-<script src="giu-tu.js?v=3"></script>
+<script src="giu-tu.js?v=4"></script>
 </body>
 </html>

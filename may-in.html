@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Quầy in ảnh · Sắc màu Thành phố</title>
+<title>In ảnh tại quầy check-in · Sắc màu Thành phố</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,14 +80,14 @@ dialog::backdrop{background:rgba(6,22,66,.6)}
 <body>
 <header><div class="dau">
   <img src="img/nd-logo.png" width="900" height="399" alt="Hội Sinh viên Việt Nam, Hội Liên hiệp Thanh niên Việt Nam, Trung tâm Công tác xã hội Thanh niên TP.HCM">
-  <h1>Quầy in ảnh · Sắc màu Thành phố<small>Trang dành cho cộng tác viên trực máy in</small></h1>
+  <h1>In ảnh tại quầy check-in · Sắc màu Thành phố<small>Trang dành cho cộng tác viên trực quầy check-in (máy in đặt tại quầy)</small></h1>
   <div class="so"><b id="soAnh">–</b>ảnh trên tường</div>
 </div></header>
 <main>
   <div class="tim">
     <section class="o" aria-labelledby="tMa">
       <h2 id="tMa">Nhập mã in của khách</h2>
-      <p>Khách bấm “In ảnh” trên điện thoại sẽ thấy mã 4 ký tự. Gõ mã rồi bấm Tìm.</p>
+      <p>Khách bấm “Lấy mã in ảnh” trên điện thoại, rồi mang mã 4 ký tự đến quầy check-in. Gõ mã khách đọc rồi bấm Tìm.</p>
       <form id="fMa" autocomplete="off"><input id="ma" maxlength="4" inputmode="text" aria-label="Mã in 4 ký tự" placeholder="____" autofocus><button type="submit">Tìm</button></form>
     </section>
     <section class="o" aria-labelledby="tHd">
@@ -197,6 +197,6 @@ $('xemMau').addEventListener('click',()=>{mo('<h3 id="hopT">Phôi mẫu</h3><div
 $('inMau').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Đang chuẩn bị…';try{await IA.inThu(anhMau(),tMau())}catch(err){alert(err.message)}b.disabled=false;b.textContent='In thử (không trừ lượt)'});
 tai();setInterval(()=>{if(!document.hidden)tai()},10000);
 </script>
-<script src="giu-tu.js?v=3"></script>
+<script src="giu-tu.js?v=4"></script>
 </body>
 </html>
