@@ -160,7 +160,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .card p{margin:0;color:var(--mute)}
 .card .btn{margin-top:auto;align-self:flex-start}
 .mg{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.mgGame{border-radius:22px;overflow:hidden;background:#0B2545}.mgGame iframe{display:block;width:100%;height:760px;border:0}
+.mgGame{border-radius:22px;overflow:hidden;background:#0B2545;touch-action:manipulation}.mgGame iframe{display:block;width:100%;height:760px;border:0}
 .mgHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-bottom:10px}.mgHead h3{font-size:clamp(20px,2.4vw,26px);margin:0}.mgHead a{font-weight:600;color:var(--blue,#1E88E5)}
 .mgNote{font-size:15px;color:var(--mute);margin:10px 2px 0}
 @media(max-width:900px){.mg{grid-template-columns:minmax(0,1fr)}.mgGame{max-width:460px;width:100%;margin-inline:auto}}
@@ -539,8 +539,8 @@ body.coQuayIn .toastAnh{bottom:150px}
     <p class="sub">Chơi một ván bay qua các công trình của Thành phố, rồi thử sức với vài câu đố về hành trình tình nguyện năm 2026.</p>
     <div class="mg">
       <div>
-        <div class="mgHead"><h3>Bay cùng Tình nguyện</h3><a href="minigame.html" target="_blank" rel="noopener">Mở toàn màn hình ↗</a></div>
-        <div class="mgGame"><iframe id="mgFrame" src="minigame.html?embed=1" title="Trò chơi Bay cùng Tình nguyện" loading="lazy" allow="autoplay"></iframe></div>
+        <div class="mgHead"><h3>Bay cùng Tình nguyện</h3><a href="minigame.html?v=2" target="_blank" rel="noopener">Mở toàn màn hình ↗</a></div>
+        <div class="mgGame"><iframe id="mgFrame" src="minigame.html?embed=1&amp;v=2" title="Trò chơi Bay cùng Tình nguyện" loading="lazy" allow="autoplay"></iframe></div>
         <p class="mgNote">Chạm màn hình hoặc bấm phím cách để vỗ cánh. Bay qua mỗi công trình được 1 điểm, nhặt tim được thêm 2 điểm.</p>
       </div>
       <div>

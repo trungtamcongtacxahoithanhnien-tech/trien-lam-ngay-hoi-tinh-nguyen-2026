@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bay cùng Tình nguyện</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
    LAYOUT: tủ máy ở giữa, bảng hướng dẫn và kỷ lục bên phải, xếp dưới màn chơi khi màn hẹp. */
 :root{color-scheme:light dark;--bg:light-dark(#1E88E5,#0B2545);--cab:#0B2545;--ink:#F4F8FF;--org:#F7941D;--blu:#1E88E5}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100vh;background:var(--bg);background-image:radial-gradient(circle at 20% 10%,rgb(255 255 255/.14) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgb(255 255 255/.1) 0 2px,transparent 3px);background-size:46px 46px,62px 62px;color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.05;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -262,9 +262,13 @@ let last=performance.now();
 function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(loop);}
 // ---------- input ----------
 function press(){au();if(state==='play')flap();else if(state==='ready')start();else if(state==='over'&&!$('over').hidden)start();}
-$('screen').addEventListener('pointerdown',e=>{if(e.target.closest('.btn'))return;e.preventDefault();press();});
-$('go').addEventListener('click',e=>{e.stopPropagation();start();});
-$('again').addEventListener('click',e=>{e.stopPropagation();start();});
+$('screen').addEventListener('pointerdown',e=>{if(e.target.closest('.btn'))return;if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();press();});
+for(const id of['go','again']){$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();start();});$(id).addEventListener('click',e=>{if(e.detail===0)start();});}
+// chặn chạm hai lần để phóng to trên điện thoại
+$('screen').addEventListener('touchend',e=>{e.preventDefault()},{passive:false});
+let lastTouch=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTouch<350)e.preventDefault();lastTouch=n},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('dblclick',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'||e.code==='Enter'){if(e.target.tagName==='BUTTON'&&e.code!=='Space'&&e.code!=='ArrowUp')return;e.preventDefault();press();}});
 document.addEventListener('visibilitychange',()=>{last=performance.now();});
 reset();stats0();drawChang();
