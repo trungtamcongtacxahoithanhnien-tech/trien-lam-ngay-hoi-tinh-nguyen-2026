@@ -670,7 +670,7 @@ new MutationObserver(hienNutNghe).observe(document.body,{childList:true,subtree:
 
 function drawSteps(){
   $('steps').innerHTML=STEPS.map((s,i)=>`<li><button type="button" data-s="${i}" aria-pressed="${i===step}"><time>${esc(s.t)}</time><span><b>${esc(s.n)}</b><small>${esc(s.d)}</small></span></button></li>`).join('');
-  const ss=stepPhotos(STEPS[step]),sx=stepExtra(STEPS[step]),nut=(p,tt)=>`<button type="button" data-f="${esc(p.f)}"${tt?' class="tt"':''} aria-label="Xem ảnh${tt?' cùng chủ đề':''}: ${esc(p.c||gName(p.g))}"><img loading="lazy" src="${esc(p.t)}" alt="">${tt?'<i>Cùng chủ đề</i>':''}</button>`;
+  const ss=stepPhotos(STEPS[step]),sx=stepExtra(STEPS[step]),nut=(p,tt)=>`<button type="button" data-f="${esc(p.f)}"${tt?' class="tt"':''} aria-label="Xem ảnh: ${esc(p.c||gName(p.g))}"><img loading="lazy" src="${esc(p.t)}" alt=""></button>`;
   $('strip').innerHTML=ss.map(p=>nut(p,0)).join('')+sx.map(p=>nut(p,1)).join('');
 }
 /* bam vao moc nao thi thuyet minh moc do luon (nut ben duoi de dung / nghe lai) */
