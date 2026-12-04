@@ -213,3 +213,9 @@ Hàm muốn chạy tay trong trình soạn thảo **không được kết thúc 
 2. Bảo Claude đọc `BAN_GIAO.md` trong repo (hoặc tài liệu này trong Project) trước khi làm.
 3. Nếu cần sửa máy chủ hoặc Drive: nối Chrome trên máy ynq-pc (Claude in Chrome), đăng nhập sẵn tài khoản trung tâm.
 4. Nếu cần lấy ảnh từ máy: mở cuộc trò chuyện trong ứng dụng Claude trên máy tính, thêm thư mục `J:\Download`.
+
+### Âm thanh (thêm 04/12)
+- `am-thanh.js` (dùng ở `index.html` và `man-hinh.html`): tiếng bấm tạo bằng Web Audio, không dùng file nhạc nên không vướng bản quyền. Thả tim "ting", chuyển ảnh "vút", chọn phòng/mốc "tách", chụp ảnh check-in tiếng màn trập, đố vui đúng/sai, hoàn thành đố vui có tiếng vỗ tay, gửi ảnh lên tường có tiếng chuông.
+- **Nghe kể chuyện:** nút "Nghe giới thiệu" ở biển tên mỗi phòng (Giao diện phòng) và thẻ CLB; nút "Nghe kể mốc này" ở Hành trình. Dùng giọng đọc tiếng Việt có sẵn trên máy (Web Speech). Máy không có giọng tiếng Việt thì nút tự ẩn. **Chạy màn cảm ứng bằng Microsoft Edge** (có giọng "HoaiMy" đọc tự nhiên); Chrome trên Windows thường chỉ có giọng tiếng Việt nếu cài gói ngôn ngữ tiếng Việt.
+- Nút loa trên thanh menu bật/tắt toàn bộ âm thanh (nhớ theo máy).
+- **Màn TV:** khi có ảnh mới lên tường thì rung chuông và đọc "Sắc màu mới vừa lên tường. [Tên] gửi lời nhắn: …". Trình duyệt chỉ cho phát tiếng sau một lần bấm, nên màn TV hiện dòng cam "Bấm vào màn hình một lần để bật âm thanh". Khi đã bật âm thanh, màn TV không tự tải lại sau 30 phút nữa (tải lại sẽ khoá tiếng); muốn cập nhật bản mới thì F5 rồi bấm lại một lần.
