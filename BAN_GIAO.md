@@ -114,7 +114,7 @@ Bản đồ vẽ từ `map.json` (khung kinh độ 104.8–109.2, vĩ độ 9.4�
 ### 3.5 CLB, đội nhóm · Minigame
 Thẻ giới thiệu từ mảng `GROUPS` (bấm mở đúng phòng ảnh).
 Mục Minigame (`#minigame`, trên menu là "Minigame", trước đây là "Đố vui") gồm hai phần:
-- Game **Bay cùng Tình nguyện** (`minigame.html`, nhúng bằng iframe `minigame.html?embed=1`; mở riêng toàn màn hình bằng `minigame.html`). Chim xanh bay qua mây và 7 công trình Thành phố (Landmark 81, Bitexco, Chợ Bến Thành, Bưu điện, Cầu Ba Son, Nhà hát, Dinh Độc Lập), nhặt tim; 6 chặng mỗi 10 điểm. Nền phía sau là tường ảnh ngẫu nhiên lấy từ `photos.json`. Kỷ lục lưu trong localStorage của từng máy, không có bảng xếp hạng chung. Iframe tự báo chiều cao qua postMessage (`minigameH`).
+- Game **Bay cùng Tình nguyện** (`minigame.html`, nhúng bằng iframe `minigame.html?embed=1`; mở riêng toàn màn hình bằng `minigame.html`). Chim xanh bay qua mây và 7 công trình Thành phố (Landmark 81, Bitexco, Chợ Bến Thành, Bưu điện, Cầu Ba Son, Nhà hát, Dinh Độc Lập), nhặt tim; 6 chặng mỗi 10 điểm. Nền trời trong màn chơi là tường ảnh triển lãm (40 ảnh ngẫu nhiên từ `photos.json`, trôi chậm phía sau công trình, phủ màu trời theo chặng); nền trang phía sau khung game cũng là tường ảnh. Kỷ lục lưu trong localStorage của từng máy, không có bảng xếp hạng chung. Iframe tự báo chiều cao qua postMessage (`minigameH`).
 - Đố vui 6 câu, không có quà.
 
 Đã bỏ theo yêu cầu: mục **Lịch Ngày hội**, mục **Lời nhắn** riêng. Nút In ảnh cũ (in ngay trên máy đang xem) đã bỏ; thay bằng luồng in ở máy quầy (mục 3.8).
