@@ -162,7 +162,11 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .mg{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .mgGame{border-radius:22px;overflow:hidden;background:#0B2545;touch-action:manipulation}.mgGame iframe{display:block;width:100%;height:760px;border:0}
 .mgHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-bottom:10px}.mgHead h3{font-size:clamp(20px,2.4vw,26px);margin:0}.mgHead a{font-weight:600;color:var(--blue,#1E88E5)}
-.mgNote{font-size:15px;color:var(--mute);margin:10px 2px 0}
+.mgNote{font-size:15px;color:var(--mute);margin:10px 2px 0}.mgNote a{font-weight:600;white-space:nowrap}
+.mgTabs{display:flex;gap:6px;margin-bottom:12px;background:var(--line);padding:4px;border-radius:999px}
+.mgTabs button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;padding:6px 10px}
+.mgTabs button[aria-selected=true]{background:var(--orange);color:#0B2545}
+.mgGame[hidden],.mgNote[hidden]{display:none}
 @media(max-width:900px){.mg{grid-template-columns:minmax(0,1fr)}.mgGame{max-width:460px;width:100%;margin-inline:auto}}
 .quiz{max-width:720px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px)}
 .qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px;color:var(--mute);margin-bottom:10px}
@@ -536,12 +540,17 @@ body.coQuayIn .toastAnh{bottom:150px}
 <section class="band alt" id="minigame">
   <div class="wrap">
     <h2>Minigame</h2>
-    <p class="sub">Chơi một ván bay qua các công trình của Thành phố, rồi thử sức với vài câu đố về hành trình tình nguyện năm 2026.</p>
+    <p class="sub">Hai trò chơi nhỏ, Bay cùng Tình nguyện và Xếp tháp quà, cùng vài câu đố về hành trình tình nguyện năm 2026.</p>
     <div class="mg">
       <div>
-        <div class="mgHead"><h3>Bay cùng Tình nguyện</h3><a href="minigame.html?v=3" target="_blank" rel="noopener">Mở toàn màn hình ↗</a></div>
-        <div class="mgGame"><iframe id="mgFrame" src="minigame.html?embed=1&amp;v=3" title="Trò chơi Bay cùng Tình nguyện" loading="lazy" allow="autoplay"></iframe></div>
-        <p class="mgNote">Chạm màn hình hoặc bấm phím cách để vỗ cánh. Bay qua mỗi công trình được 1 điểm, nhặt tim được thêm 2 điểm.</p>
+        <div class="mgTabs" role="tablist" aria-label="Chọn trò chơi">
+          <button type="button" role="tab" aria-selected="true" data-g="bay">Bay cùng Tình nguyện</button>
+          <button type="button" role="tab" aria-selected="false" data-g="thap">Xếp tháp quà</button>
+        </div>
+        <div class="mgGame" data-g="bay"><iframe src="minigame.html?embed=1&amp;v=3" title="Trò chơi Bay cùng Tình nguyện" loading="lazy" allow="autoplay"></iframe></div>
+        <div class="mgGame" data-g="thap" hidden><iframe data-src="thap-qua.html?embed=1&amp;v=1" title="Trò chơi Xếp tháp quà" allow="autoplay"></iframe></div>
+        <p class="mgNote" data-g="bay">Chạm màn hình hoặc bấm phím cách để vỗ cánh. Bay qua mỗi công trình được 1 điểm, nhặt tim được thêm 2 điểm. <a href="minigame.html?v=3" target="_blank" rel="noopener">Mở toàn màn hình ↗</a></p>
+        <p class="mgNote" data-g="thap" hidden>Chạm màn hình hoặc bấm phím cách để thả hộp quà. Phần lệch ra ngoài sẽ rơi mất, thả khớp 3 lần liền thì hộp nở rộng lại. <a href="thap-qua.html?v=1" target="_blank" rel="noopener">Mở toàn màn hình ↗</a></p>
       </div>
       <div>
         <div class="mgHead"><h3>Đố vui sau khi xem triển lãm</h3></div>
@@ -1271,7 +1280,7 @@ function dongTrinhChieu(){
 $('moTrinhChieu').addEventListener('click',()=>{
   const e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen)e.requestFullscreen().catch(()=>{});
   moTrinhChieu()});
-addEventListener('message',e=>{if(!e.data)return;if(e.data.minigameH){const f=$('mgFrame');if(f&&e.source===f.contentWindow)f.style.height=Math.ceil(e.data.minigameH)+'px';return}if(e.data.tvDong)dongTrinhChieu();if(e.data.tvMo){const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{});moTrinhChieu()}});
+addEventListener('message',e=>{if(!e.data)return;if(e.data.minigameH){for(const f of document.querySelectorAll('.mgGame iframe'))if(e.source===f.contentWindow)f.style.height=Math.ceil(e.data.minigameH)+'px';return}if(e.data.tvDong)dongTrinhChieu();if(e.data.tvMo){const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{});moTrinhChieu()}});
 /* TV chi trinh chieu: muc Sac mau Thanh pho hien man hinh QR + tuong anh, khong chup, khong in */
 if(CHE_TV){document.body.classList.add('cheTV');const f=document.createElement('iframe');f.title='Quét mã để chụp ảnh – tường ảnh Sắc màu Thành phố';f.src='man-hinh.html?khung=1';f.loading='lazy';$('manTV').appendChild(f)}
 addEventListener('keydown',e=>{if(e.key==='Escape')dongTrinhChieu()});
@@ -1405,6 +1414,10 @@ napTim();napTuong();
 setInterval(()=>{if(!document.hidden)napTim()},60000);
 setInterval(()=>{if(!document.hidden)napTuong()},CHE_TV?8000:15000);
 
+document.querySelector('.mgTabs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
+  for(const t of document.querySelectorAll('.mgTabs [data-g]'))t.setAttribute('aria-selected',t===b);
+  for(const el of document.querySelectorAll('.mgGame,.mgNote'))el.hidden=el.dataset.g!==g;
+  const f=document.querySelector('.mgGame[data-g="'+g+'"] iframe');if(f&&f.dataset.src&&!f.src)f.src=f.dataset.src;});
 quiz();render();
 /* --- Bia: anh chay lien tuc, chuyen mem, co zoom cham --- */
 (()=>{
