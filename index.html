@@ -516,6 +516,8 @@ const GROUPS=[
  {id:"sai-gon-xanh",name:"CLB Sài Gòn Xanh",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Vớt rác, khơi thông kênh rạch và lắp phao chắn rác; vận động nguồn lực cho các công trình làm sạch dòng kênh của Thành phố."},
  {id:"xung-kich-bd",name:"CLB Xung kích Bình Dương",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Hội trại huấn luyện, hành trình về nguồn tại các khu di tích và những đợt ra quân tình nguyện trên địa bàn Bình Dương."},
  {id:"past",name:"CLB P.A.S.T Vì bình yên Thành phố",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Thanh niên chung tay giữ gìn bình yên Thành phố, góp mặt trong các hoạt động cộng đồng và phong trào rèn luyện thể chất."},
+ {id:"mysc",name:"CLB Truyền thông MYSC",unit:"Trung tâm Công tác xã hội Thanh niên Thành phố",desc:"Những người đứng sau ống kính: chụp ảnh, ghi hình và phát sóng các chương trình tình nguyện năm 2026, từ Mùa hè xanh tại Lâm Đồng, “Giai điệu tháng 4” tại Tân Tiến đến Ngày hội tuổi thơ tại Bình Châu."},
+ {id:"cong-vien-khong-rac",name:"Đội Công viên không rác",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Lan tỏa lối sống xanh với mô hình đổi rác tái chế lấy quà, tích điểm xanh đổi cây, sách và đồ dùng tại trường học và các ngày hội thiếu nhi."},
  {id:"tn-hcm",name:"Tình nguyện TP. Hồ Chí Minh",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Tuổi trẻ Thành phố ra quân tình nguyện: Ngày Chủ nhật xanh, khơi thông kênh rạch, trồng cây, trao quà thiếu nhi và gia đình chính sách, thăm Mẹ Việt Nam anh hùng, Chuyến xe mùa xuân đưa người lao động về quê đón Tết."},
  {id:"tn-brvt",name:"Tình nguyện Bà Rịa - Vũng Tàu",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Tuổi trẻ Bà Rịa - Vũng Tàu tình nguyện: trao quà thiếu nhi vùng biên giới và chiến sĩ biên phòng, hiến máu, “Mâm cơm ngày Tết”, trồng cây, dọn vệ sinh bãi biển và bàn giao công trình thanh niên."},
  {id:"tn-bd",name:"Tình nguyện Bình Dương",unit:"Hội LHTN Việt Nam TP. Hồ Chí Minh",desc:"Tuổi trẻ Bình Dương tình nguyện: trao quà thiếu nhi và người dân khó khăn, suất ăn yêu thương, dọn vệ sinh đường làng và rừng, trồng cây xanh, thăm và tặng quà gia đình chính sách."}];
@@ -1290,6 +1292,6 @@ quiz();render();
 fetch('photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d)){PH=d;render()}}).catch(()=>{});
 }
 </script>
-<script src="giu-tu.js?v=2"></script>
+<script src="giu-tu.js?v=3"></script>
 </body>
 </html>
