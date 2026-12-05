@@ -101,10 +101,10 @@ dialog::backdrop{background:rgba(6,22,66,.6)}
   </div>
   <section class="o caiDat" aria-labelledby="tCd">
     <h2 id="tCd">Khổ giấy in</h2>
-    <p>Mỗi lần in ra một ảnh nguyên khung, cỡ 94 × 117,5 mm, đặt giữa phôi 10 × 15,5 cm. Góc phải dưới in giờ:phút ngày/tháng/năm khách gửi ảnh.</p>
+    <p>Mỗi lần in ra một ảnh nguyên khung, cỡ 99 × 123,75 mm, đặt giữa tờ <b>A6 (10,5 × 14,8 cm)</b>. Góc phải dưới in giờ:phút ngày/tháng/năm khách gửi ảnh.</p>
     <div class="hang">
       <div class="kho" role="radiogroup" aria-label="Khổ giấy">
-        <label><input type="radio" name="kho" value="phoi"><span>Phôi 10 × 15,5 cm<small>Đã cắt sẵn, đặt dọc trong khay</small></span></label>
+        <label><input type="radio" name="kho" value="phoi"><span>Giấy A6 (10,5 × 14,8 cm)<small>Đặt dọc trong khay sau</small></span></label>
         <label><input type="radio" name="kho" value="a4"><span>Tờ A4 dọc<small>Ảnh in ở góc trên trái, có vạch cắt</small></span></label>
       </div>
       <button type="button" class="nutPhu" id="xemMau">Xem phôi mẫu</button>
@@ -118,7 +118,7 @@ dialog::backdrop{background:rgba(6,22,66,.6)}
   </section>
 </main>
 <dialog id="hop" aria-labelledby="hopT"><div class="hop" id="hopND"></div></dialog>
-<script src="in-anh.js?v=10"></script>
+<script src="in-anh.js?v=11"></script>
 <script>
 const LIVE='https://script.google.com/macros/s/AKfycbwCHfCjOiaS3DdBzN3bG23Cal9cFqfmF2NM49rOyqEpyK9aaP3KYvDzaIMn7nGYAgaMHg/exec';
 const API=LIVE+'?p=api';
@@ -193,7 +193,7 @@ nd.addEventListener('click',async e=>{
 });
 document.querySelectorAll('input[name=kho]').forEach(r=>{r.checked=r.value===IA.kho();r.addEventListener('change',()=>IA.kho(r.value))});
 const anhMau=()=>DS.length?DS[0].img:'img/f/g9-70.jpg',tMau=()=>DS.length?DS[0].t:0;
-$('xemMau').addEventListener('click',()=>{mo('<h3 id="hopT">Phôi mẫu</h3><div class="phoiCho"></div><p>Khổ đang chọn: '+(IA.kho()==='a4'?'tờ A4 dọc, ảnh ở góc trên trái.':'phôi 10 × 15,5 cm.')+'</p><div class="nut"><button type="button" class="phu" data-dong>Đóng</button></div>');veMau(anhMau(),tMau())});
+$('xemMau').addEventListener('click',()=>{mo('<h3 id="hopT">Phôi mẫu</h3><div class="phoiCho"></div><p>Khổ đang chọn: '+(IA.kho()==='a4'?'tờ A4 dọc, ảnh ở góc trên trái.':'giấy A6 (10,5 × 14,8 cm).')+'</p><div class="nut"><button type="button" class="phu" data-dong>Đóng</button></div>');veMau(anhMau(),tMau())});
 $('inMau').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Đang chuẩn bị…';try{await IA.inThu(anhMau(),tMau())}catch(err){alert(err.message)}b.disabled=false;b.textContent='In thử (không trừ lượt)'});
 tai();setInterval(()=>{if(!document.hidden)tai()},10000);
 </script>

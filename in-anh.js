@@ -5,10 +5,10 @@
  * in được: bấm "In ảnh" trên điện thoại chỉ hiện mã in và mời đến quầy triển lãm.
  * Mỗi ảnh in tối đa SO_LUOT lần, đếm ngay trên máy quầy (localStorage).
  *
- * Mỗi lần in ra MỘT ẢNH check-in nguyên khung, cỡ 94 × 117,5 mm, giữa phôi 10 × 15,5 cm (đặt dọc).
+ * Mỗi lần in ra MỘT ẢNH check-in nguyên khung, cỡ 99 × 123,75 mm, giữa tờ A6 105 × 148 mm (đặt dọc).
  * Hai khổ giấy (chọn trên trang quầy in, nhớ trong localStorage 'tl_kho'):
- *   'phoi' : phôi đã cắt sẵn 100 × 155 mm (khai báo khổ tuỳ chỉnh trong máy in).
- *   'a4'   : tờ A4 dọc, ảnh in ở ô 100 × 155 mm góc trên trái, có vạch cắt (dự phòng / in thử).
+ *   'phoi' : giấy A6 105 × 148 mm (từ 05/12 tối; trước đó là phôi 100 × 155 mm).
+ *   'a4'   : tờ A4 dọc, ảnh in ở ô A6 105 × 148 mm góc trên trái, có vạch cắt (dự phòng / in thử).
  *
  * Mở Chrome với cờ --kiosk-printing thì bấm In là in thẳng, không hiện hộp thoại.
  */
@@ -16,8 +16,8 @@
   var SO_LUOT = 1; // 05/12 chiều: giấy sắp hết, mỗi ảnh in 1 tấm
   var KHOA = 'tl_so_in', KHOA_KHO = 'tl_kho';
   var MM = 300 / 25.4;                       // 300 dpi
-  var PHOI_W = 100, PHOI_H = 155;            // phôi 10 × 15,5 cm, mm
-  var ANH_W = 94, ANH_H = 117.5;             // ảnh in, mm (tỉ lệ 4:5 của khung check-in), lề hai bên 3 mm
+  var PHOI_W = 105, PHOI_H = 148;            // giấy A6, mm
+  var ANH_W = 99, ANH_H = 123.75;            // ảnh in, mm (tỉ lệ 4:5 của khung check-in), lề hai bên 3 mm
 
   function docDem() { try { return JSON.parse(localStorage.getItem(KHOA) || '{}'); } catch (_) { return {}; } }
   function ghiDem(o) { try { localStorage.setItem(KHOA, JSON.stringify(o)); } catch (_) {} }
@@ -45,8 +45,8 @@
   }
 
   /**
-   * Dựng phôi 100 × 155 mm ở 300 dpi: MỘT ảnh check-in nguyên khung,
-   * cỡ 94 × 117,5 mm, đặt giữa phôi. Ảnh không đúng tỉ lệ 4:5 thì cắt giữa cho vừa.
+   * Dựng tờ A6 105 × 148 mm ở 300 dpi: MỘT ảnh check-in nguyên khung,
+   * cỡ 99 × 123,75 mm, đặt giữa tờ. Ảnh không đúng tỉ lệ 4:5 thì cắt giữa cho vừa.
    */
   function gio(t) {
     var d = new Date(t > 0 ? t : Date.now()), h = function (n) { return (n < 10 ? '0' : '') + n; };
