@@ -5,7 +5,7 @@
  * in được: bấm "In ảnh" trên điện thoại chỉ hiện mã in và mời đến quầy triển lãm.
  * Mỗi ảnh in tối đa SO_LUOT lần, đếm ngay trên máy quầy (localStorage).
  *
- * Mỗi lần in ra MỘT ẢNH check-in nguyên khung, cỡ 94 × 117,5 mm, giữa tờ 10 × 15 cm (4 × 6 inch, đặt dọc).
+ * Mỗi lần in ra MỘT ẢNH check-in nguyên khung, tràn ngang 100 × 125 mm, giữa tờ 10 × 15 cm (4 × 6 inch, đặt dọc); hai dải trên/dưới kéo giãn từ mép khung, không còn trắng.
  * Hai khổ giấy (chọn trên trang quầy in, nhớ trong localStorage 'tl_kho'):
  *   'phoi' : giấy 10 × 15 cm / 4 × 6 inch (chốt 05/12 tối).
  *   'a4'   : tờ A4 dọc, ảnh in ở ô 100 × 150 mm góc trên trái, có vạch cắt (dự phòng / in thử).
@@ -17,7 +17,7 @@
   var KHOA = 'tl_so_in', KHOA_KHO = 'tl_kho';
   var MM = 300 / 25.4;                       // 300 dpi
   var PHOI_W = 100, PHOI_H = 150;            // giấy 10 × 15 cm, mm
-  var ANH_W = 94, ANH_H = 117.5;             // ảnh in, mm (tỉ lệ 4:5 của khung check-in), lề hai bên 3 mm
+  var ANH_W = 100, ANH_H = 125;             // ảnh in tràn ngang tờ, mm (tỉ lệ 4:5 của khung check-in)
 
   function docDem() { try { return JSON.parse(localStorage.getItem(KHOA) || '{}'); } catch (_) { return {}; } }
   function ghiDem(o) { try { localStorage.setItem(KHOA, JSON.stringify(o)); } catch (_) {} }
@@ -46,7 +46,7 @@
 
   /**
    * Dựng tờ 100 × 150 mm ở 300 dpi: MỘT ảnh check-in nguyên khung,
-   * cỡ 94 × 117,5 mm, đặt giữa tờ. Ảnh không đúng tỉ lệ 4:5 thì cắt giữa cho vừa.
+   * tràn ngang 100 × 125 mm, hai dải trên/dưới kéo giãn từ mép khung. Ảnh không đúng tỉ lệ 4:5 thì cắt giữa cho vừa.
    */
   function gio(t) {
     var d = new Date(t > 0 ? t : Date.now()), h = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -59,14 +59,20 @@
     var W = Math.round(PHOI_W * MM), H = Math.round(PHOI_H * MM);
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d');
-    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
     var pw = Math.round(ANH_W * MM), ph = Math.round(ANH_H * MM), px = Math.round((W - pw) / 2), py = Math.round((H - ph) / 2);
     var sw = anh.naturalWidth, sh = anh.naturalHeight, R = pw / ph, cx = 0, cy = 0, cw = sw, ch = sh;
     if (sw / sh > R) { cw = sh * R; cx = (sw - cw) / 2; } else { ch = sw / R; cy = (sh - ch) / 2; }
+    // Hai dải trên/dưới: kéo giãn mép trên/mép dưới của khung ảnh cho kín tờ — không còn màu trắng.
+    c.fillStyle = '#1e6fd0'; c.fillRect(0, 0, W, H);
+    var mep = Math.max(2, ch * 0.012);
+    c.drawImage(anh, cx, cy, cw, mep, px, 0, pw, py + 2);
+    c.drawImage(anh, cx, cy + ch - mep, cw, mep, px, py + ph - 2, pw, H - py - ph + 2);
     c.drawImage(anh, cx, cy, cw, ch, px, py, pw, ph);
-    c.fillStyle = '#0a2f7c'; c.textAlign = 'right'; c.textBaseline = 'top';
+    c.fillStyle = '#fff'; c.textAlign = 'right'; c.textBaseline = 'middle';
+    c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = Math.round(0.8 * MM);
     c.font = '600 ' + Math.round(3.2 * MM) + 'px "Be Vietnam Pro", Arial, sans-serif';
-    c.fillText(gio(t), px + pw, py + ph + Math.round(2.2 * MM));
+    c.fillText(gio(t), W - Math.round(4 * MM), py + ph + (H - py - ph) / 2);
+    c.shadowBlur = 0;
     return cv;
   }
 
