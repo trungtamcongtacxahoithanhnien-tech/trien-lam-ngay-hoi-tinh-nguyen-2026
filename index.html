@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<script>if(/[?&]in=1\b/.test(location.search))location.replace('may-in.html')</script>
+<script>/* ?in=1: bật chế độ tự in ảnh trên máy này (máy nối máy in ở quầy triển lãm); ?in=0: tắt */
+(()=>{const q=location.search;if(!/[?&]in=[01]\b/.test(q))return;try{/[?&]in=1\b/.test(q)?localStorage.setItem('tl_may_in','1'):localStorage.removeItem('tl_may_in')}catch(_){}history.replaceState(null,'',location.pathname+(location.hash||'#truc-tiep'))})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Triển lãm online Ngày hội Tình nguyện</title>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -312,7 +313,7 @@ body.cheTV #truc-tiep .sub,body.cheTV #check-in{display:none}
 #hopIn .nut button.g{background:#fff;color:#0a2f7c;border:1.5px solid #d8e2f3}
 #hopIn .nut button.o{background:#f7941d;color:#1b1200}
 #hopIn .nut button[disabled]{opacity:.5;cursor:default}
-.quayIn{position:fixed;left:18px;bottom:18px;z-index:30;background:#fff;color:#0a2f7c;border-radius:16px;padding:12px 14px;box-shadow:0 14px 40px -12px rgba(0,0,0,.55);font:700 14px/1.3 "Be Vietnam Pro",sans-serif;width:230px}
+.quayIn{position:fixed;right:18px;bottom:18px;z-index:30;background:#fff;color:#0a2f7c;border-radius:16px;padding:12px 14px;box-shadow:0 14px 40px -12px rgba(0,0,0,.55);font:700 14px/1.3 "Be Vietnam Pro",sans-serif;width:250px;border:3px solid #f7941d}
 .quayIn small{display:block;font-weight:600;color:#5a6b8c;font-size:12px;margin:2px 0 8px}
 .quayIn form{display:flex;gap:6px}
 .quayIn input{flex:1;min-width:0;font:800 20px "Be Vietnam Pro",sans-serif;letter-spacing:.15em;text-transform:uppercase;border:2px solid #d8e2f3;border-radius:10px;padding:6px 8px;color:#0a2f7c}
@@ -514,7 +515,7 @@ body.coQuayIn .toastAnh{bottom:150px}
           <button type="button" class="btn o" id="ciSave" disabled>Lưu về máy</button>
           <button type="button" class="btn g" id="ciIn" hidden>In ảnh</button>
         </div>
-        <p class="note inNote" id="ciInNote" hidden><b>Muốn có ảnh in?</b> Bấm “Lấy mã in ảnh”, rồi mang mã in đến <b>quầy triển lãm</b> của Ngày hội để cộng tác viên in cho bạn.</p>
+        <p class="note inNote" id="ciInNote" hidden><b>Muốn có ảnh in?</b> Bấm “Lấy mã in ảnh”, rồi đến <b>máy in ảnh ở quầy triển lãm</b>, nhập mã để tự in.</p>
         <p class="note" id="ciMsg">Ảnh được ghép khung ngay trên máy bạn. Chỉ khi bạn bấm “Gửi lên tường ảnh” thì ảnh mới rời khỏi máy.</p>
         <img class="out" id="ciOut" alt="Ảnh check-in của bạn" hidden>
       </div>
@@ -1191,7 +1192,7 @@ addEventListener('message',e=>{
 });
 
 /* --- In anh: chi may quay (?in=1) moi in. Dien thoai bam In chi hien ma in, moi qua quay. --- */
-const CHE_IN=/[?&]in=1\b/.test(location.search)&&!!window.InAnh;
+const CHE_IN=(()=>{try{return localStorage.getItem('tl_may_in')==='1'}catch(_){return false}})()&&!!window.InAnh;
 let CUA_TOI=new Set(),anhVuaGui='',anhVuaLen=false,khoaMay='';
 try{CUA_TOI=new Set(JSON.parse(localStorage.getItem('tl_cua_toi')||'[]'))}catch(_){}
 function veNutIn(){
@@ -1207,8 +1208,8 @@ function moHop(html){hopND.innerHTML=html;try{hop.showModal()}catch(_){hop.setAt
 hop.addEventListener('click',e=>{if(e.target===hop)dongHop()});
 /* Dien thoai: moi qua quay kem ma in */
 function moiQuaQuay(id,daLen){
-  moHop(`<h3 id="hopInT">Mời bạn đến quầy triển lãm để in ảnh</h3>`
-    +`<p>Mang <b>mã in</b> dưới đây đến <b>quầy triển lãm</b> của Ngày hội và đọc cho cộng tác viên. Cộng tác viên sẽ in ảnh cho bạn ngay tại quầy.</p>`
+  moHop(`<h3 id="hopInT">Mời bạn đến quầy triển lãm để tự in ảnh</h3>`
+    +`<p>Đến <b>máy in ảnh ở quầy triển lãm</b>, gõ <b>mã in</b> dưới đây vào ô “Tự in ảnh tại đây” rồi bấm In.</p>`
     +`<div class="ma">${esc(InAnh.maIn(id))}</div>`
     +`<p>${daLen?'Mỗi ảnh được in tối đa '+InAnh.SO_LUOT+' lần — đủ cho ảnh nhóm.':'Ảnh của bạn đang chờ Ban Tổ chức xem qua. Khi ảnh lên tường là in được ngay.'}</p>`
     +`<p class="nho">Mẹo: chụp màn hình lại mã này để khỏi quên.</p>`
@@ -1248,7 +1249,7 @@ $('ciIn').addEventListener('click',async()=>{
 if(CHE_IN){
   document.body.classList.add('coQuayIn');
   const q=document.createElement('div');q.className='quayIn';
-  q.innerHTML='In ảnh chụp bằng điện thoại<small>Nhập mã in hiện trên điện thoại</small><form><input maxlength="4" autocomplete="off" aria-label="Mã in" placeholder="____"><button type="submit">In</button></form>';
+  q.innerHTML='Tự in ảnh tại đây<small>Chụp ảnh ở khung trên rồi bấm “In ảnh”. Ảnh đã gửi từ điện thoại: nhập mã in 4 ký tự.</small><form><input maxlength="4" autocomplete="off" aria-label="Mã in" placeholder="____"><button type="submit">In</button></form>';
   document.body.appendChild(q);
   q.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const i=q.querySelector('input');timMa(i.value);i.value=''});
 }
