@@ -320,6 +320,9 @@ body.cheTV #truc-tiep .sub,body.cheTV #check-in{display:none}
 .qiQr{display:flex;gap:10px;align-items:center;margin:8px 0 6px;padding:8px;background:#f3f7fd;border-radius:12px}
 .qiMa{flex:none;width:96px;height:96px;background:#fff;padding:4px;border-radius:8px}.qiMa svg{display:block;width:100%;height:100%}
 .qiQr p{margin:0;font-weight:600;font-size:13px;line-height:1.35;color:#0a2f7c}
+.qiPhim{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:8px}
+.qiPhim button{min-height:40px;padding:0!important;font:800 17px "Be Vietnam Pro",sans-serif!important;background:#eef3fb!important;color:#0a2f7c!important;border-radius:9px!important;touch-action:manipulation}
+.qiPhim button:active{background:#f7941d!important;color:#fff!important}.qiPhim .qiXoa{grid-column:span 2;font-size:14px!important}
 .qiMo{display:none;width:100%;min-height:44px;font-size:15px!important}
 .quayIn.thuNho{width:auto;padding:8px}.quayIn.thuNho .qiDau,.quayIn.thuNho .qiThan{display:none}.quayIn.thuNho .qiMo{display:block}
 .quayIn form{display:flex;gap:6px}
@@ -1258,7 +1261,7 @@ if(CHE_IN){
   const q=document.createElement('div');q.className='quayIn';
   q.innerHTML='<div class="qiDau"><span>Tự in ảnh tại đây</span><button type="button" class="qiAn" aria-expanded="true">Ẩn</button></div>'
     +'<div class="qiThan"><div class="qiQr"><div class="qiMa"></div><p>Quét mã để chụp ảnh và gửi bằng <b>điện thoại</b> của bạn</p></div>'
-    +'<small>Chụp ảnh ở khung trên rồi bấm “In ảnh”. Ảnh đã gửi từ điện thoại: nhập mã in 4 ký tự.</small><form><input maxlength="4" autocomplete="off" aria-label="Mã in" placeholder="____"><button type="submit">In</button></form></div>'
+    +'<small>Chụp ảnh ở khung trên rồi bấm “In ảnh”. Ảnh đã gửi từ điện thoại: nhập mã in 4 ký tự.</small><form><input maxlength="4" autocomplete="off" inputmode="none" aria-label="Mã in" placeholder="____"><button type="submit">In</button></form><div class="qiPhim" aria-label="Bàn phím nhập mã in"><button type="button" data-k="0">0</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="A">A</button><button type="button" data-k="B">B</button><button type="button" data-k="C">C</button><button type="button" data-k="D">D</button><button type="button" data-k="E">E</button><button type="button" data-k="F">F</button><button type="button" data-k="del" class="qiXoa" aria-label="Xóa một ký tự">⌫ Xóa</button></div></div>'
     +'<button type="button" class="qiMo" aria-label="Hiện khung tự in ảnh">🖨️ Tự in ảnh · Quét mã</button>';
   const goc=document.querySelector('.quetQr svg');if(goc)q.querySelector('.qiMa').appendChild(goc.cloneNode(true));else q.querySelector('.qiQr').remove();
   document.body.appendChild(q);
@@ -1267,6 +1270,9 @@ if(CHE_IN){
   q.querySelector('.qiAn').addEventListener('click',()=>datAn(true));
   q.querySelector('.qiMo').addEventListener('click',()=>datAn(false));
   q.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const i=q.querySelector('input');timMa(i.value);i.value=''});
+  q.querySelector('.qiPhim').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;const i=q.querySelector('input');
+    if(k.dataset.k==='del')i.value=i.value.slice(0,-1);else if(i.value.length<4)i.value+=k.dataset.k;
+    if(i.value.length===4){const v=i.value;setTimeout(()=>{timMa(v);i.value=''},150)}});
 }
 
 /* --- Tuong anh truc tiep --- */
