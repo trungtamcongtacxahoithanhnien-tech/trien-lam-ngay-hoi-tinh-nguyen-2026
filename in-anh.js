@@ -45,7 +45,8 @@
   function napAnh(src) {
     return new Promise(function (ok, hong) {
       var i = new Image(); i.referrerPolicy = 'no-referrer';
-      i.onload = function () { ok(i); }; i.onerror = function () { hong(new Error('Không tải được ảnh để in.')); };
+      var hen = setTimeout(function () { hong(new Error('Mạng chậm, chưa tải xong ảnh để in. Bạn bấm In lại nhé.')); }, 20000);
+      i.onload = function () { clearTimeout(hen); ok(i); }; i.onerror = function () { clearTimeout(hen); hong(new Error('Không tải được ảnh để in.')); };
       i.src = src;
     });
   }
@@ -61,7 +62,7 @@
   /** t: thời điểm khách gửi ảnh (ms); không có thì lấy lúc in. In ở góc phải dưới, trong lề trắng dưới ảnh. */
   async function dungPhoi(src, t) {
     var anh = await napAnh(src);
-    try { await document.fonts.load('600 40px "Be Vietnam Pro"'); } catch (_) {}
+    try { await Promise.race([document.fonts.load('600 40px "Be Vietnam Pro"'), new Promise(function (r) { setTimeout(r, 1500); })]); } catch (_) {}
     var W = Math.round(PHOI_W * MM), H = Math.round(PHOI_H * MM);
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d');
@@ -104,8 +105,12 @@
     clearTimeout(henXoa);
     var v = vung(); v.innerHTML = ''; v.appendChild(cv);
     if (kho() === 'a4') v.insertAdjacentHTML('beforeend', '<i class="cat" style="left:' + PHOI_W + 'mm;top:0;height:' + PHOI_H + 'mm;border-left-width:0.2mm"></i><i class="cat" style="top:' + PHOI_H + 'mm;left:0;width:' + PHOI_W + 'mm;border-top-width:0.2mm"></i>');
-    await new Promise(function (r) { setTimeout(r, 250); });
+    // Đóng hộp thoại đang mở và dừng video để Chrome mở bản xem trước in nhanh hơn.
+    try { document.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); }); } catch (_) {}
+    try { document.querySelectorAll('video').forEach(function (x) { x.pause(); }); } catch (_) {}
+    await new Promise(function (r) { setTimeout(r, 120); });
     window.print();
+    try { document.querySelectorAll('.qiVid video').forEach(function (x) { x.play && x.play().catch(function () {}); }); } catch (_) {}
     henXoa = setTimeout(function () { v.innerHTML = ''; }, 1500);
   }
 

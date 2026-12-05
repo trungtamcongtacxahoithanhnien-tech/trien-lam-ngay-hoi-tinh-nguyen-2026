@@ -611,7 +611,7 @@ body.coQuayIn .toastAnh{bottom:150px}
 
 <dialog id="hopIn" aria-labelledby="hopInT"><div class="hi" id="hopInND"></div></dialog>
 <script src="am-thanh.js?v=2"></script>
-<script src="in-anh.js?v=16"></script>
+<script src="in-anh.js?v=17"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1257,16 +1257,16 @@ hopND.addEventListener('click',async e=>{
   if(t.hasAttribute('data-dong'))return dongHop();
   if(t.dataset.chon){const a=TUONG.find(x=>x.id===t.dataset.chon);if(a)hopInAnh(a);return}
   if(t.dataset.mokhoa){if(confirm('Chỉ người trực dùng: cho ảnh này in thêm 1 lần?')){InAnh.moKhoa(t.dataset.mokhoa);const a=TUONG.find(x=>x.id===t.dataset.mokhoa);if(a)hopInAnh(a)}return}
-  if(t.dataset.inid){const a=TUONG.find(x=>x.id===t.dataset.inid);if(!a)return;t.disabled=true;t.textContent='Đang in…';
-    try{await InAnh.inAnh(a.img,a.id);hopInAnh(a);veTuong()}catch(err){t.textContent=err.message}}
+  if(t.dataset.inid){const a=TUONG.find(x=>x.id===t.dataset.inid);if(!a)return;t.disabled=true;t.textContent='Đang chuẩn bị ảnh…';
+    try{await InAnh.inAnh(a.img,a.id);veTuong()}catch(err){hopInAnh(a);const p=hopND.querySelector('p');if(p)p.textContent=err.message}}
 });
 $('ciIn').addEventListener('click',async()=>{
   if(!CHE_IN){if(anhVuaGui)moiQuaQuay(anhVuaGui,anhVuaLen);return}
   if(!userImg)return;
   const k=anhVuaGui||(khoaMay=khoaMay||('may-'+Date.now()));
-  $('ciIn').disabled=true;$('ciIn').textContent='Đang in…';
+  $('ciIn').disabled=true;$('ciIn').textContent='Đang chuẩn bị ảnh…';
   try{await InAnh.inAnh($('cv').toDataURL('image/jpeg',.95),k)}catch(err){$('ciMsg').textContent=err.message}
-  veNutIn();
+  finally{veNutIn()}
 });
 if(CHE_IN){
   document.body.classList.add('coQuayIn');

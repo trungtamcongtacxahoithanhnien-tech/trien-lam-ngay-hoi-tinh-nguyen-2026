@@ -118,7 +118,7 @@ dialog::backdrop{background:rgba(6,22,66,.6)}
   </section>
 </main>
 <dialog id="hop" aria-labelledby="hopT"><div class="hop" id="hopND"></div></dialog>
-<script src="in-anh.js?v=16"></script>
+<script src="in-anh.js?v=17"></script>
 <script>
 const LIVE='https://script.google.com/macros/s/AKfycbwCHfCjOiaS3DdBzN3bG23Cal9cFqfmF2NM49rOyqEpyK9aaP3KYvDzaIMn7nGYAgaMHg/exec';
 const API=LIVE+'?p=api';
@@ -186,7 +186,7 @@ nd.addEventListener('click',async e=>{
   if(t.hasAttribute('data-dong'))return dong();
   if(t.dataset.chon){const a=DS.find(x=>x.id===t.dataset.chon);if(a)xemAnh(a);return}
   if(t.dataset.mokhoa){if(confirm('Cho ảnh này in thêm 1 lần?')){IA.moKhoa(t.dataset.mokhoa);const a=DS.find(x=>x.id===t.dataset.mokhoa);if(a)xemAnh(a);ve()}return}
-  if(t.dataset.in){const a=DS.find(x=>x.id===t.dataset.in);if(!a)return;t.disabled=true;t.textContent='Đang in…';
+  if(t.dataset.in){const a=DS.find(x=>x.id===t.dataset.in);if(!a)return;t.disabled=true;t.textContent='Đang chuẩn bị ảnh…';
     try{const c=await IA.inAnh(a.img,a.id,a.t);xemAnh(a,{chu:'Đã gửi lệnh in. Còn '+c+' / '+IA.tran(a.id)+' lượt.'})}
     catch(err){xemAnh(a,{chu:err.message,loi:true})}
     ve()}
