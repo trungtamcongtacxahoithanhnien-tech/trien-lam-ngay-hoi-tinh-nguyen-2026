@@ -514,7 +514,7 @@ body.coQuayIn .toastAnh{bottom:150px}
           <button type="button" class="btn o" id="ciSave" disabled>Lưu về máy</button>
           <button type="button" class="btn g" id="ciIn" hidden>In ảnh</button>
         </div>
-        <p class="note inNote" id="ciInNote" hidden><b>Muốn có ảnh in?</b> Bấm “Lấy mã in ảnh”, rồi mang mã in đến <b>quầy check-in</b> của Ngày hội để cộng tác viên in cho bạn.</p>
+        <p class="note inNote" id="ciInNote" hidden><b>Muốn có ảnh in?</b> Bấm “Lấy mã in ảnh”, rồi mang mã in đến <b>quầy triển lãm</b> của Ngày hội để cộng tác viên in cho bạn.</p>
         <p class="note" id="ciMsg">Ảnh được ghép khung ngay trên máy bạn. Chỉ khi bạn bấm “Gửi lên tường ảnh” thì ảnh mới rời khỏi máy.</p>
         <img class="out" id="ciOut" alt="Ảnh check-in của bạn" hidden>
       </div>
@@ -1207,8 +1207,8 @@ function moHop(html){hopND.innerHTML=html;try{hop.showModal()}catch(_){hop.setAt
 hop.addEventListener('click',e=>{if(e.target===hop)dongHop()});
 /* Dien thoai: moi qua quay kem ma in */
 function moiQuaQuay(id,daLen){
-  moHop(`<h3 id="hopInT">Mời bạn đến quầy check-in để in ảnh</h3>`
-    +`<p>Mang <b>mã in</b> dưới đây đến <b>quầy check-in</b> của Ngày hội và đọc cho cộng tác viên. Cộng tác viên sẽ in ảnh cho bạn ngay tại quầy.</p>`
+  moHop(`<h3 id="hopInT">Mời bạn đến quầy triển lãm để in ảnh</h3>`
+    +`<p>Mang <b>mã in</b> dưới đây đến <b>quầy triển lãm</b> của Ngày hội và đọc cho cộng tác viên. Cộng tác viên sẽ in ảnh cho bạn ngay tại quầy.</p>`
     +`<div class="ma">${esc(InAnh.maIn(id))}</div>`
     +`<p>${daLen?'Mỗi ảnh được in tối đa '+InAnh.SO_LUOT+' lần — đủ cho ảnh nhóm.':'Ảnh của bạn đang chờ Ban Tổ chức xem qua. Khi ảnh lên tường là in được ngay.'}</p>`
     +`<p class="nho">Mẹo: chụp màn hình lại mã này để khỏi quên.</p>`
@@ -1463,6 +1463,6 @@ fetch('sap-toi.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(ST=>{
 fetch('photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d)){PH=d;render()}}).catch(()=>{});
 }
 </script>
-<script src="giu-tu.js?v=4"></script>
+<script src="giu-tu.js?v=5"></script>
 </body>
 </html>
