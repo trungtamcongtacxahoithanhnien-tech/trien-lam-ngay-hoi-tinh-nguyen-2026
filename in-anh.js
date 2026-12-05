@@ -22,7 +22,13 @@
   function docDem() { try { return JSON.parse(localStorage.getItem(KHOA) || '{}'); } catch (_) { return {}; } }
   function ghiDem(o) { try { localStorage.setItem(KHOA, JSON.stringify(o)); } catch (_) {} }
   function daIn(k) { return docDem()[k] || 0; }
-  function conLai(k) { return Math.max(0, SO_LUOT - daIn(k)); }
+  // Thêm lượt riêng cho vài người (theo tên trên ảnh), Ban Tổ chức yêu cầu 05/12 tối.
+  var THEM_TEN = ['thiên hương', 'phương vy'], THEM_SO = 1, THEM = {};
+  function chuanTen(s) { return String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  /** Gọi với danh sách ảnh trên tường: ảnh có tên chứa một trong THEM_TEN được thêm THEM_SO lượt. */
+  function nhanThem(ds) { THEM = {}; (ds || []).forEach(function (a) { var n = chuanTen(a && a.name); if (n && THEM_TEN.some(function (t) { return n.indexOf(t) >= 0; })) THEM[a.id] = THEM_SO; }); }
+  function tran(k) { return SO_LUOT + (THEM[k] || 0); }
+  function conLai(k) { return Math.max(0, tran(k) - daIn(k)); }
   function cong(k) { var o = docDem(); o[k] = (o[k] || 0) + 1; ghiDem(o); return o[k]; }
   function chuyen(tu, den) { var o = docDem(); if (o[tu]) { o[den] = (o[den] || 0) + o[tu]; delete o[tu]; ghiDem(o); } }
   /** Người trực mở khoá: trả lại một lượt in cho ảnh đã in đủ. */
@@ -114,5 +120,5 @@
   /** In thử một phôi mẫu, không trừ lượt. */
   async function inThu(src, t) { await inCanvas(await dungPhoi(src, t)); }
 
-  window.InAnh = { SO_LUOT: SO_LUOT, inAnh: inAnh, inThu: inThu, dungPhoi: dungPhoi, kho: kho, conLai: conLai, daIn: daIn, moKhoa: moKhoa, chuyen: chuyen, maIn: maIn };
+  window.InAnh = { SO_LUOT: SO_LUOT, nhanThem: nhanThem, tran: tran, inAnh: inAnh, inThu: inThu, dungPhoi: dungPhoi, kho: kho, conLai: conLai, daIn: daIn, moKhoa: moKhoa, chuyen: chuyen, maIn: maIn };
 })();

@@ -611,7 +611,7 @@ body.coQuayIn .toastAnh{bottom:150px}
 
 <dialog id="hopIn" aria-labelledby="hopInT"><div class="hi" id="hopInND"></div></dialog>
 <script src="am-thanh.js?v=2"></script>
-<script src="in-anh.js?v=15"></script>
+<script src="in-anh.js?v=16"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1242,7 +1242,7 @@ function hopInAnh(a){
   const c=InAnh.conLai(a.id);
   moHop(`<img src="${esc(a.img)}" referrerpolicy="no-referrer" alt="">`
     +`<h3 id="hopInT">${esc(a.name||'Khách tham gia')}</h3>`
-    +`<p>${c>0?'Còn <b>'+c+'</b> / '+InAnh.SO_LUOT+' lượt in cho ảnh này (mỗi lượt 1 tấm).':'Ảnh này đã in đủ '+InAnh.SO_LUOT+' lượt.'}</p>`
+    +`<p>${c>0?'Còn <b>'+c+'</b> / '+InAnh.tran(a.id)+' lượt in cho ảnh này (mỗi lượt 1 tấm).':'Ảnh này đã in đủ '+InAnh.tran(a.id)+' lượt.'}</p>`
     +`<div class="nut">${c>0?`<button type="button" data-inid="${esc(a.id)}">In ảnh (1 tấm)</button>`:''}<button type="button" class="g" data-dong>Đóng</button></div>`);
 }
 function timMa(ma){
@@ -1392,7 +1392,7 @@ function chayBay(){thaBay();const co=Math.max(innerWidth<700?3200:2100,14000/Mat
 if('IntersectionObserver' in window){const ha=$('heroArt');if(ha)new IntersectionObserver(e=>{heroThay=e[0].isIntersecting}).observe(ha)}
 async function napTuong(){
   if(!API){$('wallNote').textContent='Trang chưa nối được máy chủ tường ảnh.';return}
-  try{TUONG=await goi('tuongAnh')||[];veTuong();baoAnhMoi();napBay()}
+  try{TUONG=await goi('tuongAnh')||[];if(window.InAnh&&InAnh.nhanThem)InAnh.nhanThem(TUONG);veTuong();baoAnhMoi();napBay()}
   catch(e){$('wallNote').textContent='Chưa tải được tường ảnh, bạn thử lại sau.'}
 }
 $('wall').addEventListener('click',async e=>{

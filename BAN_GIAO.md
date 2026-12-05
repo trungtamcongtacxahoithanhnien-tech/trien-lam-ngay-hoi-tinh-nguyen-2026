@@ -134,6 +134,7 @@ Các mục: **Bị báo** (nhấp nháy đỏ khi có ảnh bị báo, mở tran
 **Trang quản trị gộp (03/12):** `quan-tri.html` giờ có 2 khu chuyển bằng nút ở đầu trang: **Duyệt ảnh** (gỡ nhanh như cũ, nút có số ảnh cần xem: bị báo + đang chờ) và **Quầy in ảnh** (nhúng `may-in.html?nhung=1`, ẩn đầu trang riêng của quầy in). Thêm `#in` vào link để mở thẳng khu quầy in; trang nhớ khu đang mở. `may-in.html` vẫn dùng riêng được. Đã sửa lỗi số đếm trên nút bị lặp “(0) (0)”.
 
 ### 3.8 In ảnh (làm lại 02/12 tối theo yêu cầu)
+- **05/12 19g58: Thiên Hương và Phương Vy được thêm 1 lượt** (tối đa 3). Cách làm: `THEM_TEN` trong `in-anh.js` — ảnh trên tường có tên chứa "thiên hương" hoặc "phương vy" (không phân biệt hoa thường) được cộng `THEM_SO` lượt; áp dụng cả màn tự in lẫn `may-in.html`. Ai trùng tên cũng được cộng.
 - **05/12 19g55: mở thêm 1 lượt → `SO_LUOT = 2`** (mỗi ảnh in tối đa 2 lần, mỗi lần 1 tấm). Điện thoại vẫn chỉ cấp mã cho 1 ảnh/máy. Ảnh đã in 1 lần trước đó còn 1 lượt.
 - **05/12 18g55: thử khung 2:3 rồi trả lại khung cũ 1080 × 1350 (4:5) theo yêu cầu.** Bản in 10 × 15 vẫn là ảnh tràn ngang 100 × 125 mm + hai dải trên/dưới lấy màu mép khung.
 - **Chốt 05/12 18g40: khổ in 10 × 15 cm (100 × 150 mm, 4 × 6 inch)**. Từ 18g50: ảnh **tràn ngang 100 × 125 mm**, hai dải trên/dưới (12,5 mm) kéo giãn từ mép trên/mép dưới của khung nên không còn màu trắng; giờ gửi chữ trắng ở dải dưới, góc phải. Máy in phải bật **in không viền (Borderless)** trong driver Canon G1010 và Chrome để lề **Không có**, nếu không máy vẫn chừa viền trắng của riêng nó.

@@ -118,7 +118,7 @@ dialog::backdrop{background:rgba(6,22,66,.6)}
   </section>
 </main>
 <dialog id="hop" aria-labelledby="hopT"><div class="hop" id="hopND"></div></dialog>
-<script src="in-anh.js?v=15"></script>
+<script src="in-anh.js?v=16"></script>
 <script>
 const LIVE='https://script.google.com/macros/s/AKfycbwCHfCjOiaS3DdBzN3bG23Cal9cFqfmF2NM49rOyqEpyK9aaP3KYvDzaIMn7nGYAgaMHg/exec';
 const API=LIVE+'?p=api';
@@ -141,7 +141,7 @@ async function goi(fn){
 }
 const IA=window.InAnh;$('soLuot').textContent=IA.SO_LUOT;
 let DS=[],daTai=false,sang='';
-function nhan(a){const c=IA.conLai(a.id);return c>0?'Còn '+c+'/'+IA.SO_LUOT+' lượt in':'Đã in đủ'}
+function nhan(a){const c=IA.conLai(a.id);return c>0?'Còn '+c+'/'+IA.tran(a.id)+' lượt in':'Đã in đủ'}
 function ve(){
   $('soAnh').textContent=DS.length;
   if(!DS.length){$('luoi').innerHTML='<div class="trong">'+(daTai?'Chưa có ảnh nào trên tường.':'Đang tải tường ảnh…')+'</div>';return}
@@ -150,7 +150,7 @@ function ve(){
     +`<div><b>${esc(IA.maIn(a.id))}</b><span>${esc(a.name||'Khách tham gia')}</span><em>${nhan(a)}</em></div></button>`).join('');
 }
 async function tai(){
-  try{DS=(await goi('tuongAnh'))||[];daTai=true;ve()}
+  try{DS=(await goi('tuongAnh'))||[];IA.nhanThem(DS);daTai=true;ve()}
   catch(_){if(!daTai)$('luoi').innerHTML='<div class="trong loi">Chưa tải được tường ảnh. Kiểm tra Wi-Fi, trang sẽ tự thử lại.</div>'}
 }
 const hop=$('hop'),nd=$('hopND');
@@ -162,7 +162,7 @@ function xemAnh(a,thongBao){
   mo(`<div class="phoiCho" aria-label="Phôi in của ${esc(a.name||'khách tham gia')}"><img class="lon" src="${esc(a.img)}" referrerpolicy="no-referrer" alt=""></div>`
     +`<h3 id="hopT">${esc(a.name||'Khách tham gia')}</h3>`
     +`<p>Mã in <span class="mabig">${esc(IA.maIn(a.id))}</span></p>`
-    +`<p${thongBao&&thongBao.loi?' class="loi"':''}>${thongBao?esc(thongBao.chu):(c>0?'Còn <b>'+c+'</b> / '+IA.SO_LUOT+' lượt in.':'Ảnh này đã in đủ '+IA.SO_LUOT+' lần.')}</p>`
+    +`<p${thongBao&&thongBao.loi?' class="loi"':''}>${thongBao?esc(thongBao.chu):(c>0?'Còn <b>'+c+'</b> / '+IA.tran(a.id)+' lượt in.':'Ảnh này đã in đủ '+IA.tran(a.id)+' lần.')}</p>`
     +`<div class="nut">${c>0?`<button type="button" data-in="${esc(a.id)}">In ảnh</button>`:`<button type="button" class="cam" data-mokhoa="${esc(a.id)}">Người trực: cho in thêm 1 lần</button>`}<button type="button" class="phu" data-dong>Đóng</button></div>`);
   veMau(a.img,a.t);
 }
@@ -187,7 +187,7 @@ nd.addEventListener('click',async e=>{
   if(t.dataset.chon){const a=DS.find(x=>x.id===t.dataset.chon);if(a)xemAnh(a);return}
   if(t.dataset.mokhoa){if(confirm('Cho ảnh này in thêm 1 lần?')){IA.moKhoa(t.dataset.mokhoa);const a=DS.find(x=>x.id===t.dataset.mokhoa);if(a)xemAnh(a);ve()}return}
   if(t.dataset.in){const a=DS.find(x=>x.id===t.dataset.in);if(!a)return;t.disabled=true;t.textContent='Đang in…';
-    try{const c=await IA.inAnh(a.img,a.id,a.t);xemAnh(a,{chu:'Đã gửi lệnh in. Còn '+c+' / '+IA.SO_LUOT+' lượt.'})}
+    try{const c=await IA.inAnh(a.img,a.id,a.t);xemAnh(a,{chu:'Đã gửi lệnh in. Còn '+c+' / '+IA.tran(a.id)+' lượt.'})}
     catch(err){xemAnh(a,{chu:err.message,loi:true})}
     ve()}
 });
