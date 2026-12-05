@@ -26,7 +26,16 @@
   var THEM_TEN = ['thiên hương', 'phương vy'], THEM_SO = 2, THEM = {}; // 20g: thêm 1 lượt nữa cho ảnh "Thiên Hương & Phương Vy"
   function chuanTen(s) { return String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim(); }
   /** Gọi với danh sách ảnh trên tường: ảnh có tên chứa một trong THEM_TEN được thêm THEM_SO lượt. */
-  function nhanThem(ds) { THEM = {}; (ds || []).forEach(function (a) { var n = chuanTen(a && a.name); if (n && THEM_TEN.some(function (t) { return n.indexOf(t) >= 0; })) THEM[a.id] = THEM_SO; }); }
+  // Mở lại đúng 1 lượt cho các ảnh trên (chạy một lần mỗi máy, theo mã MO_LAI): lúc 20g lỗi in chậm làm đếm cả lượt chưa in ra.
+  var MO_LAI = 'tl_mo_lai_20h05';
+  function nhanThem(ds) {
+    THEM = {}; var ids = [];
+    (ds || []).forEach(function (a) { var n = chuanTen(a && a.name); if (n && THEM_TEN.some(function (t) { return n.indexOf(t) >= 0; })) { THEM[a.id] = THEM_SO; ids.push(a.id); } });
+    var daMo = {}; try { daMo = JSON.parse(localStorage.getItem(MO_LAI) || '{}'); } catch (_) {}
+    var o = docDem(), doi = false;
+    ids.forEach(function (id) { if (daMo[id]) return; daMo[id] = 1; doi = true; if ((o[id] || 0) > tran(id) - 1) o[id] = tran(id) - 1; });
+    if (doi) { ghiDem(o); try { localStorage.setItem(MO_LAI, JSON.stringify(daMo)); } catch (_) {} }
+  }
   function tran(k) { return SO_LUOT + (THEM[k] || 0); }
   function conLai(k) { return Math.max(0, tran(k) - daIn(k)); }
   function cong(k) { var o = docDem(); o[k] = (o[k] || 0) + 1; ghiDem(o); return o[k]; }
