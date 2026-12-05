@@ -23,7 +23,7 @@
   function ghiDem(o) { try { localStorage.setItem(KHOA, JSON.stringify(o)); } catch (_) {} }
   function daIn(k) { return docDem()[k] || 0; }
   // Thêm lượt riêng cho vài người (theo tên trên ảnh), Ban Tổ chức yêu cầu 05/12 tối.
-  var THEM_TEN = ['thiên hương', 'phương vy'], THEM_SO = 1, THEM = {};
+  var THEM_TEN = ['thiên hương', 'phương vy'], THEM_SO = 2, THEM = {}; // 20g: thêm 1 lượt nữa cho ảnh "Thiên Hương & Phương Vy"
   function chuanTen(s) { return String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim(); }
   /** Gọi với danh sách ảnh trên tường: ảnh có tên chứa một trong THEM_TEN được thêm THEM_SO lượt. */
   function nhanThem(ds) { THEM = {}; (ds || []).forEach(function (a) { var n = chuanTen(a && a.name); if (n && THEM_TEN.some(function (t) { return n.indexOf(t) >= 0; })) THEM[a.id] = THEM_SO; }); }
