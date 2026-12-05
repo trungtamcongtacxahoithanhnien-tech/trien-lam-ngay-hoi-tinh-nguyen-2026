@@ -13,7 +13,7 @@
  * Mở Chrome với cờ --kiosk-printing thì bấm In là in thẳng, không hiện hộp thoại.
  */
 (function () {
-  var SO_LUOT = 5;
+  var SO_LUOT = 1; // 05/12 chiều: giấy sắp hết, mỗi ảnh in 1 tấm
   var KHOA = 'tl_so_in', KHOA_KHO = 'tl_kho';
   var MM = 300 / 25.4;                       // 300 dpi
   var PHOI_W = 100, PHOI_H = 155;            // phôi 10 × 15,5 cm, mm

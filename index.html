@@ -329,6 +329,7 @@ body.cheTV #truc-tiep .sub,body.cheTV #check-in{display:none}
 .qiLon{position:fixed;inset:0;z-index:60;background:rgba(4,14,38,.85);display:flex;align-items:center;justify-content:center;padding:4vh 4vw}
 .qiLonKhung{position:relative;width:min(1100px,100%);}.qiLonKhung video{display:block;width:100%;border-radius:16px;background:#000}
 .qiDong{position:absolute;top:-52px;right:0;min-height:44px;border:0;border-radius:999px;background:#f7941d;color:#0a2f7c;font:800 16px "Be Vietnam Pro",sans-serif;padding:0 18px;cursor:pointer}
+.hetGiay{margin:8px 0 4px;padding:7px 10px;border-radius:10px;background:#fff1e0;border:2px solid #f7941d;color:#7a3d00;font:700 13px/1.35 "Be Vietnam Pro",sans-serif}
 .qiMo{display:none;width:100%;min-height:44px;font-size:15px!important}
 .quayIn.thuNho{width:auto;padding:8px}.quayIn.thuNho .qiDau,.quayIn.thuNho .qiThan{display:none}.quayIn.thuNho .qiMo{display:block}
 .quayIn form{display:flex;gap:6px}
@@ -610,7 +611,7 @@ body.coQuayIn .toastAnh{bottom:150px}
 
 <dialog id="hopIn" aria-labelledby="hopInT"><div class="hi" id="hopInND"></div></dialog>
 <script src="am-thanh.js?v=2"></script>
-<script src="in-anh.js?v=9"></script>
+<script src="in-anh.js?v=10"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1215,7 +1216,7 @@ try{CUA_TOI=new Set(JSON.parse(localStorage.getItem('tl_cua_toi')||'[]'))}catch(
 function veNutIn(){
   const n=$('ciIn');
   if(CHE_IN){n.hidden=!userImg;const k=anhVuaGui||khoaMay;const c=k?InAnh.conLai(k):InAnh.SO_LUOT;
-    n.disabled=!userImg||c<=0;n.textContent=c<=0?'Đã in đủ '+InAnh.SO_LUOT+' lần':'In ảnh (còn '+c+' lượt)';return}
+    n.disabled=!userImg||c<=0;n.textContent=c<=0?'Ảnh này đã được in':'In ảnh (1 tấm)';return}
   n.hidden=!anhVuaGui;n.disabled=false;n.textContent='Lấy mã in ảnh';
   const g=$('ciInNote');if(g)g.hidden=!anhVuaGui;
 }
@@ -1225,10 +1226,14 @@ function moHop(html){hopND.innerHTML=html;try{hop.showModal()}catch(_){hop.setAt
 hop.addEventListener('click',e=>{if(e.target===hop)dongHop()});
 /* Dien thoai: moi qua quay kem ma in */
 function moiQuaQuay(id,daLen){
+  let cu='';try{cu=localStorage.getItem('tl_ma_in')||''}catch(_){}
+  if(cu&&cu!==id){moHop(`<h3 id="hopInT">Mỗi người chỉ in 1 ảnh</h3><p>Giấy in sắp hết nên mỗi người chỉ được in <b>1 ảnh</b>. Bạn đã lấy mã in cho một ảnh trước đó:</p><div class="ma">${esc(InAnh.maIn(cu))}</div><p>Mang mã này đến máy in ảnh ở quầy triển lãm để in nhé.</p><div class="nut"><button type="button" data-dong>Đã hiểu</button></div>`);return}
+  try{localStorage.setItem('tl_ma_in',id)}catch(_){}
   moHop(`<h3 id="hopInT">Mời bạn đến quầy triển lãm để tự in ảnh</h3>`
     +`<p>Đến <b>máy in ảnh ở quầy triển lãm</b>, gõ <b>mã in</b> dưới đây vào ô “Tự in ảnh tại đây” rồi bấm In.</p>`
     +`<div class="ma">${esc(InAnh.maIn(id))}</div>`
-    +`<p>${daLen?'Mỗi ảnh được in tối đa '+InAnh.SO_LUOT+' lần — đủ cho ảnh nhóm.':'Ảnh của bạn đang chờ Ban Tổ chức xem qua. Khi ảnh lên tường là in được ngay.'}</p>`
+    +`<p class="hetGiay">⚠️ Giấy in sắp hết: mỗi người chỉ in <b>1 ảnh</b>, mỗi ảnh <b>1 tấm</b>.</p>`
+    +`<p>${daLen?'Ảnh đã lên tường, bạn in được ngay.':'Ảnh của bạn đang chờ Ban Tổ chức xem qua. Khi ảnh lên tường là in được ngay.'}</p>`
     +`<p class="nho">Mẹo: chụp màn hình lại mã này để khỏi quên.</p>`
     +`<div class="nut"><button type="button" data-dong>Đã hiểu</button></div>`);
 }
@@ -1237,8 +1242,8 @@ function hopInAnh(a){
   const c=InAnh.conLai(a.id);
   moHop(`<img src="${esc(a.img)}" referrerpolicy="no-referrer" alt="">`
     +`<h3 id="hopInT">${esc(a.name||'Khách tham gia')}</h3>`
-    +`<p>${c>0?'Còn <b>'+c+'</b> / '+InAnh.SO_LUOT+' lượt in cho ảnh này.':'Ảnh này đã in đủ '+InAnh.SO_LUOT+' lần.'}</p>`
-    +`<div class="nut">${c>0?`<button type="button" data-inid="${esc(a.id)}">In ảnh</button>`:`<button type="button" class="o" data-mokhoa="${esc(a.id)}">Người trực: cho in thêm 1 lần</button>`}<button type="button" class="g" data-dong>Đóng</button></div>`);
+    +`<p>${c>0?'Giấy in sắp hết: mỗi người chỉ in <b>1 ảnh</b>, mỗi ảnh <b>1 tấm</b>.':'Ảnh này đã được in rồi. Giấy in sắp hết nên mỗi ảnh chỉ in 1 tấm.'}</p>`
+    +`<div class="nut">${c>0?`<button type="button" data-inid="${esc(a.id)}">In ảnh (1 tấm)</button>`:''}<button type="button" class="g" data-dong>Đóng</button></div>`);
 }
 function timMa(ma){
   ma=String(ma||'').trim().toUpperCase();if(ma.length<4)return;
@@ -1268,7 +1273,7 @@ if(CHE_IN){
   const q=document.createElement('div');q.className='quayIn';
   q.innerHTML='<div class="qiDau"><span>Tự in ảnh tại đây</span><button type="button" class="qiAn" aria-expanded="true">Ẩn</button></div>'
     +'<div class="qiThan"><button type="button" class="qiVid" aria-label="Xem lớn video hướng dẫn tham gia"><video src="vid/huong-dan.mp4" poster="vid/huong-dan.jpg" muted loop autoplay playsinline preload="auto"></video><span>▶ Hướng dẫn tham gia · chạm để xem lớn</span></button><div class="qiQr"><div class="qiMa"></div><p>Quét mã để chụp ảnh và gửi bằng <b>điện thoại</b> của bạn</p></div>'
-    +'<small>Chụp ảnh ở khung trên rồi bấm “In ảnh”. Ảnh đã gửi từ điện thoại: nhập mã in 4 ký tự.</small><form><input maxlength="4" autocomplete="off" inputmode="none" aria-label="Mã in" placeholder="____"><button type="submit">In</button></form><div class="qiPhim" aria-label="Bàn phím nhập mã in"><button type="button" data-k="0">0</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="A">A</button><button type="button" data-k="B">B</button><button type="button" data-k="C">C</button><button type="button" data-k="D">D</button><button type="button" data-k="E">E</button><button type="button" data-k="F">F</button><button type="button" data-k="del" class="qiXoa" aria-label="Xóa một ký tự">⌫ Xóa</button></div></div>'
+    +'<p class="hetGiay">⚠️ Giấy in sắp hết: mỗi người chỉ in <b>1 ảnh</b>, mỗi ảnh <b>1 tấm</b>.</p><small>Chụp ảnh ở khung trên rồi bấm “In ảnh”. Ảnh đã gửi từ điện thoại: nhập mã in 4 ký tự.</small><form><input maxlength="4" autocomplete="off" inputmode="none" aria-label="Mã in" placeholder="____"><button type="submit">In</button></form><div class="qiPhim" aria-label="Bàn phím nhập mã in"><button type="button" data-k="0">0</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="A">A</button><button type="button" data-k="B">B</button><button type="button" data-k="C">C</button><button type="button" data-k="D">D</button><button type="button" data-k="E">E</button><button type="button" data-k="F">F</button><button type="button" data-k="del" class="qiXoa" aria-label="Xóa một ký tự">⌫ Xóa</button></div></div>'
     +'<button type="button" class="qiMo" aria-label="Hiện khung tự in ảnh">🖨️ Tự in ảnh · Quét mã</button>';
   const goc=document.querySelector('.quetQr svg');if(goc)q.querySelector('.qiMa').appendChild(goc.cloneNode(true));else q.querySelector('.qiQr').remove();
   document.body.appendChild(q);
