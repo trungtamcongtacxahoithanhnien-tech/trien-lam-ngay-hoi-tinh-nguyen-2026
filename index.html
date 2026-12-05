@@ -315,6 +315,13 @@ body.cheTV #truc-tiep .sub,body.cheTV #check-in{display:none}
 #hopIn .nut button[disabled]{opacity:.5;cursor:default}
 .quayIn{position:fixed;right:18px;bottom:18px;z-index:30;background:#fff;color:#0a2f7c;border-radius:16px;padding:12px 14px;box-shadow:0 14px 40px -12px rgba(0,0,0,.55);font:700 14px/1.3 "Be Vietnam Pro",sans-serif;width:250px;border:3px solid #f7941d}
 .quayIn small{display:block;font-weight:600;color:#5a6b8c;font-size:12px;margin:2px 0 8px}
+.quayIn{width:280px}.qiDau{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px}
+.qiAn{border:0;background:#eef3fb!important;color:#0a2f7c!important;border-radius:999px!important;padding:6px 12px!important;min-height:32px;font-size:13px!important}
+.qiQr{display:flex;gap:10px;align-items:center;margin:8px 0 6px;padding:8px;background:#f3f7fd;border-radius:12px}
+.qiMa{flex:none;width:96px;height:96px;background:#fff;padding:4px;border-radius:8px}.qiMa svg{display:block;width:100%;height:100%}
+.qiQr p{margin:0;font-weight:600;font-size:13px;line-height:1.35;color:#0a2f7c}
+.qiMo{display:none;width:100%;min-height:44px;font-size:15px!important}
+.quayIn.thuNho{width:auto;padding:8px}.quayIn.thuNho .qiDau,.quayIn.thuNho .qiThan{display:none}.quayIn.thuNho .qiMo{display:block}
 .quayIn form{display:flex;gap:6px}
 .quayIn input{flex:1;min-width:0;font:800 20px "Be Vietnam Pro",sans-serif;letter-spacing:.15em;text-transform:uppercase;border:2px solid #d8e2f3;border-radius:10px;padding:6px 8px;color:#0a2f7c}
 .quayIn button{border:0;border-radius:10px;background:#0b45b5;color:#fff;font:700 14px "Be Vietnam Pro",sans-serif;padding:0 12px;cursor:pointer}
@@ -1249,8 +1256,16 @@ $('ciIn').addEventListener('click',async()=>{
 if(CHE_IN){
   document.body.classList.add('coQuayIn');
   const q=document.createElement('div');q.className='quayIn';
-  q.innerHTML='Tự in ảnh tại đây<small>Chụp ảnh ở khung trên rồi bấm “In ảnh”. Ảnh đã gửi từ điện thoại: nhập mã in 4 ký tự.</small><form><input maxlength="4" autocomplete="off" aria-label="Mã in" placeholder="____"><button type="submit">In</button></form>';
+  q.innerHTML='<div class="qiDau"><span>Tự in ảnh tại đây</span><button type="button" class="qiAn" aria-expanded="true">Ẩn</button></div>'
+    +'<div class="qiThan"><div class="qiQr"><div class="qiMa"></div><p>Quét mã để chụp ảnh và gửi bằng <b>điện thoại</b> của bạn</p></div>'
+    +'<small>Chụp ảnh ở khung trên rồi bấm “In ảnh”. Ảnh đã gửi từ điện thoại: nhập mã in 4 ký tự.</small><form><input maxlength="4" autocomplete="off" aria-label="Mã in" placeholder="____"><button type="submit">In</button></form></div>'
+    +'<button type="button" class="qiMo" aria-label="Hiện khung tự in ảnh">🖨️ Tự in ảnh · Quét mã</button>';
+  const goc=document.querySelector('.quetQr svg');if(goc)q.querySelector('.qiMa').appendChild(goc.cloneNode(true));else q.querySelector('.qiQr').remove();
   document.body.appendChild(q);
+  const datAn=an=>{q.classList.toggle('thuNho',an);q.querySelector('.qiAn').setAttribute('aria-expanded',!an);try{localStorage.setItem('tl_qi_an',an?'1':'')}catch(_){}};
+  try{if(localStorage.getItem('tl_qi_an')==='1')datAn(true)}catch(_){}
+  q.querySelector('.qiAn').addEventListener('click',()=>datAn(true));
+  q.querySelector('.qiMo').addEventListener('click',()=>datAn(false));
   q.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const i=q.querySelector('input');timMa(i.value);i.value=''});
 }
 
