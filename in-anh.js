@@ -5,7 +5,7 @@
  * in được: bấm "In ảnh" trên điện thoại chỉ hiện mã in và mời đến quầy triển lãm.
  * Mỗi ảnh in tối đa SO_LUOT lần, đếm ngay trên máy quầy (localStorage).
  *
- * Mỗi lần in ra MỘT ẢNH check-in. Khung 2:3 (từ 05/12 tối) in tràn cả tờ 10 × 15 cm. Ảnh khung cũ 4:5: tràn ngang 100 × 125 mm, giữa tờ 10 × 15 cm (4 × 6 inch, đặt dọc); hai dải trên/dưới kéo giãn từ mép khung, không còn trắng.
+ * Mỗi lần in ra MỘT ẢNH check-in nguyên khung, tràn ngang 100 × 125 mm, giữa tờ 10 × 15 cm (4 × 6 inch, đặt dọc); hai dải trên/dưới kéo giãn từ mép khung, không còn trắng.
  * Hai khổ giấy (chọn trên trang quầy in, nhớ trong localStorage 'tl_kho'):
  *   'phoi' : giấy 10 × 15 cm / 4 × 6 inch (chốt 05/12 tối).
  *   'a4'   : tờ A4 dọc, ảnh in ở ô 100 × 150 mm góc trên trái, có vạch cắt (dự phòng / in thử).
@@ -59,11 +59,8 @@
     var W = Math.round(PHOI_W * MM), H = Math.round(PHOI_H * MM);
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d');
-    var sw = anh.naturalWidth, sh = anh.naturalHeight;
-    // Khung mới (từ 05/12 tối) đã đúng tỉ lệ 2:3 của tờ 10 × 15 → in tràn cả tờ; ảnh cũ 4:5 thì tràn ngang, thêm hai dải màu.
-    var vuaTo = Math.abs(sw / sh - PHOI_W / PHOI_H) < 0.03;
-    var pw = Math.round((vuaTo ? PHOI_W : ANH_W) * MM), ph = Math.round((vuaTo ? PHOI_H : ANH_H) * MM), px = Math.round((W - pw) / 2), py = Math.round((H - ph) / 2);
-    var R = pw / ph, cx = 0, cy = 0, cw = sw, ch = sh;
+    var pw = Math.round(ANH_W * MM), ph = Math.round(ANH_H * MM), px = Math.round((W - pw) / 2), py = Math.round((H - ph) / 2);
+    var sw = anh.naturalWidth, sh = anh.naturalHeight, R = pw / ph, cx = 0, cy = 0, cw = sw, ch = sh;
     if (sw / sh > R) { cw = sh * R; cx = (sw - cw) / 2; } else { ch = sw / R; cy = (sh - ch) / 2; }
     // Hai dải trên/dưới: kéo giãn mép trên/mép dưới của khung ảnh cho kín tờ — không còn màu trắng.
     c.fillStyle = '#1e6fd0'; c.fillRect(0, 0, W, H);
@@ -74,7 +71,7 @@
     c.fillStyle = '#fff'; c.textAlign = 'right'; c.textBaseline = 'middle';
     c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = Math.round(0.8 * MM);
     c.font = '600 ' + Math.round(3.2 * MM) + 'px "Be Vietnam Pro", Arial, sans-serif';
-    c.fillText(gio(t), W - Math.round(4 * MM), vuaTo ? H - Math.round(3.4 * MM) : py + ph + (H - py - ph) / 2);
+    c.fillText(gio(t), W - Math.round(4 * MM), py + ph + (H - py - ph) / 2);
     c.shadowBlur = 0;
     return cv;
   }
