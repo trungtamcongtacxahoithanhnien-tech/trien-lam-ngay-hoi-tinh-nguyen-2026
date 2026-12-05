@@ -315,7 +315,7 @@ body.cheTV #truc-tiep .sub,body.cheTV #check-in{display:none}
 #hopIn .nut button[disabled]{opacity:.5;cursor:default}
 .quayIn{position:fixed;right:18px;bottom:18px;z-index:30;background:#fff;color:#0a2f7c;border-radius:16px;padding:12px 14px;box-shadow:0 14px 40px -12px rgba(0,0,0,.55);font:700 14px/1.3 "Be Vietnam Pro",sans-serif;width:250px;border:3px solid #f7941d}
 .quayIn small{display:block;font-weight:600;color:#5a6b8c;font-size:12px;margin:2px 0 8px}
-.quayIn{width:280px}.qiDau{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px}
+.quayIn{width:300px;max-height:calc(100vh - 36px);overflow:auto}.qiDau{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px}
 .qiAn{border:0;background:#eef3fb!important;color:#0a2f7c!important;border-radius:999px!important;padding:6px 12px!important;min-height:32px;font-size:13px!important}
 .qiQr{display:flex;gap:10px;align-items:center;margin:8px 0 6px;padding:8px;background:#f3f7fd;border-radius:12px}
 .qiMa{flex:none;width:96px;height:96px;background:#fff;padding:4px;border-radius:8px}.qiMa svg{display:block;width:100%;height:100%}
@@ -323,12 +323,19 @@ body.cheTV #truc-tiep .sub,body.cheTV #check-in{display:none}
 .qiPhim{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:8px}
 .qiPhim button{min-height:40px;padding:0!important;font:800 17px "Be Vietnam Pro",sans-serif!important;background:#eef3fb!important;color:#0a2f7c!important;border-radius:9px!important;touch-action:manipulation}
 .qiPhim button:active{background:#f7941d!important;color:#fff!important}.qiPhim .qiXoa{grid-column:span 2;font-size:14px!important}
+.qiVid{display:block;width:100%;padding:0!important;margin:8px 0 0;border:0;border-radius:12px!important;overflow:hidden;background:#0a2f7c!important;cursor:pointer;position:relative}
+.qiVid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;pointer-events:none}
+.qiVid span{display:block;padding:6px 8px;font:700 12.5px "Be Vietnam Pro",sans-serif;color:#fff;text-align:left}
+.qiLon{position:fixed;inset:0;z-index:60;background:rgba(4,14,38,.85);display:flex;align-items:center;justify-content:center;padding:4vh 4vw}
+.qiLonKhung{position:relative;width:min(1100px,100%);}.qiLonKhung video{display:block;width:100%;border-radius:16px;background:#000}
+.qiDong{position:absolute;top:-52px;right:0;min-height:44px;border:0;border-radius:999px;background:#f7941d;color:#0a2f7c;font:800 16px "Be Vietnam Pro",sans-serif;padding:0 18px;cursor:pointer}
 .qiMo{display:none;width:100%;min-height:44px;font-size:15px!important}
 .quayIn.thuNho{width:auto;padding:8px}.quayIn.thuNho .qiDau,.quayIn.thuNho .qiThan{display:none}.quayIn.thuNho .qiMo{display:block}
 .quayIn form{display:flex;gap:6px}
 .quayIn input{flex:1;min-width:0;font:800 20px "Be Vietnam Pro",sans-serif;letter-spacing:.15em;text-transform:uppercase;border:2px solid #d8e2f3;border-radius:10px;padding:6px 8px;color:#0a2f7c}
 .quayIn button{border:0;border-radius:10px;background:#0b45b5;color:#fff;font:700 14px "Be Vietnam Pro",sans-serif;padding:0 12px;cursor:pointer}
 body.coQuayIn .toastAnh{bottom:150px}
+@media(min-width:900px){body.coQuayIn{padding-right:330px}body.coQuayIn.qiGon{padding-right:0}}
 @media(max-width:600px){.wall{columns:2 140px;column-gap:9px}}
 /* --- Ban do anh: ban do that, moi chuyen di la mot ghim --- */
 .mapv{display:grid;grid-template-columns:minmax(260px,1.05fr) 1.15fr;gap:18px;align-items:start}
@@ -1260,14 +1267,19 @@ if(CHE_IN){
   document.body.classList.add('coQuayIn');
   const q=document.createElement('div');q.className='quayIn';
   q.innerHTML='<div class="qiDau"><span>Tự in ảnh tại đây</span><button type="button" class="qiAn" aria-expanded="true">Ẩn</button></div>'
-    +'<div class="qiThan"><div class="qiQr"><div class="qiMa"></div><p>Quét mã để chụp ảnh và gửi bằng <b>điện thoại</b> của bạn</p></div>'
+    +'<div class="qiThan"><button type="button" class="qiVid" aria-label="Xem lớn video hướng dẫn tham gia"><video src="vid/huong-dan.mp4" poster="vid/huong-dan.jpg" muted loop autoplay playsinline preload="auto"></video><span>▶ Hướng dẫn tham gia · chạm để xem lớn</span></button><div class="qiQr"><div class="qiMa"></div><p>Quét mã để chụp ảnh và gửi bằng <b>điện thoại</b> của bạn</p></div>'
     +'<small>Chụp ảnh ở khung trên rồi bấm “In ảnh”. Ảnh đã gửi từ điện thoại: nhập mã in 4 ký tự.</small><form><input maxlength="4" autocomplete="off" inputmode="none" aria-label="Mã in" placeholder="____"><button type="submit">In</button></form><div class="qiPhim" aria-label="Bàn phím nhập mã in"><button type="button" data-k="0">0</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="A">A</button><button type="button" data-k="B">B</button><button type="button" data-k="C">C</button><button type="button" data-k="D">D</button><button type="button" data-k="E">E</button><button type="button" data-k="F">F</button><button type="button" data-k="del" class="qiXoa" aria-label="Xóa một ký tự">⌫ Xóa</button></div></div>'
     +'<button type="button" class="qiMo" aria-label="Hiện khung tự in ảnh">🖨️ Tự in ảnh · Quét mã</button>';
   const goc=document.querySelector('.quetQr svg');if(goc)q.querySelector('.qiMa').appendChild(goc.cloneNode(true));else q.querySelector('.qiQr').remove();
   document.body.appendChild(q);
-  const datAn=an=>{q.classList.toggle('thuNho',an);q.querySelector('.qiAn').setAttribute('aria-expanded',!an);try{localStorage.setItem('tl_qi_an',an?'1':'')}catch(_){}};
+  const datAn=an=>{q.classList.toggle('thuNho',an);document.body.classList.toggle('qiGon',an);q.querySelector('.qiAn').setAttribute('aria-expanded',!an);try{localStorage.setItem('tl_qi_an',an?'1':'')}catch(_){}};
   try{if(localStorage.getItem('tl_qi_an')==='1')datAn(true)}catch(_){}
   q.querySelector('.qiAn').addEventListener('click',()=>datAn(true));
+  const vNho=q.querySelector('.qiVid video');vNho.play&&vNho.play().catch(()=>{});
+  q.querySelector('.qiVid').addEventListener('click',()=>{const o=document.createElement('div');o.className='qiLon';
+    o.innerHTML='<div class="qiLonKhung"><video src="vid/huong-dan.mp4" poster="vid/huong-dan.jpg" controls autoplay playsinline></video><button type="button" class="qiDong">Đóng ✕</button></div>';
+    document.body.appendChild(o);const v=o.querySelector('video');v.play&&v.play().catch(()=>{});v.addEventListener('ended',()=>o.remove());
+    o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.qiDong'))o.remove()});});
   q.querySelector('.qiMo').addEventListener('click',()=>datAn(false));
   q.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const i=q.querySelector('input');timMa(i.value);i.value=''});
   q.querySelector('.qiPhim').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;const i=q.querySelector('input');
